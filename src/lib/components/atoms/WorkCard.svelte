@@ -12,7 +12,7 @@
 
 <!-- Hovering the card zooms the photo (PhotoTile) and tints the title. -->
 <figure class="group/card">
-	<PhotoTile {photo} {href} class="aspect-square" />
+	<PhotoTile {photo} {href} tilt class="aspect-square" />
 	<figcaption class="mt-4 {compact ? 'max-sm:hidden' : ''}">
 		<span
 			class="block text-base font-medium transition-colors duration-200 ease-out group-hover/card:text-primary"

@@ -1,7 +1,7 @@
 <!--
-	Prototype grain (spec § 4.6 point 6, ticket 19): static SVG noise over the whole page.
-	The noise is desaturated inside the SVG (feColorMatrix), so it adds no colour of its own;
-	soft-light blending makes it read as material on the graphite instead of a grey veil.
+	Grain (spec § 4.6 point 6): static SVG noise behind all content, so the bare page background
+	reads as stone instead of a flat colour. It sits under every section, card and photo, so only
+	the bare background shows it. The noise is desaturated inside the SVG, so it adds no colour.
 	Static and fixed, so the browser rasterises it once and scrolling stays smooth.
 -->
 <script lang="ts">
@@ -12,6 +12,6 @@
 
 <div
 	aria-hidden="true"
-	class="pointer-events-none fixed inset-0 z-40 opacity-[0.04] mix-blend-soft-light"
+	class="pointer-events-none fixed inset-0 -z-10 opacity-[0.05] mix-blend-multiply"
 	style:background-image={NOISE}
 ></div>

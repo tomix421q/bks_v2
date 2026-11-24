@@ -1,11 +1,17 @@
-<!-- Rounded photo filling its box. With `href` the whole tile is a link (the lightbox replaces it in ticket 09). -->
+<!--
+	Rounded photo filling its box. With `href` the whole tile is a link (the lightbox replaces it in
+	ticket 09). `tilt` turns it a few degrees towards the pointer (spec § 4.6 point 5).
+-->
 <script lang="ts">
 	import type { Photo } from '$lib/content/site';
 	import { cn } from '$lib/utils';
+	import { tilt as tiltAttachment } from '$lib/attachments/tilt';
 
-	type Props = { photo: Photo; href?: string; eager?: boolean; class?: string };
+	type Props = { photo: Photo; href?: string; eager?: boolean; tilt?: boolean; class?: string };
 
-	let { photo, href, eager = false, class: className }: Props = $props();
+	let { photo, href, eager = false, tilt = false, class: className }: Props = $props();
+
+	const tilting = $derived(tilt ? tiltAttachment() : undefined);
 
 	const classes = $derived(
 		// The inset hairline sits above the image, so light walls in a photo never melt into the page.
@@ -30,10 +36,11 @@
 {#if href}
 	<a
 		{href}
+		{@attach tilting}
 		class="{classes} focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary"
 	>
 		{@render image()}
 	</a>
 {:else}
-	<div class={classes}>{@render image()}</div>
+	<div {@attach tilting} class={classes}>{@render image()}</div>
 {/if}

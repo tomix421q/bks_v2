@@ -1,10 +1,10 @@
 <!--
 	Home hero (spec § 4.6, ticket 18): the intro, a soft brand glow and a collage of 4 photos.
 	On desktop the first photo is anchored to the top of the heading, so it sits beside it whatever
-	the heading length; the other photos follow below the intro. On md+ photos never touch (on a
-	light page an edge-to-edge pair reads as a layout bug); the viewport edge crops photos on the
-	right side only.
-	Photo 1 carries a glass caption, photo 2 the glass CTA.
+	the heading length; the other photos follow below the intro. On md+ photos never touch and the
+	gaps between them stay even (3–4 % of the width), so the collage reads as one group; the
+	viewport edge crops photos on the right side only.
+	Photo 1 carries a glass caption, photo 2 the glass CTA. All photos tilt towards the pointer.
 -->
 <script lang="ts">
 	import type { Snippet } from 'svelte';
@@ -42,13 +42,13 @@
 			parallax: 0
 		},
 		{
-			slot: 'left-[4%] top-[72vw] w-[34%] md:left-[42%] md:top-[8vw] md:w-[20%]',
+			slot: 'left-[4%] top-[72vw] w-[34%] md:left-[42%] md:top-[12vw] md:w-[22%]',
 			tile: 'motion-safe:animate-rise-fade motion-safe:[animation-delay:350ms]',
 			eager: false,
 			parallax: 70
 		},
 		{
-			slot: 'left-[26%] top-[124vw] w-[48%] md:left-[72%] md:top-[8vw] md:w-[34%]',
+			slot: 'left-[26%] top-[124vw] w-[48%] md:left-[68%] md:top-[8vw] md:w-[36%]',
 			tile: 'motion-safe:animate-rise-fade motion-safe:[animation-delay:450ms]',
 			eager: false,
 			parallax: 45
@@ -66,7 +66,7 @@
 		class="absolute aspect-[4/5] {t.slot} {overlay ? 'z-10' : ''}"
 		style:--parallax="{t.parallax}px"
 	>
-		<PhotoTile photo={t.photo} {href} eager={t.eager} class="size-full {t.tile}" />
+		<PhotoTile photo={t.photo} {href} eager={t.eager} tilt class="size-full {t.tile}" />
 		{@render overlay?.()}
 	</div>
 {/snippet}
@@ -108,7 +108,7 @@
 		{@render intro()}
 	</div>
 
-	<section aria-label={label} class="lower relative mt-12 h-[184vw] md:static md:mt-12 md:h-[51vw]">
+	<section aria-label={label} class="lower relative mt-12 h-[184vw] md:static md:mt-12 md:h-[53vw]">
 		{#if first}{@render tileSlot(first, caption)}{/if}
 		<div class="md:relative md:h-full">
 			{#each rest as t, i (t.photo.src)}
