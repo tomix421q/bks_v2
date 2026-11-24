@@ -1,149 +1,65 @@
 @import 'tailwindcss';
-@import "tw-animate-css";
-@import "shadcn-svelte/tailwind.css";
-@import "@fontsource-variable/roboto";
-@import "@fontsource-variable/manrope";
-@import "./main.css";
+@import 'tw-animate-css';
+@import 'shadcn-svelte/tailwind.css';
+@import '@fontsource-variable/manrope';
+@import './main.css';
 
-@custom-variant dark (&:is(.dark *));
 @plugin '@tailwindcss/typography';
 
+/* Dark-only theme, approved concept D (.scratch/dizajn-smer/spec.md § 0 and § 4.1). */
 :root {
-	--background: oklch(0.148 0.004 228.8);
-	--foreground: oklch(1 0 0);
-	--card: oklch(1 0 0);
-	--card-foreground: oklch(0.148 0.004 228.8);
-	--popover: oklch(1 0 0);
-	--popover-foreground: oklch(0.148 0.004 228.8);
-	--primary: #3C65B1;
-	--primary-foreground: oklch(0.982 0.018 155.826);
-	--secondary: oklch(0.967 0.001 286.375);
-	--secondary-foreground: oklch(0.21 0.006 285.885);
-	--muted: oklch(0.963 0.002 197.1);
-	--muted-foreground: oklch(0.56 0.021 213.5);
-	--accent: oklch(42.711% 0.1928 269.634);
-	--accent-foreground: oklch(0.982 0.018 155.826);
-	--destructive: oklch(0.577 0.245 27.325);
-	--border: oklch(0.925 0.005 214.3);
-	--input: oklch(0.925 0.005 214.3);
-	--ring: oklch(0.723 0.014 214.4);
-	--chart-1: oklch(0.81 0.117 11.638);
-	--chart-2: oklch(0.645 0.246 16.439);
-	--chart-3: oklch(0.586 0.253 17.585);
-	--chart-4: oklch(0.514 0.222 16.935);
-	--chart-5: oklch(0.455 0.188 13.697);
-	--radius: 0.625rem;
-	--sidebar: oklch(0.987 0.002 197.1);
-	--sidebar-foreground: oklch(0.148 0.004 228.8);
-	--sidebar-primary: oklch(44.097% 0.21422 263.938);
-	--sidebar-primary-foreground: oklch(0.982 0.018 155.826);
-	--sidebar-accent: oklch(0.963 0.002 197.1);
-	--sidebar-accent-foreground: oklch(0.218 0.008 223.9);
-	--sidebar-border: oklch(0.925 0.005 214.3);
-	--sidebar-ring: oklch(0.723 0.014 214.4);
-}
-
-.dark {
-	--background: oklch(0.148 0.004 228.8);
-	--foreground: oklch(0.987 0.002 197.1);
-	--card: oklch(0.218 0.008 223.9);
-	--card-foreground: oklch(0.987 0.002 197.1);
-	--popover: oklch(0.218 0.008 223.9);
-	--popover-foreground: oklch(0.987 0.002 197.1);
-	--primary: oklch(0.448 0.119 151.328);
-	--primary-foreground: oklch(0.982 0.018 155.826);
-	--secondary: oklch(0.274 0.006 286.033);
-	--secondary-foreground: oklch(0.985 0 0);
-	--muted: oklch(0.275 0.011 216.9);
-	--muted-foreground: oklch(0.723 0.014 214.4);
-	--accent: oklch(0.448 0.119 151.328);
-	--accent-foreground: oklch(0.982 0.018 155.826);
-	--destructive: oklch(0.704 0.191 22.216);
-	--border: oklch(1 0 0 / 10%);
-	--input: oklch(1 0 0 / 15%);
-	--ring: oklch(0.56 0.021 213.5);
-	--chart-1: oklch(0.81 0.117 11.638);
-	--chart-2: oklch(0.645 0.246 16.439);
-	--chart-3: oklch(0.586 0.253 17.585);
-	--chart-4: oklch(0.514 0.222 16.935);
-	--chart-5: oklch(0.455 0.188 13.697);
-	--sidebar: oklch(0.218 0.008 223.9);
-	--sidebar-foreground: oklch(0.987 0.002 197.1);
-	--sidebar-primary: oklch(0.723 0.219 149.579);
-	--sidebar-primary-foreground: oklch(0.982 0.018 155.826);
-	--sidebar-accent: oklch(0.275 0.011 216.9);
-	--sidebar-accent-foreground: oklch(0.987 0.002 197.1);
-	--sidebar-border: oklch(1 0 0 / 10%);
-	--sidebar-ring: oklch(0.56 0.021 213.5);
-}
-
-/* Concept tokens from .scratch/dizajn-smer/spec.md § 4.1, scoped to /koncept pages only. */
-.koncept {
-	--background: oklch(0.17 0.006 60);
-	--surface: oklch(0.21 0.006 60);
-	--card: oklch(0.24 0.007 60);
+	--background: oklch(0.235 0.003 60);
+	--surface: oklch(0.27 0.004 60);
+	--card: oklch(0.3 0.005 60);
 	--card-foreground: oklch(0.96 0.004 60);
-	--grout: oklch(0.3 0.006 60);
-	--border: oklch(1 0 0 / 10%);
+	--grout: oklch(0.34 0.004 60);
 	--foreground: oklch(0.96 0.004 60);
-	--muted-foreground: oklch(0.74 0.008 60);
+	--muted: oklch(0.3 0.005 60);
+	--muted-foreground: oklch(0.76 0.006 60);
+	--popover: oklch(0.3 0.005 60);
+	--popover-foreground: oklch(0.96 0.004 60);
 	--brand: #3c65b1;
 	--brand-hover: oklch(from #3c65b1 calc(l + 0.06) c h);
 	--primary: oklch(0.68 0.13 262);
 	--primary-foreground: oklch(0.98 0.005 262);
-	--radius: 0.25rem;
-	background: var(--background);
-	color: var(--foreground);
-}
-
-/* Concept D: lighter graphite and geometric grotesk, after guymoorhouse.com dark mode. */
-.koncept-d {
-	--background: oklch(0.235 0.003 60);
-	--surface: oklch(0.27 0.004 60);
-	--card: oklch(0.3 0.005 60);
-	--grout: oklch(0.34 0.004 60);
-	--muted-foreground: oklch(0.76 0.006 60);
-	font-family: 'Manrope Variable', sans-serif;
-	background: var(--background);
+	--secondary: oklch(0.3 0.005 60);
+	--secondary-foreground: oklch(0.96 0.004 60);
+	--accent: oklch(0.3 0.005 60);
+	--accent-foreground: oklch(0.96 0.004 60);
+	--success: oklch(0.72 0.15 150);
+	--destructive: oklch(0.704 0.191 22.216);
+	--border: oklch(1 0 0 / 10%);
+	--input: oklch(1 0 0 / 15%);
+	--ring: oklch(0.68 0.13 262);
+	--radius: 0.625rem;
+	color-scheme: dark;
 }
 
 @theme inline {
+	--font-sans: 'Manrope Variable', sans-serif;
+	--color-background: var(--background);
 	--color-surface: var(--surface);
+	--color-card: var(--card);
+	--color-card-foreground: var(--card-foreground);
 	--color-grout: var(--grout);
+	--color-foreground: var(--foreground);
+	--color-muted: var(--muted);
+	--color-muted-foreground: var(--muted-foreground);
+	--color-popover: var(--popover);
+	--color-popover-foreground: var(--popover-foreground);
 	--color-brand: var(--brand);
 	--color-brand-hover: var(--brand-hover);
-	--font-sans: 'Roboto Variable', sans-serif;
-	--color-sidebar-ring: var(--sidebar-ring);
-	--color-sidebar-border: var(--sidebar-border);
-	--color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-	--color-sidebar-accent: var(--sidebar-accent);
-	--color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-	--color-sidebar-primary: var(--sidebar-primary);
-	--color-sidebar-foreground: var(--sidebar-foreground);
-	--color-sidebar: var(--sidebar);
-	--color-chart-5: var(--chart-5);
-	--color-chart-4: var(--chart-4);
-	--color-chart-3: var(--chart-3);
-	--color-chart-2: var(--chart-2);
-	--color-chart-1: var(--chart-1);
-	--color-ring: var(--ring);
-	--color-input: var(--input);
-	--color-border: var(--border);
-	--color-destructive: var(--destructive);
-	--color-accent-foreground: var(--accent-foreground);
-	--color-accent: var(--accent);
-	--color-muted-foreground: var(--muted-foreground);
-	--color-muted: var(--muted);
-	--color-secondary-foreground: var(--secondary-foreground);
-	--color-secondary: var(--secondary);
-	--color-primary-foreground: var(--primary-foreground);
 	--color-primary: var(--primary);
-	--color-popover-foreground: var(--popover-foreground);
-	--color-popover: var(--popover);
-	--color-card-foreground: var(--card-foreground);
-	--color-card: var(--card);
-	--color-foreground: var(--foreground);
-	--color-background: var(--background);
+	--color-primary-foreground: var(--primary-foreground);
+	--color-secondary: var(--secondary);
+	--color-secondary-foreground: var(--secondary-foreground);
+	--color-accent: var(--accent);
+	--color-accent-foreground: var(--accent-foreground);
+	--color-success: var(--success);
+	--color-destructive: var(--destructive);
+	--color-border: var(--border);
+	--color-input: var(--input);
+	--color-ring: var(--ring);
 	--radius-sm: calc(var(--radius) * 0.6);
 	--radius-md: calc(var(--radius) * 0.8);
 	--radius-lg: var(--radius);
@@ -153,24 +69,35 @@
 	--radius-4xl: calc(var(--radius) * 2.6);
 }
 
+/* Shared page width: 1296 px max, 16 / 64 px side padding. */
+@utility page-container {
+	@apply mx-auto w-full max-w-[1296px] px-4 md:px-16;
+}
+
+/* Typography scale from spec § 0. Display shrinks below 400 px so long Slovak words fit at 320 px. */
+@utility text-display {
+	@apply text-[min(48px,12vw)] leading-none font-medium tracking-[-0.05em] md:text-[96px];
+}
+@utility text-statement {
+	@apply text-[40px] leading-[1.05] font-medium tracking-[-0.04em] md:text-[64px];
+}
+@utility text-heading {
+	@apply text-[32px] leading-tight font-medium tracking-[-0.03em] md:text-[40px];
+}
+
+/* Visible focus ring for custom interactive elements (spec § 8). */
+@utility focus-ring {
+	@apply focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary;
+}
+
 @layer base {
 	* {
 		@apply border-border outline-ring/50;
 	}
-	body {
-		@apply bg-background text-foreground;
-	}
 	html {
 		@apply font-sans;
 	}
-	.cardNormalizeLeft {
-		@apply w-full relative mb-24 max-w-xl animate-in rounded-3xl border border-white/10 bg-black/50 p-8 shadow-2xl backdrop-blur-md transition-all duration-500 ease-linear slide-in-from-left-5 fade-in
+	body {
+		@apply bg-background text-foreground antialiased;
 	}
-	.cardNormalizeRight {
-			@apply w-full relative mb-24 max-w-xl animate-in rounded-3xl border border-white/10 bg-black/50 p-8 shadow-2xl backdrop-blur-md transition-all duration-500 ease-linear slide-in-from-right-5 fade-in
-	}
-	.cardNormalize2 {
-		@apply relative w-full max-w-xl rounded-xl border border-white/15 bg-neutral-950/85 p-8 shadow-2xl backdrop-blur-md transition-all duration-300 hover:border-primary/50 sm:p-10
-	}
-
 }
