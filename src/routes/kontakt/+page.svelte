@@ -16,13 +16,13 @@
 	<div class="md:col-span-5">
 		<a
 			href={COMPANY.phoneHref}
-			class="focus-ring text-heading tabular-nums underline-offset-8 hover:underline"
+			class="text-heading tabular-nums underline-offset-8 focus-ring hover:underline"
 			>{COMPANY.phone}</a
 		>
 		<p class="mt-2">
 			<a
 				href="mailto:{COMPANY.email}"
-				class="focus-ring text-lg text-muted-foreground underline-offset-4 hover:underline"
+				class="text-lg text-muted-foreground underline-offset-4 focus-ring hover:underline"
 				>{COMPANY.email}</a
 			>
 		</p>

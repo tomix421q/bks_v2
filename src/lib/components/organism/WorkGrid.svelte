@@ -24,7 +24,11 @@
 </script>
 
 {#if interactive}
-	<div role="group" aria-label={UI_TEXT.workGrid.label} class="mb-6 flex justify-end gap-1 sm:hidden">
+	<div
+		role="group"
+		aria-label={UI_TEXT.workGrid.label}
+		class="mb-6 flex justify-end gap-1 sm:hidden"
+	>
 		{#each OPTIONS as o (o.label)}
 			<button
 				type="button"
@@ -32,7 +36,7 @@
 				aria-label={o.label}
 				title={o.label}
 				onclick={() => (compact = o.compact)}
-				class="focus-ring inline-flex size-11 items-center justify-center rounded-full text-muted-foreground transition-colors duration-200 ease-out aria-pressed:bg-card aria-pressed:text-foreground"
+				class="inline-flex size-11 items-center justify-center rounded-full text-muted-foreground focus-ring transition-colors duration-200 ease-out aria-pressed:bg-card aria-pressed:text-foreground"
 			>
 				<o.Icon class="size-5" aria-hidden="true" />
 			</button>

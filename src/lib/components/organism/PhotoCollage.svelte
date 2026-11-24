@@ -16,9 +16,7 @@
 		{ cls: 'left-[52%] top-[56%] w-[50%] md:left-[65%] md:top-[18%] md:w-[29%]', eager: false }
 	];
 
-	const tiles = $derived(
-		photos.slice(0, SLOTS.length).map((photo, i) => ({ photo, ...SLOTS[i] }))
-	);
+	const tiles = $derived(photos.slice(0, SLOTS.length).map((photo, i) => ({ photo, ...SLOTS[i] })));
 </script>
 
 <section aria-label={label} class="relative mt-12 h-[160vw] overflow-x-clip md:mt-0 md:h-[680px]">

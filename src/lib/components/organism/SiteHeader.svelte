@@ -53,7 +53,7 @@
 		<a
 			href={ROUTES.home}
 			aria-label={UI_TEXT.nav.home}
-			class="focus-ring flex min-h-11 items-center gap-3 rounded-full pr-3 pl-2"
+			class="flex min-h-11 items-center gap-3 rounded-full pr-3 pl-2 focus-ring"
 		>
 			<img src="/logo/graphicTransparent.png" alt="" width="42" height="28" />
 			<span class="text-base font-semibold tracking-[-0.01em]">{COMPANY.shortName}</span>
@@ -98,7 +98,7 @@
 			<Pill href={COMPANY.phoneHref} primary class="px-4">{UI_TEXT.cta.call}</Pill>
 			<button
 				type="button"
-				class="focus-ring inline-flex size-11 items-center justify-center rounded-full"
+				class="inline-flex size-11 items-center justify-center rounded-full focus-ring"
 				aria-expanded={open}
 				aria-controls="mobile-menu"
 				aria-label={open ? UI_TEXT.nav.closeMenu : UI_TEXT.nav.openMenu}
@@ -116,7 +116,7 @@
 						<a
 							href={item.href}
 							aria-current={active ? 'page' : undefined}
-							class="focus-ring flex min-h-12 items-center rounded-full px-4 text-xl {active
+							class="flex min-h-12 items-center rounded-full px-4 text-xl focus-ring {active
 								? 'bg-card text-foreground'
 								: 'text-muted-foreground'}">{item.text}</a
 						>

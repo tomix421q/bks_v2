@@ -1,9 +1,2 @@
-import { integer, sqliteTable, text } from 'drizzle-orm/sqlite-core';
-
-export const task = sqliteTable('task', {
-	id: text('id')
-		.primaryKey()
-		.$defaultFn(() => crypto.randomUUID()),
-	title: text('title').notNull(),
-	priority: integer('priority').notNull().default(1)
-});
+// App tables are added by the feature tickets (photo, site_settings, fact, service).
+export {};

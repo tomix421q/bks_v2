@@ -55,7 +55,7 @@
 
 	const x = motionValue(0);
 	let xValue = $state(0);
-	x.on('change', (v: any) => (xValue = v));
+	x.on('change', (v: number) => (xValue = v));
 
 	let containerRef: HTMLDivElement;
 	let trackRef: HTMLDivElement;
@@ -260,7 +260,7 @@
 			: ''}"
 	>
 		<div class="mt-4 flex w-[150px] justify-between px-8">
-			{#each items as _, index (index)}
+			{#each items, index (index)}
 				<button
 					type="button"
 					class="h-2 w-2 cursor-pointer rounded-full transition-colors duration-150 {activeIndex ===

@@ -299,5 +299,6 @@ Riadi sa [`.scratch/dizajn-smer/spec.md`](../dizajn-smer/spec.md). Tokeny, kompo
   - privátny GitHub repo s CI
 
   Kroky, ktoré vie spraviť iba človek, sú vhodné pre `/wizard`.
+
 - **Obsah:** existujúci obsah v `src/lib/utils/textsPaterns.ts` je zdroj pre seed. Súbor sa potom odstráni.
 - **Zdroj vzorov:** behzubrohlava (`../beh_zubchotarom`) poslúži na prihlásenie, rozcestník, uloženie so stavom, zálohu a Tiptap. Tam je Prisma, tu Drizzle.

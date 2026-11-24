@@ -57,7 +57,7 @@
 
 <main class="bg-grout pt-28">
 	<div
-		class="grid grid-flow-dense grid-cols-2 gap-0.5 border-t-2 border-grout md:grid-cols-4 md:grid-rows-[repeat(2,minmax(clamp(240px,calc((100svh-7rem)/2),420px),auto))_auto] md:auto-rows-[minmax(240px,auto)]"
+		class="grid grid-flow-dense grid-cols-2 gap-0.5 border-t-2 border-grout md:auto-rows-[minmax(240px,auto)] md:grid-cols-4 md:grid-rows-[repeat(2,minmax(clamp(240px,calc((100svh-7rem)/2),420px),auto))_auto]"
 	>
 		{#each TILES as tile, i (i)}
 			{#if tile.kind === 'intro'}

@@ -7,7 +7,13 @@
 		{ id: 'name', label: 'Meno', type: 'text', required: true, autocomplete: 'name' },
 		{ id: 'phone', label: 'Telefón', type: 'tel', required: true, autocomplete: 'tel' },
 		{ id: 'email', label: 'E-mail', type: 'email', required: false, autocomplete: 'email' },
-		{ id: 'place', label: 'Lokalita', type: 'text', required: false, autocomplete: 'address-level2' }
+		{
+			id: 'place',
+			label: 'Lokalita',
+			type: 'text',
+			required: false,
+			autocomplete: 'address-level2'
+		}
 	] as const;
 	const input =
 		'mt-2 block min-h-12 w-full rounded-md border border-border bg-background px-4 text-base text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary';
@@ -38,7 +44,10 @@
 			<p class="mt-8 text-base text-muted-foreground">Pôsobíme: {C.contact.area}</p>
 		</div>
 
-		<form class="rounded-md bg-surface p-6 md:col-span-7 md:p-8" onsubmit={(e) => e.preventDefault()}>
+		<form
+			class="rounded-md bg-surface p-6 md:col-span-7 md:p-8"
+			onsubmit={(e) => e.preventDefault()}
+		>
 			<div class="grid gap-6 sm:grid-cols-2">
 				{#each FIELDS as f (f.id)}
 					<label class="block text-base font-medium" for={f.id}>

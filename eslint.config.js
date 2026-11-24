@@ -36,6 +36,10 @@ export default defineConfig(
 	{
 		// Override or add rule settings here, such as:
 		// 'svelte/button-has-type': 'error'
-		rules: {}
+		rules: {
+			// The app has no `paths.base`, so plain hrefs are safe; the rule also flags
+			// prop-driven hrefs (Button, cards), where resolve() cannot type-check.
+			'svelte/no-navigation-without-resolve': 'off'
+		}
 	}
 );

@@ -43,7 +43,7 @@
 
 <section class="page-container mt-24 pb-24 md:mt-40 md:pb-40">
 	<p class="text-base text-muted-foreground">{P.whyLabel}</p>
-	<h2 class="text-statement mt-2 max-w-[18ch]">{PAGES.about.heading}</h2>
+	<h2 class="mt-2 max-w-[18ch] text-statement">{PAGES.about.heading}</h2>
 	<div class="mt-8"><FactList facts={FACTS} /></div>
 	<div class="mt-8"><Pill href={ROUTES.about}>{UI_TEXT.cta.aboutMore}</Pill></div>
 </section>

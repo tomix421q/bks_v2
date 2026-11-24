@@ -3,8 +3,11 @@
 	import type { Photo } from '$lib/content/site';
 	import PhotoTile from './PhotoTile.svelte';
 
-	let { photo, href, compact = false }: { photo: Photo; href?: string; compact?: boolean } =
-		$props();
+	let {
+		photo,
+		href,
+		compact = false
+	}: { photo: Photo; href?: string; compact?: boolean } = $props();
 </script>
 
 <figure>
