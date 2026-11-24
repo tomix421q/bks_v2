@@ -1,42 +1,21 @@
-# sv
+# BKS – Obkladačské práce (web v2)
 
-Everything you need to build a Svelte project, powered by [`sv`](https://github.com/sveltejs/cli).
+Verejný prezentačný web obkladačskej firmy BKS: galéria prác, lokálne SEO a kontaktný formulár. Obsah (texty, služby, fotky, firemné údaje) spravuje majiteľ v administrácii. Nahrádza starý web na <https://bks-obkladacskeprace.sk/>.
 
-## Creating a project
+Špecifikácia: [`.scratch/bks-web/spec.md`](.scratch/bks-web/spec.md).
 
-If you're seeing this, you've probably already done this step. Congrats!
+## Stack
 
-```sh
-# create a new project
-npx sv create my-app
-```
+SvelteKit 2 + Svelte 5, TypeScript, `adapter-node`, Drizzle ORM + SQLite (libsql), Tailwind CSS 4, shadcn-svelte. Package manager je **bun**.
 
-To recreate this project with the same configuration:
+## Príkazy
 
 ```sh
-# recreate this project
-bun x sv@0.17.1 create --template minimal --types ts --add prettier eslint tailwindcss="plugins:typography" sveltekit-adapter="adapter:node" drizzle="database:sqlite+sqlite:libsql" --install bun ./
+bun install
+bun run dev      # vývojový server
+bun run check    # kontrola typov (svelte-check)
+bun run lint     # prettier + eslint
+bun run format   # formátovanie
+bun run test     # testy (Vitest)
+bun run db:push  # aplikuje schému na lokálnu DB (DATABASE_URL v .env)
 ```
-
-## Developing
-
-Once you've created a project and installed dependencies with `npm install` (or `pnpm install` or `yarn`), start a development server:
-
-```sh
-npm run dev
-
-# or start the server and open the app in a new browser tab
-npm run dev -- --open
-```
-
-## Building
-
-To create a production version of your app:
-
-```sh
-npm run build
-```
-
-You can preview the production build with `npm run preview`.
-
-> To deploy your app, you may need to install an [adapter](https://svelte.dev/docs/kit/adapters) for your target environment.
