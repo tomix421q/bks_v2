@@ -10,7 +10,7 @@
 <svelte:element
 	this={as}
 	class={cn(
-		'inline-flex items-center gap-2.5 text-xs font-semibold tracking-[0.18em] text-muted-foreground uppercase',
+		'inline-flex items-center gap-2.5 text-xs font-semibold tracking-[0.12em] text-muted-foreground uppercase sm:tracking-[0.18em]',
 		className
 	)}
 >

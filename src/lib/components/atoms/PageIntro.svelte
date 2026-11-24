@@ -34,7 +34,7 @@
 	{/if}
 	{#if actions}
 		<div
-			class="mt-8 flex flex-wrap items-center gap-3 motion-safe:animate-rise-fade motion-safe:[animation-delay:440ms]"
+			class="mt-8 flex flex-col gap-3 *:w-full motion-safe:animate-rise-fade motion-safe:[animation-delay:440ms] sm:flex-row sm:flex-wrap sm:items-center sm:*:w-auto"
 		>
 			{@render actions()}
 		</div>

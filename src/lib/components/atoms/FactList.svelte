@@ -20,7 +20,7 @@
 				class="flex flex-col-reverse justify-end gap-2 p-5 @3xl:p-7 @3xl:not-first:border-l @3xl:not-first:border-hairline"
 			>
 				<dt class="text-sm leading-normal text-muted-foreground">{f.label}</dt>
-				<dd class="text-3xl font-medium tracking-[-0.03em] @3xl:text-4xl">
+				<dd class="text-figure text-5xl leading-none @3xl:text-6xl">
 					<CountUp value={f.value} />
 				</dd>
 			</div>

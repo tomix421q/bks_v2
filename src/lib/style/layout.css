@@ -2,6 +2,9 @@
 @import 'tw-animate-css';
 @import 'shadcn-svelte/tailwind.css';
 @import '@fontsource-variable/manrope';
+/* Second voice: only for accent words in headings, fact values and the phone number. */
+@import '@fontsource/instrument-serif/400.css';
+@import '@fontsource/instrument-serif/400-italic.css';
 @import './main.css';
 
 @plugin '@tailwindcss/typography';
@@ -69,7 +72,9 @@
 	--glass-shadow-hover:
 		inset 0 1px 0 oklch(1 0 0 / 90%), inset 0 -1px 0 oklch(1 0 0 / 30%),
 		0 2px 4px oklch(0.3 0.04 262 / 8%), 0 30px 60px -22px oklch(0.3 0.08 262 / 38%);
-	--glass-spotlight: oklch(1 0 0 / 60%);
+	/* Cursor light on interactive cards: a soft sapphire glow inside and a lit edge. */
+	--glass-spotlight: oklch(0.72 0.1 262 / 24%);
+	--glass-edge-light: oklch(0.55 0.13 262 / 70%);
 	--glass-pill: oklch(1 0 0 / 70%);
 
 	/* Primary button: sapphire gradient, inner highlight and a coloured glow. */
@@ -92,13 +97,17 @@
 		oklch(0.47 0.13 262) 100%
 	);
 
-	/* Photos lift off the page (PhotoTile). */
-	--photo-shadow: 0 1px 2px oklch(0.3 0.04 262 / 8%), 0 24px 48px -22px oklch(0.3 0.06 262 / 38%);
+	/* Photos lift off the page (PhotoTile) inside a thin milky mat, like a framed print. */
+	--photo-mat: oklch(0.99 0.003 80 / 75%);
+	--photo-shadow:
+		0 0 0 6px var(--photo-mat), 0 0 0 7px oklch(0.24 0.018 262 / 6%),
+		0 1px 2px oklch(0.3 0.04 262 / 8%), 0 24px 48px -22px oklch(0.3 0.06 262 / 38%);
 	color-scheme: light;
 }
 
 @theme inline {
 	--font-sans: 'Manrope Variable', sans-serif;
+	--font-serif: 'Instrument Serif', Georgia, serif;
 	--color-background: var(--background);
 	--color-surface: var(--surface);
 	--color-card: var(--card);
@@ -226,10 +235,30 @@
 	text-wrap: balance;
 }
 @utility text-phone {
-	font-size: clamp(2.25rem, 1.89rem + 1.79vw, 3.5rem); /* 36 → 56 px */
-	line-height: 1.15;
-	font-weight: 500;
-	letter-spacing: -0.03em;
+	font-family: var(--font-serif);
+	font-size: clamp(2.5rem, 2rem + 2.5vw, 4.25rem); /* 40 → 68 px */
+	line-height: 1.1;
+	font-weight: 400;
+	letter-spacing: -0.01em;
+}
+/*
+ * Accent words in headings: the serif italic as a second voice next to Manrope, with the
+ * sapphire sheen. Slightly larger, because the serif has a smaller x-height.
+ * Not `text-accent`: that name is the shadcn `accent` colour utility.
+ */
+@utility type-accent {
+	font-family: var(--font-serif);
+	font-style: italic;
+	font-weight: 400;
+	font-size: 1.08em;
+	letter-spacing: -0.015em;
+}
+/* Large figures (fact values, service parameters) in the serif. */
+@utility text-figure {
+	font-family: var(--font-serif);
+	font-weight: 400;
+	letter-spacing: -0.01em;
+	font-variant-numeric: lining-nums tabular-nums;
 }
 @utility text-lead {
 	font-size: clamp(1.125rem, 1.09rem + 0.18vw, 1.25rem); /* 18 → 20 px */

@@ -69,6 +69,8 @@ export const UI_TEXT = {
 	},
 	footer: {
 		heading: 'Ozvite sa',
+		/** Large line in the footer card; the last word gets the serif accent. */
+		title: 'Povedzte nám, čo plánujete',
 		areaPrefix: 'Pôsobíme:',
 		privacy: 'Ochrana osobných údajov'
 	},
