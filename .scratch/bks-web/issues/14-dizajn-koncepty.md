@@ -4,13 +4,13 @@
 
 **Blocked by:** None (can start immediately)
 
-**Status:** resolved (2026-11-24; prenesenie do webu pokračuje v [tikete 15](15-dizajn-prenesenie-konceptu-d.md))
+**Status:** done
 
 - [x] Q-D1 až Q-D7 sú zodpovedané a zapísané v dizajnovej špecifikácii.
 - [x] 3 koncepty (mobil aj desktop) sú pripravené a jeden je vybraný. **Vybraný je koncept D** (2026-11-24), viď Comments.
 - [x] Tokeny v téme sú upravené podľa výberu, natvrdo zapísané farby sú odstránené (tiket 15).
 - [x] Navigácia a animácia posunu aktívnej položky sú rozhodnuté (viď Inšpirácia).
-- [ ] Splnené akceptačné kritériá dizajnovej špecifikácie (§ 11). Okrem overenia kontrastu nástrojom sú splnené, viď [tiket 15](15-dizajn-prenesenie-konceptu-d.md).
+- [x] Splnené akceptačné kritériá dizajnovej špecifikácie (§ 11), kontrast overený nástrojom, viď [tiket 15](15-dizajn-prenesenie-konceptu-d.md).
 
 ## Viacstránkový web
 

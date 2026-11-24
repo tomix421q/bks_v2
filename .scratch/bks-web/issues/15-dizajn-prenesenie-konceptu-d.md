@@ -4,7 +4,7 @@
 
 **Blocked by:** 01
 
-**Status:** resolved (2026-11-24; kontrast treba ešte overiť nástrojom, viď Comments)
+**Status:** done
 
 - [x] Tokeny z § 0 sú v `:root` v `layout.css`. Blok `.dark`, scoped triedy `.koncept`/`.koncept-d` a nepoužívané tokeny (`chart-*`, `sidebar-*`) sú odstránené.
 - [x] Písmo je Manrope, Roboto je odstránené z importov aj z `package.json`.
@@ -15,11 +15,13 @@
 - [x] Stránky `/`, `/o-nas`, `/sluzby`, `/galeria`, `/kontakt` majú rozloženie z predlohy. Formulár na Kontakte je zatiaľ len vzhľad (odosielanie rieši tiket 10).
 - [x] Odstránené: fotka na pozadí v layoute, `atoms/Carousel.svelte`, `ui/carousel`, `.cardNormalize*`, `utils/textsPaterns.ts`, `static/home/desktopWall*`. Fotky pre predvolený obsah sú zo `static/koncept/`.
 - [x] Statická predloha `src/routes/koncept/` a `src/lib/content/koncept.ts` sú zmazané (texty presunuté do `src/lib/content/`).
-- [ ] Žiadna natvrdo zapísaná farba mimo `components/ui/`. Kontrast textu ≥ 4.5:1, klikateľné plochy ≥ 44 px, žiadne horizontálne pretekanie od 320 px. (Všetko okrem kontrastu je overené, kontrast nástrojom zatiaľ nie.)
+- [x] Žiadna natvrdo zapísaná farba mimo `components/ui/`. Kontrast textu ≥ 4.5:1, klikateľné plochy ≥ 44 px, žiadne horizontálne pretekanie od 320 px.
 - [x] Screenshoty 390 a 1440 px každej stránky porovnané s predlohou `/koncept/d` (pred jej zmazaním), skóre zhody ≥ 8/10.
 - [x] `bun run check` a `bun run lint` prejdú.
 
 ## Comments
+
+**2026-11-24: Kontrast overený nástrojom (po prechode na svetlú tému).** Lighthouse 12 (axe, audit `color-contrast`) na produkčnom builde: prístupnosť 100/100 na `/`, `/kontakt` a `/galeria`, žiadne zlyhanie kontrastu.
 
 **2026-11-24: Prenesené.**
 

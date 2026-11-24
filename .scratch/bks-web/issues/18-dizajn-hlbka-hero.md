@@ -28,6 +28,16 @@
 
 ## Comments
 
+**2026-11-24: Lighthouse zmeraný, porovnanie so stavom pred tiketom chýba.** Lighthouse 12, produkčný build (`vite preview`), mobilný profil:
+
+| Stránka    | Výkon | LCP   | CLS   | Prístupnosť |
+| ---------- | ----- | ----- | ----- | ----------- |
+| `/`        | 71    | 6.6 s | 0     | 100         |
+| `/galeria` | 75    | 6.9 s | 0.053 | 100         |
+| `/kontakt` | 99    | 2.0 s | 0     | 100         |
+
+LCP je hlavná fotka koláže (`/koncept/17.jpg`). Celková veľkosť stránky 1.27 MB, Lighthouse odhaduje úsporu ~1 MB cez WebP a `srcset`. Príčina sú teda neoptimalizované fotky, nie efekty heroa. Rieši to [tiket 06](06-uloziste-obrazky-vzhlad.md) (spracovanie obrázkov). Stav pred tiketom 18 sa nemeral, preto bod ostáva otvorený. Po tikete 06 sa domovská stránka zmeria znova, cieľ výkon ≥ 90.
+
 **2026-11-24: Hotové okrem Lighthouse.**
 
 - **Štruktúra:** `PhotoCollage` dostáva snippet `intro` (na domove `PageIntro`) a prop `cta`. Na md+ je fotka 1 ukotvená k vrchu nadpisu (`top-intro`), takže ostane vedľa neho, aj keď majiteľ zmení slogan. Text heroa na md+ končí na 60 % šírky (pravý padding), fotka 1 začína na 64 %. Overené pri 768, 1024 a 1440 px.
