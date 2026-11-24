@@ -54,7 +54,12 @@ export const UI_TEXT = {
 		primaryShort: 'Cenová ponuka',
 		call: 'Zavolať',
 		galleryAll: 'Celá galéria',
+		servicesAll: 'Všetky služby',
 		aboutMore: 'Viac o nás'
+	},
+	hero: {
+		/** Eyebrow above the home h1, followed by the service area from the DB. */
+		eyebrow: 'Obkladačské práce'
 	},
 	nav: {
 		label: 'Hlavná navigácia',

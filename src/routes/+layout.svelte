@@ -4,6 +4,7 @@
 	import SiteHeader from '$lib/components/organism/SiteHeader.svelte';
 	import SiteFooter from '$lib/components/organism/SiteFooter.svelte';
 	import Grain from '$lib/components/atoms/Grain.svelte';
+	import MarbleBackdrop from '$lib/components/atoms/MarbleBackdrop.svelte';
 	import { onNavigate } from '$app/navigation';
 	import { prefersReducedMotion } from 'svelte/motion';
 
@@ -26,6 +27,7 @@
 
 <svelte:head><link rel="icon" href={favicon} /></svelte:head>
 
+<MarbleBackdrop />
 <Grain />
 <SiteHeader company={data.content.company} />
 <main>

@@ -9,6 +9,7 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
 	import type { Photo } from '$lib/content/site';
+	import Button from '$lib/components/atoms/Button.svelte';
 	import GlassPanel from '$lib/components/atoms/GlassPanel.svelte';
 	import PhotoTile from '$lib/components/atoms/PhotoTile.svelte';
 
@@ -74,32 +75,26 @@
 {#snippet caption()}
 	<GlassPanel
 		as="p"
-		class="absolute top-3 left-3 max-w-[calc(100%-1.5rem)] truncate rounded-full px-4 py-2 text-sm motion-safe:animate-fade motion-safe:[animation-delay:500ms] md:top-auto md:bottom-4 md:left-4"
+		strong
+		class="absolute top-3 left-3 flex max-w-[calc(100%-1.5rem)] items-center gap-2 rounded-full px-4 py-2 text-sm font-medium motion-safe:animate-fade motion-safe:[animation-delay:700ms] md:top-auto md:bottom-4 md:left-4"
 	>
-		{first.photo.title}
+		<span aria-hidden="true" class="size-1.5 shrink-0 rounded-full bg-brand"></span>
+		<span class="truncate">{first.photo.title}</span>
 	</GlassPanel>
 {/snippet}
 
 {#snippet action()}
 	{#if cta}
 		<!-- On mobile photo 2 is cropped on the right, so the CTA is anchored to its visible right edge. -->
-		<GlassPanel
-			as="a"
-			href={cta.href}
-			class="absolute right-[calc(6.25%+0.75rem)] bottom-3 inline-flex min-h-11 items-center rounded-full px-4 text-sm font-medium whitespace-nowrap focus-ring transition-colors duration-200 ease-out hover:bg-card/90 motion-safe:animate-fade motion-safe:[animation-delay:600ms] sm:px-5 sm:text-base md:right-auto md:bottom-4 md:left-4"
+		<div
+			class="absolute right-[calc(6.25%+0.75rem)] bottom-3 motion-safe:animate-fade motion-safe:[animation-delay:800ms] md:right-auto md:bottom-4 md:left-4"
 		>
-			{cta.label}
-		</GlassPanel>
+			<Button href={cta.href} variant="glass" size="sm" class="glass-strong">{cta.label}</Button>
+		</div>
 	{/if}
 {/snippet}
 
 <div class="relative isolate overflow-x-clip">
-	<!-- Brand glow behind the heading and the collage; static, painted under all content. -->
-	<div
-		aria-hidden="true"
-		class="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[min(1100px,200vw)] bg-[radial-gradient(ellipse_70%_55%_at_65%_35%,color-mix(in_oklch,var(--brand)_10%,transparent),transparent_70%)]"
-	></div>
-
 	<!--
 		On md+ photo 1 starts at 64 % of the width, so the intro text must end at 60 %. The right
 		padding is the distance from the page-container's right edge (max 1296 px) to 60vw.

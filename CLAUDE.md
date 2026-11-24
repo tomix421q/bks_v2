@@ -21,6 +21,7 @@ SvelteKit 2 + Svelte 5 (runes), TypeScript, `adapter-node`, Drizzle ORM + SQLite
 
 - Appka je priamo v koreni repa (`src/`, `package.json`, `drizzle.config.ts`).
 - Príkazy: `bun run dev`, `bun run check`, `bun run lint`, `bun run format`, `bun run test` (Vitest, zavedie ho prvý tiket).
+- Testy sú v `tests/` (štruktúra zrkadlí `src/lib`), nie vedľa kódu. Pravidlo je v globálnom `~/.claude/CLAUDE.md`.
 - DB: schéma je v `src/lib/server/db/schema.ts`. Lokálna DB je `local.db` (`DATABASE_URL` v `.env`).
   - Na lokálnej DB smieš spustiť `bun run db:push` / `db:generate`.
   - Proti produkčnej DB (VPS) Claude **nikdy** nič nespúšťa. Migrácie na produkcii robí používateľ.
@@ -39,7 +40,7 @@ SvelteKit 2 + Svelte 5 (runes), TypeScript, `adapter-node`, Drizzle ORM + SQLite
 - **Zákaz duplicity UI:** nekopíruj bloky markupu. Opakovanú kartu, sekciu alebo zoznam sprav ako jeden komponent s `$props()` alebo snippetmi.
 - **Farby:** iba sémantické tokeny z témy (`bg-background`, `bg-card`, `text-primary`, `text-muted-foreground`, `border-border`, `chart-*`). Priame farby ako `bg-blue-500` sú zakázané.
 - **Nový univerzálny komponent:** najprv navrhni riešenie v chate, potom ho vytvor v `components/atoms/`.
-- **Dizajn:** tmavé glass karty a fullscreen fotky na pozadí. Dizajn sa ešte bude meniť, preto ho nemeň plošne bez dohody.
+- **Dizajn:** smer „Mramor“ (svetlý luxus: perleťový podklad so svetelnými škvrnami, sklenené karty, viď § M dizajnovej špecifikácie). Dizajn sa ešte bude meniť, preto ho nemeň plošne bez dohody.
 - **Responzivita a pohyb:** všetko mobile-first. Animácie musia rešpektovať `prefers-reduced-motion`.
 
 ## Kontext pre code review

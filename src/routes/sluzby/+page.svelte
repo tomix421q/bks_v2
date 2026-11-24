@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { PAGES, ROUTES, UI_TEXT, pageTitle } from '$lib/content/site';
 	import PageIntro from '$lib/components/atoms/PageIntro.svelte';
-	import Pill from '$lib/components/atoms/Pill.svelte';
+	import Button from '$lib/components/atoms/Button.svelte';
 	import ServiceList from '$lib/components/atoms/ServiceList.svelte';
 	import { reveal } from '$lib/attachments/reveal';
 
@@ -29,6 +29,6 @@
 		</ul>
 	</div>
 	<div {@attach reveal()} class="mt-stack">
-		<Pill href={ROUTES.contact} primary>{UI_TEXT.cta.primary}</Pill>
+		<Button href={ROUTES.contact} size="lg" arrow>{UI_TEXT.cta.primary}</Button>
 	</div>
 </section>

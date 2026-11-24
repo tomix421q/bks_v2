@@ -16,7 +16,7 @@
 	const classes = $derived(
 		// The inset hairline sits above the image, so light walls in a photo never melt into the page.
 		cn(
-			'group relative block overflow-hidden rounded-md bg-card shadow-(--photo-shadow) after:pointer-events-none after:absolute after:inset-0 after:rounded-[inherit] after:ring-1 after:ring-hairline after:ring-inset',
+			'group relative block overflow-hidden rounded-2xl bg-card shadow-(--photo-shadow) after:pointer-events-none after:absolute after:inset-0 after:rounded-[inherit] after:ring-1 after:ring-hairline after:ring-inset',
 			className
 		)
 	);

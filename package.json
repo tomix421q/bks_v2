@@ -52,5 +52,8 @@
 		"db:migrate": "drizzle-kit migrate",
 		"db:studio": "drizzle-kit studio"
 	},
-	"type": "module"
+	"type": "module",
+	"dependencies": {
+		"motion": "^14.14.0"
+	}
 }

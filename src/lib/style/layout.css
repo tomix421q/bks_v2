@@ -7,45 +7,93 @@
 @plugin '@tailwindcss/typography';
 
 /*
- * Light-only theme (2026-11-24): concept D layout on warm "stone" off-white with graphite text
- * (.scratch/dizajn-smer/spec.md § 0 and § 4.1). Neutrals keep a warm hue (~70) to match the
- * stone and wood in the photos.
+ * Concept "Mramor" (2026-11-24): light luxury. A muted pearl / marble ground (never pure white),
+ * deep ink text with a hint of the logo blue, and coloured light spots behind real glass
+ * surfaces. Neutrals sit between warm stone (hue ~80) and the brand blue (hue ~262).
  */
 :root {
-	--background: oklch(0.935 0.009 75);
-	--surface: oklch(0.905 0.01 75);
-	--card: oklch(0.885 0.011 75);
-	--card-foreground: oklch(0.22 0.005 60);
-	--grout: oklch(0.83 0.01 75);
-	--foreground: oklch(0.22 0.005 60);
-	--muted: oklch(0.885 0.011 75);
-	--muted-foreground: oklch(0.44 0.008 60);
-	--popover: oklch(0.96 0.006 75);
-	--popover-foreground: oklch(0.22 0.005 60);
+	--background: oklch(0.925 0.008 80);
+	--surface: oklch(0.9 0.009 80);
+	--card: oklch(0.885 0.01 80);
+	--card-foreground: oklch(0.24 0.018 262);
+	--grout: oklch(0.24 0.018 262 / 12%);
+	--foreground: oklch(0.24 0.018 262);
+	--muted: oklch(0.885 0.01 80);
+	--muted-foreground: oklch(0.43 0.016 262);
+	--popover: oklch(0.96 0.006 80);
+	--popover-foreground: oklch(0.24 0.018 262);
 	--brand: #3c65b1;
 	--brand-hover: oklch(from #3c65b1 calc(l - 0.06) c h);
 	--primary: oklch(0.5 0.13 262);
 	--primary-foreground: oklch(0.99 0.003 262);
-	--secondary: oklch(0.885 0.011 75);
-	--secondary-foreground: oklch(0.22 0.005 60);
-	--accent: oklch(0.885 0.011 75);
-	--accent-foreground: oklch(0.22 0.005 60);
+	--secondary: oklch(0.885 0.01 80);
+	--secondary-foreground: oklch(0.24 0.018 262);
+	--accent: oklch(0.885 0.01 80);
+	--accent-foreground: oklch(0.24 0.018 262);
 	--success: oklch(0.52 0.13 150);
 	--destructive: oklch(0.55 0.2 27);
-	--border: oklch(0.22 0.005 60 / 12%);
-	--input: oklch(0.22 0.005 60 / 20%);
+	--border: oklch(0.24 0.018 262 / 12%);
+	--input: oklch(0.24 0.018 262 / 20%);
 	--ring: oklch(0.5 0.13 262);
 	--radius: 0.625rem;
+
+	/* Champagne: decorative only (dots, edges), never for text. */
+	--champagne: oklch(0.79 0.055 78);
+
+	/* Marble ground (atoms/MarbleBackdrop.svelte): soft light spots and faint veins. */
+	--glow-brand: oklch(0.62 0.13 262 / 32%);
+	--glow-sky: oklch(0.84 0.07 235 / 60%);
+	--glow-warm: oklch(0.88 0.06 75 / 60%);
+	--glow-rose: oklch(0.85 0.05 35 / 55%);
+
 	/*
-	 * Glass (spec § 0 "Sklo", § 4.6 point 2; used only by atoms/GlassPanel.svelte).
-	 * Light glass with dark text: the white edge highlight reads as a reflection, the hairline
-	 * is a dark line at low opacity.
+	 * Glass (the `glass` utility below is the only place with the recipe). Light glass over the
+	 * marble: a milky fill, a bright edge, a diagonal sheen and a soft tinted shadow.
+	 * `glass-strong` is for glass over photos, where the fill stays >= 82 % for 4.5:1 text.
 	 */
-	--hairline: oklch(0.22 0.005 60 / 10%);
-	--glass-edge: linear-gradient(to bottom, oklch(1 0 0 / 60%), oklch(1 0 0 / 0%) 1rem);
-	--glass-highlight: inset 0 1px 0 oklch(1 0 0 / 70%);
-	/* Photos lift slightly off the page (PhotoTile). */
-	--photo-shadow: 0 1px 2px oklch(0.22 0.005 60 / 8%), 0 16px 40px -16px oklch(0.22 0.005 60 / 25%);
+	--hairline: oklch(0.24 0.018 262 / 10%);
+	--glass-fill: oklch(0.985 0.004 80 / 46%);
+	--glass-fill-strong: oklch(0.97 0.005 80 / 84%);
+	--glass-fill-hover: oklch(0.99 0.003 80 / 66%);
+	--glass-border: oklch(1 0 0 / 70%);
+	--glass-sheen: linear-gradient(
+		135deg,
+		oklch(1 0 0 / 55%) 0%,
+		oklch(1 0 0 / 0%) 38%,
+		oklch(1 0 0 / 0%) 68%,
+		oklch(1 0 0 / 20%) 100%
+	);
+	--glass-shadow:
+		inset 0 1px 0 oklch(1 0 0 / 85%), inset 0 -1px 0 oklch(1 0 0 / 25%),
+		0 1px 2px oklch(0.3 0.04 262 / 6%), 0 18px 40px -18px oklch(0.3 0.06 262 / 28%);
+	--glass-shadow-hover:
+		inset 0 1px 0 oklch(1 0 0 / 90%), inset 0 -1px 0 oklch(1 0 0 / 30%),
+		0 2px 4px oklch(0.3 0.04 262 / 8%), 0 30px 60px -22px oklch(0.3 0.08 262 / 38%);
+	--glass-spotlight: oklch(1 0 0 / 60%);
+	--glass-pill: oklch(1 0 0 / 70%);
+
+	/* Primary button: sapphire gradient, inner highlight and a coloured glow. */
+	--button-primary: linear-gradient(180deg, oklch(0.54 0.13 262), oklch(0.44 0.125 264));
+	--button-primary-shadow:
+		inset 0 1px 0 oklch(1 0 0 / 30%), inset 0 -1px 0 oklch(0.3 0.1 264 / 40%),
+		0 10px 24px -10px oklch(0.5 0.13 262 / 65%);
+	--button-primary-shadow-hover:
+		inset 0 1px 0 oklch(1 0 0 / 35%), inset 0 -1px 0 oklch(0.3 0.1 264 / 40%),
+		0 18px 36px -12px oklch(0.5 0.13 262 / 80%);
+	--button-shine: linear-gradient(100deg, transparent 25%, oklch(1 0 0 / 45%) 50%, transparent 75%);
+
+	/* Accent text: sapphire to deep ink and back; every stop is >= 4.5:1 on the ground. */
+	--text-shine: linear-gradient(
+		100deg,
+		oklch(0.47 0.13 262) 0%,
+		oklch(0.34 0.1 264) 30%,
+		oklch(0.5 0.13 258) 50%,
+		oklch(0.34 0.1 264) 70%,
+		oklch(0.47 0.13 262) 100%
+	);
+
+	/* Photos lift off the page (PhotoTile). */
+	--photo-shadow: 0 1px 2px oklch(0.3 0.04 262 / 8%), 0 24px 48px -22px oklch(0.3 0.06 262 / 38%);
 	color-scheme: light;
 }
 
@@ -63,6 +111,7 @@
 	--color-popover-foreground: var(--popover-foreground);
 	--color-brand: var(--brand);
 	--color-brand-hover: var(--brand-hover);
+	--color-champagne: var(--champagne);
 	--color-primary: var(--primary);
 	--color-primary-foreground: var(--primary-foreground);
 	--color-secondary: var(--secondary);
@@ -100,6 +149,10 @@
 	--animate-rise: rise 0.9s var(--ease-out-expo) both;
 	--animate-rise-fade: rise-fade 0.9s var(--ease-out-expo) both;
 	--animate-fade: fade 0.9s var(--ease-out-expo) both;
+	--animate-word: word-in 1.1s var(--ease-out-expo) both;
+	--animate-shine: shine 7s linear infinite;
+	--animate-drift-a: drift-a 38s ease-in-out infinite alternate;
+	--animate-drift-b: drift-b 46s ease-in-out infinite alternate;
 
 	/* Transform-only, so LCP elements (h1, first photos) are never invisible. */
 	@keyframes rise {
@@ -118,6 +171,30 @@
 			opacity: 0;
 		}
 	}
+	/* Heading words slide up and sharpen; opacity stays 1 (the h1 is the LCP element). */
+	@keyframes word-in {
+		from {
+			translate: 0 0.45em;
+			filter: blur(10px);
+		}
+	}
+	@keyframes shine {
+		to {
+			background-position: -200% 0;
+		}
+	}
+	@keyframes drift-a {
+		to {
+			translate: 8vw 6vh;
+			scale: 1.15;
+		}
+	}
+	@keyframes drift-b {
+		to {
+			translate: -10vw -5vh;
+			scale: 0.9;
+		}
+	}
 }
 
 /* Shared page width: 1296 px max, side padding 16 → 64 px. */
@@ -129,7 +206,7 @@
 /* Fluid type scale (spec § 0, ticket 16). Display is 36 px at 320 px so long Slovak words fit. */
 @utility text-display {
 	font-size: clamp(2.25rem, 1.18rem + 5.36vw, 6rem); /* 36 → 96 px */
-	line-height: 1;
+	line-height: 1.02;
 	font-weight: 500;
 	letter-spacing: -0.05em;
 	text-wrap: balance;
@@ -161,20 +238,38 @@
 }
 
 /*
- * Scroll reveal, driven by the `reveal` attachment (src/lib/attachments/reveal.ts).
- * Elements are visible by default; only JS sets data-reveal="hidden", and only with motion allowed.
+ * Glass recipe (concept Mramor). The only place with it: GlassPanel, GlassCard and the glass
+ * Button use these utilities; their declarations are never copied. Add `glass-strong` over
+ * photos. Without backdrop-filter support the fill falls back to the strong, almost opaque one.
  */
-@media (prefers-reduced-motion: no-preference) {
-	/* Hiding is instant; only the way in is animated. */
-	[data-reveal='shown'] {
-		transition:
-			opacity 0.7s var(--ease-out-expo),
-			translate 0.7s var(--ease-out-expo);
-		transition-delay: var(--reveal-delay, 0ms);
+@utility glass {
+	border: 1px solid var(--glass-border);
+	background-color: var(--glass-current, var(--glass-fill));
+	background-image: var(--glass-sheen);
+	box-shadow: var(--glass-elevation, var(--glass-shadow));
+	-webkit-backdrop-filter: blur(22px) saturate(170%);
+	backdrop-filter: blur(22px) saturate(170%);
+	@supports not (backdrop-filter: blur(1px)) {
+		background-color: var(--glass-fill-strong);
 	}
-	[data-reveal='hidden'] {
-		opacity: 0;
-		translate: 0 0.75rem;
+}
+@utility glass-strong {
+	--glass-current: var(--glass-fill-strong);
+}
+/* Raised glass (hover, scrolled nav): a deeper shadow through the same recipe. */
+@utility glass-lifted {
+	--glass-elevation: var(--glass-shadow-hover);
+}
+
+/* Slowly moving sapphire sheen for accent words (after Magic UI "Animated Shiny Text"). */
+@utility text-shine {
+	background-image: var(--text-shine);
+	background-size: 200% 100%;
+	-webkit-background-clip: text;
+	background-clip: text;
+	color: transparent;
+	@media (prefers-reduced-motion: no-preference) {
+		animation: var(--animate-shine);
 	}
 }
 

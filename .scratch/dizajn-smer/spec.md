@@ -1,11 +1,25 @@
 # Dizajnový smer webu BKS · Špecifikácia
 
-> Stav: **schválený smer: koncept D** · 2026-11-24 (viď § 0, ktorý má prednosť pred § 3–6 všade, kde sa líšia)
+> Stav: **schválený smer: Mramor** · 2026-11-24 (§ M má prednosť pred § 0, § 0 pred § 3–6 všade, kde sa líšia)
 > Zjemňuje [hlavnú špecifikáciu](../bks-web/spec.md) v časti dizajn. Nič v nej nerozporuje, iba ju dopĺňa.
 > Pojmy podľa [`GLOSSARY.md`](../../GLOSSARY.md) (galéria, fotka, popis fotky, pripnutá fotka, hlavná fotka, fakt, služba, doplnková služba, dopyt, cenová ponuka, pôsobnosť).
 > **Úprava 2026-11-24:** galéria je jedna stena fotiek bez realizácií a kategórií. Úvod ukazuje prvých 8 fotiek v poradí galérie (najprv pripnuté, potom najnovšie). Hlavná fotka je jedna a statická.
 
-## 0. Schválený smer: koncept D (2026-11-24)
+## M. Schválený smer: Mramor (2026-11-24)
+
+Tomáš: koncept D bol „málo luxusný“: svetlý podklad bil do očí, tlačidlá boli obyčajné, chýbala hravosť a sklo nebolo vidieť. Traja dizajnéri (subagenti) pripravili koncepty Mramor, Travertín a Onyx. Vyhral **Mramor: svetlý luxus, „hotelové lobby“**. Z konceptu D ostáva typografia (Manrope, veľký `h1`), koláž v hero a stena fotiek. Nižšie uvedené body nahrádzajú § 0. Pokračovanie rieši [tiket 20](../bks-web/issues/20-dizajn-mramor-dokoncenie.md).
+
+| Oblasť           | Rozhodnutie                                                                                                                                                                                                                                                                                                                                                                                                      |
+| ---------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Podklad          | Tlmený perleťový mramor so žilkami (`MarbleBackdrop`, iba vo verejnom webe, nie v administrácii). Za ním veľmi pomaly plávajú svetelné škvrny: modrá z loga, nebeská, ružovkastá a teplá (`--glow-*`). Teplú zložku Tomáš chcel „o máličko menej žltú“, preto je `--glow-warm` odsýtená. Škvrny sú dôvod, prečo je sklo vidieť.                                                                                  |
+| Sklo             | **Sklo je hlavný materiál**, nie výnimka. Recept je iba v `layout.css` ako utility `glass` (mliečna výplň ~46 %), `glass-strong` (84 %, nad fotkami a v hlavičke po scrolle, kvôli kontrastu ≥ 4.5:1) a `glass-lifted` (hover). Sklenené sú karty služieb, fakty, formulár, pätička „Ozvite sa“, hlavička a popisky na fotkách.                                                                                  |
+| Tlačidlá         | Atóm `Button` (nahradil `Pill`): `primary` zafírový prechod so žiarou a leskom pri hoveri, `glass`, `link` s rastúcim podčiarknutím. `arrow` pridá šípku, ktorá sa posunie. `primary` a `glass` sa jemne ťahajú ku kurzoru (`attachments/magnetic.ts`). Tiene sú povolené.                                                                                                                                       |
+| Karty            | `GlassCard`: veľké zaoblenie, svetlo sleduje kurzor (`attachments/spotlight.ts`), jemné nadvihnutie. Služby sú mriežka sklenených kariet s číslom a štítkom parametra (nahrádza zoznam s čiarami).                                                                                                                                                                                                               |
+| Navigácia        | Plávajúca sklenená kapsula (nahrádza lištu cez celú šírku). Pod odkazmi sa za kurzorom posúva svetlá sklenená „pilulka“, bez JS má aktívna položka statickú.                                                                                                                                                                                                                                                     |
+| Nadpisy a štítky | `SplitHeading`: slová `h1` sa vysunú a zaostria (čisté CSS, text nikdy nie je neviditeľný kvôli LCP), posledné slovo má pomalý zafírový lesk. `Eyebrow`: malý štítok nad nadpisom s krátkou modrou čiarou (pulzujúca šampanská bodka pôsobila lacno a bola odstránená). `SectionHeader`: nadpis sekcie s akciou vpravo.                                                                                          |
+| Pohyb            | Iba `motion` a CSS, bez WebGL. `Reveal` a attachment `reveal` (zjavenie, nadvihnutie, zaostrenie pri scrolle), `CountUp` pre fakty. Obsah sa skrýva iba na klientovi a iba pod hranou obrazovky, bez JS je všetko viditeľné. Všetko sa vypne pri `prefers-reduced-motion`. Efekty z knižníc (Svelte Bits, sv-animations) sú prepísané do vlastných atómov so zdrojom v komentári, stránky cudzí kód neimportujú. |
+
+## 0. Koncept D (2026-11-24, nahradený § M tam, kde sa líšia)
 
 Tomáš vybral koncept D podľa referencie <https://guymoorhouse.com/> (tmavý režim). Statická predloha beží na `/koncept/d` (+ `o-nas`, `sluzby`, `galeria`, `kontakt`), kód je v `src/routes/koncept/d/`. Prenesenie do reálneho webu rieši [tiket 15](../bks-web/issues/15-dizajn-prenesenie-konceptu-d.md).
 

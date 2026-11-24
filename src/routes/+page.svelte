@@ -1,12 +1,13 @@
 <script lang="ts">
 	import { PAGES, PHOTOS, ROUTES, UI_TEXT, pageTitle } from '$lib/content/site';
+	import Button from '$lib/components/atoms/Button.svelte';
 	import FactList from '$lib/components/atoms/FactList.svelte';
 	import PageIntro from '$lib/components/atoms/PageIntro.svelte';
-	import Pill from '$lib/components/atoms/Pill.svelte';
+	import Reveal from '$lib/components/atoms/Reveal.svelte';
+	import SectionHeader from '$lib/components/atoms/SectionHeader.svelte';
 	import ServiceList from '$lib/components/atoms/ServiceList.svelte';
 	import PhotoCollage from '$lib/components/organism/PhotoCollage.svelte';
 	import WorkGrid from '$lib/components/organism/WorkGrid.svelte';
-	import { reveal } from '$lib/attachments/reveal';
 
 	let { data } = $props();
 
@@ -20,40 +21,43 @@
 	<title>{pageTitle(P.title)}</title>
 </svelte:head>
 
-<PhotoCollage
-	photos={collage}
-	label={UI_TEXT.collageLabel}
-	href={ROUTES.gallery}
-	cta={{ href: ROUTES.contact, label: UI_TEXT.cta.primary }}
->
+<PhotoCollage photos={collage} label={UI_TEXT.collageLabel} href={ROUTES.gallery}>
 	{#snippet intro()}
-		<PageIntro title={data.content.tagline} lead={data.content.introText} />
+		<PageIntro
+			title={data.content.tagline}
+			lead={data.content.introText}
+			eyebrow="{UI_TEXT.hero.eyebrow} · {data.content.company.serviceArea}"
+		>
+			{#snippet actions()}
+				<Button href={ROUTES.contact} size="lg" arrow>{UI_TEXT.cta.primary}</Button>
+				<Button href={ROUTES.gallery} variant="glass" size="lg">{UI_TEXT.cta.galleryAll}</Button>
+			{/snippet}
+		</PageIntro>
 	{/snippet}
 </PhotoCollage>
 
 <section class="page-container mt-section">
-	<h2 {@attach reveal()} class="text-base font-medium">{P.servicesHeading}</h2>
-	<div class="mt-4"><ServiceList services={data.content.services} /></div>
+	<SectionHeader title={P.servicesHeading} class="mb-stack">
+		{#snippet actions()}
+			<Button href={ROUTES.services} variant="link" arrow>{UI_TEXT.cta.servicesAll}</Button>
+		{/snippet}
+	</SectionHeader>
+	<ServiceList services={data.content.services} />
 </section>
 
 <section class="page-container mt-section-lg">
-	<div {@attach reveal()} class="mb-stack flex flex-wrap items-end justify-between gap-4">
-		<div>
-			<h2 class="text-heading">{P.workHeading}</h2>
-			<p class="mt-1 text-base text-muted-foreground">{P.workLead}</p>
-		</div>
-		<Pill href={ROUTES.gallery}>{UI_TEXT.cta.galleryAll}</Pill>
-	</div>
+	<SectionHeader title={P.workHeading} lead={P.workLead} class="mb-stack">
+		{#snippet actions()}
+			<Button href={ROUTES.gallery} variant="glass" arrow>{UI_TEXT.cta.galleryAll}</Button>
+		{/snippet}
+	</SectionHeader>
 	<WorkGrid photos={workPreview} href={ROUTES.gallery} />
 </section>
 
 <section class="page-container mt-section-lg pb-section-lg">
-	<div {@attach reveal()}>
-		<p class="text-base text-muted-foreground">{P.whyLabel}</p>
-		<h2 class="mt-2 max-w-[18ch] text-statement">{PAGES.about.heading}</h2>
-	</div>
+	<SectionHeader eyebrow={P.whyLabel} title={PAGES.about.heading} size="statement" />
 	<div class="mt-stack"><FactList facts={data.content.facts} /></div>
-	<div {@attach reveal()} class="mt-stack">
-		<Pill href={ROUTES.about}>{UI_TEXT.cta.aboutMore}</Pill>
-	</div>
+	<Reveal class="mt-stack">
+		<Button href={ROUTES.about} variant="glass" arrow>{UI_TEXT.cta.aboutMore}</Button>
+	</Reveal>
 </section>
