@@ -1,6 +1,6 @@
-# 20: Dizajn: dokončenie smeru Mramor
+# 20: Dizajn: smer Mramor
 
-**What to build:** [Dizajnová špecifikácia § M](../../dizajn-smer/spec.md). Domovská stránka, hlavička, pätička a formulár už sú v jazyku Mramor. Zvyšné stránky ho iba preberajú cez tlačidlá a karty. Tento tiket ich dotiahne podľa dizajnového review a overí, že luxusný vzhľad neškodí výkonu ani prístupnosti.
+**What to build:** [Dizajnová špecifikácia § M](../../dizajn-smer/spec.md). Domovská stránka, hlavička, pätička a formulár už sú v jazyku Mramor. Zvyšné stránky ho iba preberajú cez tlačidlá a karty. Tento tiket ich dotiahne podľa dizajnového review a overí, že luxusný vzhľad neškodí výkonu ani prístupnosti. Je to jediný dizajnový tiket: hotové tikety 14–19 sú zlúčené do sekcie [História](#história-tikety-1419) nižšie.
 
 **Blocked by:** —
 
@@ -19,8 +19,8 @@
 ### Zostáva
 
 - [ ] O nás, Služby, Galéria a Kontakt sú v rovnakom jazyku ako domov. Horná časť podstránok nemá prázdne miesto (~150 px) medzi úvodom a obsahom. Markup sa nekopíruje.
-- [ ] Lighthouse na mobile (domov, galéria): výkon ≥ 90, CLS < 0.1. Ak plávajúce škvrny alebo plochy s `backdrop-filter` stoja snímky, na mobile ich stlmiť alebo zastaviť. Overiť aj váhu Instrument Serif (načíta sa iba `latin` a `latin-ext` podľa `unicode-range`).
-- [ ] Kontrast textu na `glass` a `glass-strong` je nameraný v prehliadači nad najsvetlejšou fotkou a najsvetlejšou škvrnou (≥ 4.5:1). Výsledok je zapísaný v Comments.
+- [ ] Lighthouse na mobile (domov, galéria): výkon ≥ 90, CLS < 0.1. Posledné meranie (pred Mramorom) bolo 71 / 75, LCP brzdia neoptimalizované fotky, viď História a [tiket 06](06-uloziste-obrazky-vzhlad.md). Ak plávajúce škvrny alebo plochy s `backdrop-filter` stoja snímky, na mobile ich stlmiť alebo zastaviť. Overiť aj váhu Instrument Serif (načíta sa iba `latin` a `latin-ext` podľa `unicode-range`).
+- [ ] Kontrast textu na `glass` a `glass-strong` je nameraný v prehliadači nad najsvetlejšou fotkou a najsvetlejšou škvrnou (≥ 4.5:1), aj neaktívne odkazy navigácie (`text-muted-foreground`). Výsledok je zapísaný v Comments. Staré merania platili pre recept so 85 % výplňou, Mramor ho zmenil.
 - [ ] `CountUp` číta čítačka obrazovky iba ako konečnú hodnotu (meniace sa čísla sú `aria-hidden`).
 - [ ] Galéria: osirelý posledný riadok vyplniť (napr. karta „Máte podobný projekt?“).
 - [ ] Služby, „Vybavíme aj“: z obyčajného zoznamu spraviť riadky s hairline alebo sklenený pás.
@@ -36,6 +36,17 @@
 - Prechod fotky z mriežky do lightboxu cez View Transitions (až s tiketom 09).
 
 **Čo nerobiť:** kurzorové efekty, ďalšie nekonečné animácie, ďalšie farby, preloader, gradientové nadpisy všade, ikony pri službách, `blur` skla nad 22 px.
+
+## História (tikety 14–19)
+
+Všetky boli hotové 2026-11-24. Platné rozhodnutia sú v [dizajnovej špecifikácii](../../dizajn-smer/spec.md) (§ M, potom § 0), detaily v git histórii.
+
+- **14 – koncepty:** z konceptov A–D vyhral D (redakčný štýl podľa guymoorhouse.com). Písmo Manrope, škára ako motív vypadla, žiadna fotka cez celú šírku, hero = veľký nadpis a koláž. Na mobile si návštevník prepne galériu 1 ⇄ 2 stĺpce.
+- **15 – prenesenie konceptu D:** tokeny v téme, žiadne natvrdo zapísané farby, prechod na svetlú tému. Lighthouse prístupnosť 100 na `/`, `/kontakt`, `/galeria`.
+- **16 – plynulá typografia a pohyb:** fluid tokeny cez `clamp()` (`text-display` 36→96 px, `text-statement`, `text-heading`, `text-lead`, `text-phone`, rozostupy `section`, `intro`, `stack`), tokeny pohybu (`--ease-out-expo`, `--ease-spring`, `rise`, `fade`), CSS vstup heroa bez straty priehľadnosti `h1` (LCP), attachment `reveal`, crossfade stránok cez View Transitions, ručný FLIP pri prepnutí mriežky galérie.
+- **17 – GlassPanel:** jeden atóm so sklom, bez podpory `backdrop-filter` je plocha plná. V Mramore recept prešiel do utilít `glass` / `glass-strong` v `layout.css`.
+- **18 – hĺbka heroa:** koláž ukotvená k nadpisu, sklo na fotkách, žiara značky, parallax cez `scroll(root)` (nie `view()`, inak by fotky boli posunuté už pri načítaní). Lighthouse (mobil, produkčný build): `/` 71 (LCP 6.6 s), `/galeria` 75 (LCP 6.9 s, CLS 0.053), `/kontakt` 99. Príčina sú fotky bez WebP a `srcset` (~1 MB úspory), nie efekty.
+- **19 – tilt a zrnitosť:** attachment `tilt` (max. 3°, iba jemný ukazovateľ a bez reduced motion) na koláži a kartách galérie, statická SVG zrnitosť `Grain` pod obsahom.
 
 ## Comments
 
