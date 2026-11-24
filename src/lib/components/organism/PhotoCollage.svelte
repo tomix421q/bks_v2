@@ -1,8 +1,9 @@
 <!--
 	Home hero (spec § 4.6, ticket 18): the intro, a soft brand glow and a collage of 4 photos.
 	On desktop the first photo is anchored to the top of the heading, so it sits beside it whatever
-	the heading length; the other photos follow below the intro. Only one pair of photos overlaps
-	(≤ 25 % of the smaller one) and the viewport edge crops photos on the right side only.
+	the heading length; the other photos follow below the intro. On md+ photos never touch (on a
+	light page an edge-to-edge pair reads as a layout bug); the viewport edge crops photos on the
+	right side only.
 	Photo 1 carries a glass caption, photo 2 the glass CTA.
 -->
 <script lang="ts">
@@ -41,7 +42,7 @@
 			parallax: 0
 		},
 		{
-			slot: 'left-[4%] top-[72vw] w-[34%] md:left-[36%] md:top-[8vw] md:w-[20%]',
+			slot: 'left-[4%] top-[72vw] w-[34%] md:left-[42%] md:top-[8vw] md:w-[20%]',
 			tile: 'motion-safe:animate-rise-fade motion-safe:[animation-delay:350ms]',
 			eager: false,
 			parallax: 70
@@ -96,7 +97,7 @@
 	<!-- Brand glow behind the heading and the collage; static, painted under all content. -->
 	<div
 		aria-hidden="true"
-		class="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[min(1100px,200vw)] bg-[radial-gradient(ellipse_70%_55%_at_65%_35%,color-mix(in_oklch,var(--brand)_18%,transparent),transparent_70%)]"
+		class="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[min(1100px,200vw)] bg-[radial-gradient(ellipse_70%_55%_at_65%_35%,color-mix(in_oklch,var(--brand)_10%,transparent),transparent_70%)]"
 	></div>
 
 	<!--

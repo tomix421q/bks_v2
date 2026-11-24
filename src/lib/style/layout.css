@@ -6,40 +6,47 @@
 
 @plugin '@tailwindcss/typography';
 
-/* Dark-only theme, approved concept D (.scratch/dizajn-smer/spec.md § 0 and § 4.1). */
+/*
+ * Light-only theme (2026-11-24): concept D layout on warm "stone" off-white with graphite text
+ * (.scratch/dizajn-smer/spec.md § 0 and § 4.1). Neutrals keep a warm hue (~70) to match the
+ * stone and wood in the photos.
+ */
 :root {
-	--background: oklch(0.235 0.003 60);
-	--surface: oklch(0.27 0.004 60);
-	--card: oklch(0.3 0.005 60);
-	--card-foreground: oklch(0.96 0.004 60);
-	--grout: oklch(0.34 0.004 60);
-	--foreground: oklch(0.96 0.004 60);
-	--muted: oklch(0.3 0.005 60);
-	--muted-foreground: oklch(0.76 0.006 60);
-	--popover: oklch(0.3 0.005 60);
-	--popover-foreground: oklch(0.96 0.004 60);
+	--background: oklch(0.935 0.009 75);
+	--surface: oklch(0.905 0.01 75);
+	--card: oklch(0.885 0.011 75);
+	--card-foreground: oklch(0.22 0.005 60);
+	--grout: oklch(0.83 0.01 75);
+	--foreground: oklch(0.22 0.005 60);
+	--muted: oklch(0.885 0.011 75);
+	--muted-foreground: oklch(0.44 0.008 60);
+	--popover: oklch(0.96 0.006 75);
+	--popover-foreground: oklch(0.22 0.005 60);
 	--brand: #3c65b1;
-	--brand-hover: oklch(from #3c65b1 calc(l + 0.06) c h);
-	--primary: oklch(0.68 0.13 262);
-	--primary-foreground: oklch(0.98 0.005 262);
-	--secondary: oklch(0.3 0.005 60);
-	--secondary-foreground: oklch(0.96 0.004 60);
-	--accent: oklch(0.3 0.005 60);
-	--accent-foreground: oklch(0.96 0.004 60);
-	--success: oklch(0.72 0.15 150);
-	--destructive: oklch(0.704 0.191 22.216);
-	--border: oklch(1 0 0 / 10%);
-	--input: oklch(1 0 0 / 15%);
-	--ring: oklch(0.68 0.13 262);
+	--brand-hover: oklch(from #3c65b1 calc(l - 0.06) c h);
+	--primary: oklch(0.5 0.13 262);
+	--primary-foreground: oklch(0.99 0.003 262);
+	--secondary: oklch(0.885 0.011 75);
+	--secondary-foreground: oklch(0.22 0.005 60);
+	--accent: oklch(0.885 0.011 75);
+	--accent-foreground: oklch(0.22 0.005 60);
+	--success: oklch(0.52 0.13 150);
+	--destructive: oklch(0.55 0.2 27);
+	--border: oklch(0.22 0.005 60 / 12%);
+	--input: oklch(0.22 0.005 60 / 20%);
+	--ring: oklch(0.5 0.13 262);
 	--radius: 0.625rem;
 	/*
 	 * Glass (spec § 0 "Sklo", § 4.6 point 2; used only by atoms/GlassPanel.svelte).
-	 * The edge fades out within the top 1rem, so text below it keeps >= 4.5:1 over a white photo.
+	 * Light glass with dark text: the white edge highlight reads as a reflection, the hairline
+	 * is a dark line at low opacity.
 	 */
-	--hairline: oklch(1 0 0 / 10%);
-	--glass-edge: linear-gradient(to bottom, oklch(1 0 0 / 12%), oklch(1 0 0 / 0%) 1rem);
-	--glass-highlight: inset 0 1px 0 oklch(1 0 0 / 8%);
-	color-scheme: dark;
+	--hairline: oklch(0.22 0.005 60 / 10%);
+	--glass-edge: linear-gradient(to bottom, oklch(1 0 0 / 60%), oklch(1 0 0 / 0%) 1rem);
+	--glass-highlight: inset 0 1px 0 oklch(1 0 0 / 70%);
+	/* Photos lift slightly off the page (PhotoTile). */
+	--photo-shadow: 0 1px 2px oklch(0.22 0.005 60 / 8%), 0 16px 40px -16px oklch(0.22 0.005 60 / 25%);
+	color-scheme: light;
 }
 
 @theme inline {

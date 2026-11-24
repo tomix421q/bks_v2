@@ -13,19 +13,26 @@
 		Pick<HTMLAnchorAttributes, 'href'> & {
 			/** Rendered element, e.g. `nav`, `a` or `ul`. */
 			as?: keyof HTMLElementTagNameMap;
+			/** Hide the surface (e.g. a bar resting over the hero); toggling it fades the glass. */
+			clear?: boolean;
 			class?: string;
 			children?: Snippet;
 		};
 
-	let { as = 'div', class: className, children, ...rest }: Props = $props();
+	let { as = 'div', clear = false, class: className, children, ...rest }: Props = $props();
 </script>
 
 <svelte:element
 	this={as}
 	{...rest}
 	class={cn(
-		'border border-hairline bg-background/85 bg-(image:--glass-edge) shadow-(--glass-highlight) backdrop-blur-md backdrop-saturate-150',
-		'supports-[not(backdrop-filter:blur(1px))]:bg-background',
+		'border transition-[background-color,border-color,box-shadow,backdrop-filter] duration-300 ease-out motion-reduce:transition-none',
+		clear
+			? 'border-transparent bg-transparent'
+			: [
+					'border-hairline bg-background/85 bg-(image:--glass-edge) shadow-(--glass-highlight) backdrop-blur-md backdrop-saturate-150',
+					'supports-[not(backdrop-filter:blur(1px))]:bg-background'
+				],
 		className
 	)}
 >
