@@ -1,9 +1,27 @@
 # Dizajnový smer webu BKS · Špecifikácia
 
-> Stav: **draft na schválenie** · 2026-11-24
+> Stav: **schválený smer: koncept D** · 2026-11-24 (viď § 0, ktorý má prednosť pred § 3–6 všade, kde sa líšia)
 > Zjemňuje [hlavnú špecifikáciu](../bks-web/spec.md) v časti dizajn. Nič v nej nerozporuje, iba ju dopĺňa.
 > Pojmy podľa [`GLOSSARY.md`](../../GLOSSARY.md) (galéria, fotka, popis fotky, pripnutá fotka, hlavná fotka, fakt, služba, doplnková služba, dopyt, cenová ponuka, pôsobnosť).
 > **Úprava 2026-11-24:** galéria je jedna stena fotiek bez realizácií a kategórií. Úvod ukazuje prvých 8 fotiek v poradí galérie (najprv pripnuté, potom najnovšie). Hlavná fotka je jedna a statická.
+
+## 0. Schválený smer: koncept D (2026-11-24)
+
+Tomáš vybral koncept D podľa referencie <https://guymoorhouse.com/> (tmavý režim). Statická predloha beží na `/koncept/d` (+ `o-nas`, `sluzby`, `galeria`, `kontakt`), kód je v `src/routes/koncept/d/`. Prenesenie do reálneho webu rieši [tiket 15](../bks-web/issues/15-dizajn-prenesenie-konceptu-d.md).
+
+| Oblasť | Rozhodnutie |
+|--------|-------------|
+| Podklad | Svetlejší grafit: `--background` `oklch(0.235 0.003 60)`, `--surface` `oklch(0.27 0.004 60)`, `--card` `oklch(0.3 0.005 60)`, `--grout` `oklch(0.34 0.004 60)` (len deliace čiary), `--muted-foreground` `oklch(0.76 0.006 60)`. Ostatné farby podľa § 4.1. |
+| Písmo | **Manrope Variable** (`@fontsource-variable/manrope`), jediná rodina. Roboto sa odstráni. |
+| Typografia | Display `h1` 48 / 96 px, váha 500, line-height 1, tracking −0.05em. H2 32–40 / 40–64 px, váha 500, tracking −0.03 až −0.04em. Telo 16–18 px. |
+| Hero | Veľký nadpis + 1 veta, bez fotky cez celú šírku. Pod ním **koláž** 4 fotiek (hlavná fotka + pripnuté) posunutých cez okraj obrazovky, so zaoblenými rohmi. Na koláži modré pill tlačidlo „Nezáväzná cenová ponuka“. |
+| Tvar | Fotky `rounded-md`, tlačidlá ako pill (`rounded-full`), min. výška 44 px. Žiadne tiene. |
+| Škára (Q-D7) | **Vypúšťa sa** ako motív. Fotky majú voľné medzery a zaoblené rohy, `--grout` ostáva len na deliace čiary v zoznamoch. § 3.1 bod 2 a `TileGrid` so škárou neplatia. |
+| Služby | Kompaktný zoznam s čiarami: názov, popis, parameter vpravo. Žiadne dlaždice. |
+| Ukážka práce / galéria | Mriežka 3 stĺpce (desktop), štvorcové fotky, pod fotkou názov + 1 riadok popisu. **Na mobile si návštevník prepne 1 ⇄ 2 stĺpce** (predvolene 1 s popisom, pri 2 stĺpcoch bez popisu). Bez JS ostáva 1 stĺpec. |
+| Navigácia (Q-D6) | Plávajúca lišta s okrúhlymi rohmi a rámikom (podľa svelte-fluid.dev): logo + „BKS“, textové odkazy bez ikon, vpravo pill „Cenová ponuka“. **Jedna pill plocha sa posúva** na aktívnu položku aj na položku pod kurzorom/fokusom (prechod `left`/`width` 300 ms ease-out, vypnutý pri `prefers-reduced-motion`; bez JS má aktívna položka statické pozadie). Mobil: logo, „Zavolať“, ☰ → položky pod sebou v lište. |
+| Pätička | Blok „Ozvite sa“: veľké telefónne číslo, e-mail, pill tlačidlá (cenová ponuka, Facebook, Instagram), pod tým ©, pôsobnosť a ochrana osobných údajov. |
+| Prečo my | Veľký nadpis + fakty v malom (`FactList`). `CtaBand` sa nepoužíva, jeho úlohu má pätička. |
 
 ## 1. Design read
 
@@ -43,7 +61,7 @@ Pozreté: domov, `/contact` (desktop 1440 px, mobil 390 px), téma v `src/lib/st
 
 ### 3.1 Princípy
 
-1. **Fotka je obsah, nie tapeta.** Celoobrazovková fotka ostáva iba v hero sekcii domovskej stránky. Nižšie sa fotky ukazujú ako výrez galérie (mriežka so škárou, klik otvorí lightbox s popisom fotky). Text nikdy neleží na pohyblivej fotke.
+1. **Fotka je obsah, nie tapeta.** Žiadna fotka cez celú šírku ani na pozadí (rozhodnutie 2026-11-24, referencia guymoorhouse.com). Hero tvorí veľký nadpis a pod ním koláž, ktorej najväčšia dlaždica je hlavná fotka. Nižšie sa fotky ukazujú ako výrez galérie (mriežka so škárou, klik otvorí lightbox s popisom fotky). Text nikdy neleží na pohyblivej fotke.
 2. **Škára ako motív.** Z loga a z remesla si berieme mriežku dlaždíc oddelených tenkou škárou. Prakticky: mriežky (galéria, služby, argumenty) majú medzeru 2 px vo farbe `--grout` namiesto kariet s tieňom. Rohy takmer rovné (2–4 px, ako rektifikovaná dlažba). Je to jediný dekoratívny prvok webu.
 3. **Jeden akcent.** Modrá z loga je jediná farba značky. Červená a zelená z témy sa ruší (zelená ostáva len pre stav „odoslané“, červená len pre chyby).
 4. **Plné plochy namiesto skla.** Sekcie majú nepriehľadné tmavé pozadie z tokenov. `backdrop-blur` iba na sticky navigácii, keď je nad fotkou.
@@ -122,7 +140,7 @@ Každý blok, ktorý sa opakuje, je jeden komponent (`CLAUDE.md`). Texty z `src/
 | Komponent | Umiestnenie | Popis a stavy |
 |-----------|-------------|---------------|
 | `SiteHeader` | organism | Desktop: logo (grafika + „BKS“) vľavo, 5 textových odkazov bez ikon, vpravo primárne tlačidlo „Cenová ponuka“. Nad hero priehľadná, po scrolle `--background/90` + blur. Aktívna položka: 2 px čiara pod textom v `--brand` (pôvodný crossfade pill môže ostať ako posun čiary). Mobil: logo, tlačidlo „Zavolať“ (`tel:`), tlačidlo menu (44×44) → sheet s odkazmi pod sebou (shadcn `Sheet`). |
-| `Hero` | organism | Fotka cez celú šírku, výška `min(88svh, 820px)`, prechod do `--background` gradientom iba v spodnej tretine pre čitateľnosť. Vľavo dole: `<h1>` slogan, pod ním 1 veta o pôsobnosti, primárne tlačidlo + sekundárny textový odkaz „Pozrieť galériu“. Fotka je hlavná fotka z vzhľadu (jedna, statická). Na mobile text pod fotkou, nie cez ňu. |
+| `Hero` | organism | **Prepracované 2026-11-24 podľa guymoorhouse.com:** veľký `<h1>` slogan (display typografia, 2–3 riadky) na tmavom pozadí, pod ním koláž dlaždíc rôznych veľkostí, posunutých a presahujúcich okraj. Najväčšia dlaždica je hlavná fotka, ostatné sú pripnuté fotky. Text nikdy neleží na fotke. Pôvodný návrh (fotka cez celú šírku) je zrušený. Pod nadpisom: pod ním 1 veta o pôsobnosti, primárne tlačidlo + sekundárny textový odkaz „Pozrieť galériu“. Fotka je hlavná fotka z vzhľadu (jedna, statická). Na mobile text pod fotkou, nie cez ňu. |
 | `FactStrip` | molecule | 3–4 fakty v rade oddelené škárou: veľké číslo + krátky popis („25+ rokov“, „30–40 % zľava na materiál“, „Cenová ponuka zdarma“). Nahrádza zoznamy „Prečo my“. |
 | `TileGrid` | atom | Mriežka so škárou 2 px (`gap-0.5 bg-grout`). Používajú ju služby aj galéria. Props: `columns` (mobil 1, tablet 2, desktop 3–4), snippet pre dlaždicu. |
 | `ServiceTile` | molecule | Nadpis služby + 1 veta. Voliteľne malá fotka. Bez ikon a bez odznakov. Dlhý názov sa zalomí, nesmie pretiecť. |
@@ -136,6 +154,8 @@ Každý blok, ktorý sa opakuje, je jeden komponent (`CLAUDE.md`). Texty z `src/
 Na vyradenie: `atoms/Carousel.svelte` (demo s 3D rotáciou a natvrdo zapísanými farbami), triedy `.cardNormalize*`, `textsPaterns.ts` (presun do `content/`).
 
 ## 6. Stránky
+
+> **Viacstránkový web, nie one-page/SPA.** Starý web bol jedna stránka s kotvami (`/#gallery`, `/#contact`). Nový má samostatné stránky s vlastnou URL, titulkom a obsahom: `/`, `/o-nas`, `/sluzby`, `/galeria`, `/kontakt`. Navigácia vedie na stránky, nie na kotvy. Domov je rozcestník s ukážkou z každej časti a odkazmi „Celá galéria“ a „Všetky služby“, nie celý web na jednom scrolle. Koncepty (§ 10) sa preto kreslia ako Domov plus aspoň jedna podstránka (Galéria) v rovnakom layoute s hlavičkou a pätičkou.
 
 ### 6.1 Domov `/`
 
@@ -194,13 +214,13 @@ Každá má navrhnutý default. Ak nepríde iná odpoveď, pracuje sa s defaulto
 
 | # | Otázka | Default |
 |---|--------|---------|
-| Q-D1 | Iba tmavá téma, alebo aj svetlá? | Iba tmavá. Fotky v nej vyniknú a nemusíme udržiavať 2 témy. |
-| Q-D2 | Ostáva Roboto? | Áno. Ak chceme viac charakteru, alternatíva je jedna rodina s výraznejšími číslami (napr. *Inter Tight* alebo *Manrope*), rozhodne sa pri konceptoch. |
+| Q-D1 | Iba tmavá téma, alebo aj svetlá? | **Rozhodnuté:** iba tmavá (grafit podľa § 0). |
+| Q-D2 | Ostáva Roboto? | **Rozhodnuté 2026-11-24:** nie, písmo je **Manrope**. |
 | Q-D3 | ~~Hero: jedna statická fotka, alebo prelínanie viacerých?~~ | **Rozhodnuté:** jedna statická hlavná fotka, majiteľ ju mení vo vzhľade. |
-| Q-D4 | Sú `desktopWall1/2.jpg` vlastná práca, alebo fotobanka? | Treba overiť. Ak fotobanka, hlavná fotka bude z vlastnej práce (`sliderShow/*.jpg` zo starého webu), lebo web má ukazovať *našu* prácu. |
-| Q-D5 | Primárna akcia: formulár, alebo telefón? | Na desktope „Cenová ponuka“ (formulár), na mobile „Zavolať“ ako druhé výrazné tlačidlo. |
-| Q-D6 | Zachovať animovanú „pill“ v navigácii? | Nahradiť čiarou pod aktívnou položkou, posun čiary ponechať (200 ms). |
-| Q-D7 | Motív škáry: iba 2 px medzera, alebo aj grafický prvok z loga (kosoštvorec) v sekciách? | Iba medzera. Logo ostáva jediné miesto s kosoštvorcom. |
+| Q-D4 | Sú `desktopWall1/2.jpg` vlastná práca, alebo fotobanka? | **Rozhodnuté:** pôsobia ako fotobanka, nepoužívajú sa. Koncepty a seed používajú vlastné fotky (`sliderShow/*.jpg` zo starého webu, v `static/koncept/`). |
+| Q-D5 | Primárna akcia: formulár, alebo telefón? | **Rozhodnuté:** „Cenová ponuka“ (formulár), na mobile v lište „Zavolať“. |
+| Q-D6 | Zachovať animovanú „pill“ v navigácii? | **Rozhodnuté 2026-11-24:** áno, jedna posúvajúca sa pill plocha (§ 0). |
+| Q-D7 | Motív škáry? | **Rozhodnuté 2026-11-24:** škára sa vypúšťa (§ 0). Logo ostáva jediné miesto s kosoštvorcom. |
 
 ## 10. Postup
 

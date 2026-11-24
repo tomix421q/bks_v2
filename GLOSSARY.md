@@ -69,7 +69,7 @@ Logo a hlavná fotka, teda veci, ktoré určujú, ako web vyzerá na prvý pohľ
 _Avoid_: médiá, fotky (logo nie je fotka), téma
 
 **Hlavná fotka**:
-Jedna fotka cez celú šírku na začiatku úvodnej stránky. Majiteľ ju nahráva zvlášť vo vzhľade a nie je súčasťou galérie.
+Jedna fotka, ktorá je najväčšou dlaždicou koláže pod hlavným nadpisom úvodnej stránky. Nie je cez celú šírku ani na pozadí. Majiteľ ju nahráva zvlášť vo vzhľade a nie je súčasťou galérie.
 _Avoid_: hero, pozadie, slider, titulná fotka
 
 **Firemné údaje**:

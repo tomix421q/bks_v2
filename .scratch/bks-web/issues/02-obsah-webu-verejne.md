@@ -2,7 +2,7 @@
 
 **What to build:** Návštevník vidí na Domove, Službách, O nás, Kontakte a v pätičke obsah, ktorý pochádza z databázy, nie z kódu: slogan, úvodný text, fakty, služby, doplnkové služby, text „O nás“ a firemné údaje. Po prvom spustení sú v DB návrhy textov (seed zo súčasného obsahu), takže web nikdy nie je prázdny. Chýbajúce hodnoty nahradia predvolené texty. Toto je čítacia cesta modulu obsahu webu, administrácia príde v tikete 04.
 
-**Blocked by:** 01
+**Blocked by:** 01, 15
 
 **Status:** ready-for-agent
 
