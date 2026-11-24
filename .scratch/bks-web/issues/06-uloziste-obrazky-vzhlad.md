@@ -1,0 +1,23 @@
+# 06: Úložisko, spracovanie obrázkov a vzhľad
+
+**What to build:** Majiteľ v sekcii Vzhľad nahrá logo a hlavnú fotku. Fotka sa automaticky otočí podľa orientácie, zmenší do WebP variantov a zbaví EXIF a GPS. Varianty sa uložia do úložiska mimo servera (Cloudflare R2 podľa ADR 0001). Web potom ukazuje nové logo v hlavičke a novú hlavnú fotku na úvode, s `srcset` a bez lazy loadingu. Tento tiket je tracer bullet celej obrázkovej cesty, galéria na ňom stavia.
+
+**Blocked by:** 02, 03
+
+**Status:** ready-for-agent
+
+- [ ] Modul spracovania obrázkov:
+  - prijme JPEG, PNG, WebP a HEIC/AVIF, ak ho `sharp` podporí, s limitom 15 MB
+  - otočí podľa EXIF a potom metadáta zahodí
+  - vytvorí varianty bez zväčšovania menších originálov a vráti rozmery
+  - hlavná fotka má varianty 800/1600/2000 px, logo najviac 512 px
+- [ ] Testy: počet a šírky variantov, žiadny variant nie je širší než originál, výstup nemá EXIF ani GPS, nepodporovaný súbor alebo prekročený limit vráti zrozumiteľnú chybu.
+- [ ] Adaptér úložiska:
+  - produkčne S3 klient proti R2, verejná URL cez subdoménu z premennej prostredia
+  - v dev súborový systém
+  - v testoch pamäť
+  - kľúče sú náhodné UUID, nikdy nie pôvodný názov súboru
+- [ ] Premenné prostredia pre R2 sú v `.env.example`.
+- [ ] Stránka „Vzhľad“: náhľad aktuálneho loga a hlavnej fotky, nahratie nových. Pri nahradení sa staré varianty zmažú z úložiska.
+- [ ] Bez nahratého loga alebo hlavnej fotky web použije predvolené zo `static/`.
+- [ ] Hlavná fotka na úvode: `<picture>`/`srcset`, `fetchpriority="high"`, rezervovaný pomer strán.
