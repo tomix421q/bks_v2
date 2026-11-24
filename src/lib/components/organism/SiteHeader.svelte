@@ -28,8 +28,9 @@
 		href === ROUTES.home ? page.url.pathname === href : page.url.pathname.startsWith(href);
 	const activeIndex = $derived(NAV_ITEMS.findIndex((i) => isActive(i.href)));
 
-	// Sliding pill: measure the target link and animate left/width with CSS.
-	const links: HTMLAnchorElement[] = $state([]);
+	// Sliding pill: measure the target item and animate left/width with CSS. The `<li>` is
+	// measured, not the link: each `<li>` is `relative`, so a link's offsetLeft would always be 0.
+	const items: HTMLLIElement[] = $state([]);
 	let hovered = $state<number | null>(null);
 	let layoutVersion = $state(0); // bumped when fonts load or the window resizes
 	let pill = $state<{ left: number; width: number } | null>(null);
@@ -41,7 +42,7 @@
 
 	$effect(() => {
 		void layoutVersion;
-		const el = links[targetIndex];
+		const el = items[targetIndex];
 		pill = el?.offsetWidth ? { left: el.offsetLeft, width: el.offsetWidth } : null;
 	});
 
@@ -90,13 +91,12 @@
 				{/if}
 				{#each NAV_ITEMS as item, i (item.href)}
 					{@const active = i === activeIndex}
-					<li class="relative">
+					<li bind:this={items[i]} class="relative">
 						{#if active && !pill}
 							<span aria-hidden="true" class="absolute inset-x-0 inset-y-1 rounded-full {PILL}"
 							></span>
 						{/if}
 						<a
-							bind:this={links[i]}
 							href={item.href}
 							aria-current={active ? 'page' : undefined}
 							onmouseenter={() => (hovered = i)}

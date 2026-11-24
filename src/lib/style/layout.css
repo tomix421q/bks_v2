@@ -249,8 +249,9 @@
 	background-color: var(--glass-current, var(--glass-fill));
 	background-image: var(--glass-sheen);
 	box-shadow: var(--glass-elevation, var(--glass-shadow));
-	-webkit-backdrop-filter: blur(12px);
-	backdrop-filter: blur(12px);
+	/* Cost grows with the radius and is paid on every repaint behind the glass (heavy in Firefox). */
+	-webkit-backdrop-filter: blur(16px) saturate(140%);
+	backdrop-filter: blur(16px) saturate(140%);
 	@supports not (backdrop-filter: blur(1px)) {
 		background-color: var(--glass-fill-strong);
 	}
@@ -263,14 +264,17 @@
 	--glass-elevation: var(--glass-shadow-hover);
 }
 
-/* Slowly moving sapphire sheen for accent words (after Magic UI "Animated Shiny Text"). */
+/* Sapphire sheen for accent words (after Magic UI "Animated Shiny Text"). */
 @utility text-shine {
 	background-image: var(--text-shine);
 	background-size: 200% 100%;
 	-webkit-background-clip: text;
 	background-clip: text;
 	color: transparent;
-	/* Static on purpose: animating background-position under background-clip:text repaints on the main thread. */
+	/*
+	 * Static on purpose: animating background-position under background-clip:text repaints the
+	 * text on the main thread every frame (measured ~60 paints/s per word, even on an idle page).
+	 */
 	background-position: 50% 0;
 }
 

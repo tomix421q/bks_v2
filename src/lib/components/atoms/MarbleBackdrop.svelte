@@ -1,18 +1,15 @@
 <!--
 	Marble ground (concept Mramor), fixed behind all content:
 	1. pearl base (`bg-background`),
-	2. soft light spots in the logo blue, sky, champagne and rose, so the glass surfaces above
-	   have colour to refract,
-	3. faint marble veins: static SVG noise cut into thin bands, used as a mask over the text
-	   colour, so the veins use the theme token instead of a fixed colour.
-	Everything is static on purpose: the glass above uses backdrop-filter, and an animated
-	backdrop forces every glass surface to be re-blurred each frame (very GPU heavy, esp. Firefox).
+	2. soft light spots in the logo blue, sky, champagne and rose, so the
+	   glass surfaces above have colour to refract,
+	3. faint marble veins: noise cut into thin bands, used as a mask over the text colour, so
+	   the veins use the theme token instead of a fixed colour. The mask is a pre-rendered bitmap
+	   (scripts/render-textures.ts), not a live SVG filter, which Firefox rasterises on the CPU.
+	Static on purpose: moving spots change what is behind every glass surface, so the browser
+	re-blurs each backdrop-filter on every frame (very heavy on the GPU in Firefox).
 -->
 <script lang="ts">
-	const VEINS = `url("data:image/svg+xml,${encodeURIComponent(
-		`<svg xmlns='http://www.w3.org/2000/svg' width='1600' height='1000' viewBox='0 0 1600 1000'><filter id='v' x='0' y='0'><feTurbulence type='fractalNoise' baseFrequency='0.0022 0.0075' numOctaves='5' seed='11'/><feColorMatrix type='matrix' values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1 0 0 0 0'/><feComponentTransfer><feFuncA type='table' tableValues='0 0 0 0 0 0.9 0 0 0 0 0'/></feComponentTransfer></filter><rect width='100%' height='100%' filter='url(#v)'/></svg>`
-	)}")`;
-
 	const SPOTS = [
 		'-top-[20vmax] -left-[15vmax] size-[70vmax] [--spot:var(--glow-warm)]',
 		'top-[5vh] -right-[20vmax] size-[65vmax] [--spot:var(--glow-brand)]',
@@ -31,8 +28,6 @@
 		></div>
 	{/each}
 	<div
-		class="absolute inset-0 bg-foreground [mask-size:cover] [mask-position:center] opacity-[0.05]"
-		style:mask-image={VEINS}
-		style:-webkit-mask-image={VEINS}
+		class="absolute inset-0 bg-foreground [mask-image:url(/texture/veins.webp)] [mask-size:cover] [mask-position:center] opacity-[0.05]"
 	></div>
 </div>
