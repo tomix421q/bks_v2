@@ -1,12 +1,12 @@
 <!--
 	Marble ground (concept Mramor), fixed behind all content:
 	1. pearl base (`bg-background`),
-	2. soft light spots in the logo blue, sky, champagne and rose that drift very slowly, so the
-	   glass surfaces above have colour to refract,
+	2. soft light spots in the logo blue, sky, champagne and rose, so the glass surfaces above
+	   have colour to refract,
 	3. faint marble veins: static SVG noise cut into thin bands, used as a mask over the text
 	   colour, so the veins use the theme token instead of a fixed colour.
-	Spots only move with motion allowed; everything is static otherwise. Transform-only
-	animations on fixed layers, so scrolling stays on the compositor.
+	Everything is static on purpose: the glass above uses backdrop-filter, and an animated
+	backdrop forces every glass surface to be re-blurred each frame (very GPU heavy, esp. Firefox).
 -->
 <script lang="ts">
 	const VEINS = `url("data:image/svg+xml,${encodeURIComponent(
@@ -14,10 +14,10 @@
 	)}")`;
 
 	const SPOTS = [
-		'-top-[20vmax] -left-[15vmax] size-[70vmax] [--spot:var(--glow-warm)] motion-safe:animate-drift-a',
-		'top-[5vh] -right-[20vmax] size-[65vmax] [--spot:var(--glow-brand)] motion-safe:animate-drift-b',
-		'top-[45vh] left-[10vw] size-[55vmax] [--spot:var(--glow-sky)] motion-safe:animate-drift-b',
-		'-bottom-[25vmax] right-[5vw] size-[60vmax] [--spot:var(--glow-rose)] motion-safe:animate-drift-a'
+		'-top-[20vmax] -left-[15vmax] size-[70vmax] [--spot:var(--glow-warm)]',
+		'top-[5vh] -right-[20vmax] size-[65vmax] [--spot:var(--glow-brand)]',
+		'top-[45vh] left-[10vw] size-[55vmax] [--spot:var(--glow-sky)]',
+		'-bottom-[25vmax] right-[5vw] size-[60vmax] [--spot:var(--glow-rose)]'
 	];
 </script>
 
@@ -27,7 +27,7 @@
 >
 	{#each SPOTS as spot (spot)}
 		<div
-			class="absolute rounded-full bg-[radial-gradient(closest-side,var(--spot),transparent)] will-change-transform {spot}"
+			class="absolute rounded-full bg-[radial-gradient(closest-side,var(--spot),transparent)] {spot}"
 		></div>
 	{/each}
 	<div

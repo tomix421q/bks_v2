@@ -2,9 +2,6 @@
 @import 'tw-animate-css';
 @import 'shadcn-svelte/tailwind.css';
 @import '@fontsource-variable/manrope';
-/* Second voice: only for accent words in headings, fact values and the phone number. */
-@import '@fontsource/instrument-serif/400.css';
-@import '@fontsource/instrument-serif/400-italic.css';
 @import './main.css';
 
 @plugin '@tailwindcss/typography';
@@ -107,7 +104,6 @@
 
 @theme inline {
 	--font-sans: 'Manrope Variable', sans-serif;
-	--font-serif: 'Instrument Serif', Georgia, serif;
 	--color-background: var(--background);
 	--color-surface: var(--surface);
 	--color-card: var(--card);
@@ -159,9 +155,6 @@
 	--animate-rise-fade: rise-fade 0.9s var(--ease-out-expo) both;
 	--animate-fade: fade 0.9s var(--ease-out-expo) both;
 	--animate-word: word-in 1.1s var(--ease-out-expo) both;
-	--animate-shine: shine 7s linear infinite;
-	--animate-drift-a: drift-a 38s ease-in-out infinite alternate;
-	--animate-drift-b: drift-b 46s ease-in-out infinite alternate;
 
 	/* Transform-only, so LCP elements (h1, first photos) are never invisible. */
 	@keyframes rise {
@@ -185,23 +178,6 @@
 		from {
 			translate: 0 0.45em;
 			filter: blur(10px);
-		}
-	}
-	@keyframes shine {
-		to {
-			background-position: -200% 0;
-		}
-	}
-	@keyframes drift-a {
-		to {
-			translate: 8vw 6vh;
-			scale: 1.15;
-		}
-	}
-	@keyframes drift-b {
-		to {
-			translate: -10vw -5vh;
-			scale: 0.9;
 		}
 	}
 }
@@ -234,31 +210,28 @@
 	letter-spacing: -0.03em;
 	text-wrap: balance;
 }
+/*
+ * One family only (Manrope). Luxury comes from weight contrast: headings 500, accents and large
+ * figures 300 (Light) in sapphire. No second typeface.
+ */
 @utility text-phone {
-	font-family: var(--font-serif);
 	font-size: clamp(2.5rem, 2rem + 2.5vw, 4.25rem); /* 40 → 68 px */
 	line-height: 1.1;
-	font-weight: 400;
-	letter-spacing: -0.01em;
+	font-weight: 300;
+	letter-spacing: -0.04em;
 }
 /*
- * Accent words in headings: the serif italic as a second voice next to Manrope, with the
- * sapphire sheen. Slightly larger, because the serif has a smaller x-height.
+ * Accent words in headings: Manrope Light with the sapphire sheen, next to the 500 weight.
  * Not `text-accent`: that name is the shadcn `accent` colour utility.
  */
 @utility type-accent {
-	font-family: var(--font-serif);
-	font-style: italic;
-	font-weight: 400;
-	font-size: 1.08em;
-	letter-spacing: -0.015em;
+	font-weight: 300;
 }
-/* Large figures (fact values, service parameters) in the serif. */
+/* Large figures (fact values, service parameters). */
 @utility text-figure {
-	font-family: var(--font-serif);
-	font-weight: 400;
-	letter-spacing: -0.01em;
-	font-variant-numeric: lining-nums tabular-nums;
+	font-weight: 300;
+	letter-spacing: -0.04em;
+	font-variant-numeric: tabular-nums;
 }
 @utility text-lead {
 	font-size: clamp(1.125rem, 1.09rem + 0.18vw, 1.25rem); /* 18 → 20 px */
@@ -276,8 +249,8 @@
 	background-color: var(--glass-current, var(--glass-fill));
 	background-image: var(--glass-sheen);
 	box-shadow: var(--glass-elevation, var(--glass-shadow));
-	-webkit-backdrop-filter: blur(22px) saturate(170%);
-	backdrop-filter: blur(22px) saturate(170%);
+	-webkit-backdrop-filter: blur(12px);
+	backdrop-filter: blur(12px);
 	@supports not (backdrop-filter: blur(1px)) {
 		background-color: var(--glass-fill-strong);
 	}
@@ -297,9 +270,8 @@
 	-webkit-background-clip: text;
 	background-clip: text;
 	color: transparent;
-	@media (prefers-reduced-motion: no-preference) {
-		animation: var(--animate-shine);
-	}
+	/* Static on purpose: animating background-position under background-clip:text repaints on the main thread. */
+	background-position: 50% 0;
 }
 
 /*

@@ -1,6 +1,6 @@
 <!--
 	Company contact block shared by the footer card and the contact page: the phone number as a
-	large serif figure, e-mail, service area and social links. Anything missing in the company
+	large light figure, e-mail, service area and social links. Anything missing in the company
 	details is left out, so the block never shows an empty label.
 -->
 <script lang="ts">

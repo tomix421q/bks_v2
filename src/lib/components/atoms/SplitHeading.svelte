@@ -2,9 +2,9 @@
 	Heading whose words slide up and sharpen one after another (after Svelte Bits "Blur Text" /
 	"Split Text" and Spell UI "Words Stagger"). Pure CSS, so it starts with the first paint and
 	needs no hydration; opacity never drops, so the h1 stays a valid LCP element.
-	`accent` sets the last N words in the serif italic with the slow sapphire sheen (`type-accent`,
+	`accent` sets the last N words in Manrope Light with the slow sapphire sheen (`type-accent`,
 	`text-shine`). At least one word always stays plain, so a one-word title has no accent: the
-	accent is a contrast between two voices, not a colour for the whole heading.
+	accent is a contrast of weight and colour, not a colour for the whole heading.
 -->
 <script lang="ts">
 	import { cn } from '$lib/utils';

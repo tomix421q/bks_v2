@@ -1,6 +1,6 @@
 <!--
 	Footer: the "Ozvite sa" block in one large glass card over the marble. Left the invitation
-	(a statement with the serif accent) and the main action, right the contact details. Then the
+	(a statement with the light sapphire accent) and the main action, right the contact details. Then the
 	legal line.
 -->
 <script lang="ts">

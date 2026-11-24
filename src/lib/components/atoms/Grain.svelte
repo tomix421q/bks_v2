@@ -12,6 +12,6 @@
 
 <div
 	aria-hidden="true"
-	class="pointer-events-none fixed inset-0 -z-10 opacity-[0.05] mix-blend-multiply"
+	class="pointer-events-none fixed inset-0 -z-10 opacity-[0.05]"
 	style:background-image={NOISE}
 ></div>

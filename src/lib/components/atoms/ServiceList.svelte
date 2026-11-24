@@ -1,6 +1,6 @@
 <!--
 	Services as glass cards (concept Mramor): name and description, with the parameter as a large
-	serif figure at the foot of the card, the one detail that carries the craft. 1 column on
+	light figure at the foot of the card, the one detail that carries the craft. 1 column on
 	mobile, 2 from `md`, 4 from `lg` with the first card twice as wide, so 7 services fill two even
 	rows. Cards are revealed with a stagger and light up under the cursor (GlassCard).
 -->
@@ -31,7 +31,7 @@
 				{#if s.spec}
 					<!-- Spacer keeps the figures of one row on the same line. -->
 					<span aria-hidden="true" class="min-h-6 grow"></span>
-					<p class="border-t border-hairline pt-4 text-figure text-3xl text-primary">
+					<p class="border-t border-hairline pt-4 text-3xl text-figure text-primary">
 						{s.spec}
 					</p>
 				{/if}

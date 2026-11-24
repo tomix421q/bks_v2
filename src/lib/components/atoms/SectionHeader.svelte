@@ -24,7 +24,7 @@
 <Reveal class={cn('flex flex-wrap items-end justify-between gap-x-8 gap-y-5', className)}>
 	<div class="min-w-0">
 		{#if eyebrow}<Eyebrow text={eyebrow} class="mb-4" />{/if}
-		<!-- Statements carry the serif accent on their last word, plain section headings don't. -->
+		<!-- Statements carry the light sapphire accent on their last word, plain section headings don't. -->
 		<SplitHeading
 			as="h2"
 			text={title}
