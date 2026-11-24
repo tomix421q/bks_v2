@@ -13,7 +13,8 @@
 
 	const VARIANTS: Record<Variant, string> = {
 		primary: 'bg-brand text-primary-foreground hover:bg-brand-hover px-6',
-		secondary: 'border border-border bg-transparent text-foreground hover:border-foreground/40 px-6',
+		secondary:
+			'border border-border bg-transparent text-foreground hover:border-foreground/40 px-6',
 		link: 'text-primary underline-offset-4 hover:underline'
 	};
 </script>

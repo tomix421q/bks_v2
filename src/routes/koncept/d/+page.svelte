@@ -38,7 +38,10 @@
 	<PageIntro title={C.slogan} lead={C.lead} />
 
 	<!-- Collage -->
-	<section aria-label="Výber z našej práce" class="relative mt-12 h-[160vw] overflow-x-clip md:mt-0 md:h-[680px]">
+	<section
+		aria-label="Výber z našej práce"
+		class="relative mt-12 h-[160vw] overflow-x-clip md:mt-0 md:h-[680px]"
+	>
 		{#each COLLAGE as tile (tile.photo.src)}
 			<PhotoTile
 				photo={tile.photo}

@@ -13,9 +13,7 @@
 
 <main>
 	<PageIntro title={C.approachHeading} />
-	<section
-		class="mx-auto grid max-w-[1296px] gap-8 px-4 pt-16 md:grid-cols-12 md:px-16 md:pt-24"
-	>
+	<section class="mx-auto grid max-w-[1296px] gap-8 px-4 pt-16 md:grid-cols-12 md:px-16 md:pt-24">
 		<div class="md:col-span-6">
 			{#each C.approach as p (p)}
 				<p class="mb-4 max-w-[60ch] text-lg leading-relaxed text-muted-foreground md:text-xl">

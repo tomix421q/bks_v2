@@ -3,7 +3,7 @@
 	import Button from '$lib/components/ui/button/button.svelte';
 	import { viewport } from '$lib/utils/index';
 	import { HOME_CONF } from '$lib/utils/textsPaterns';
-	import { ArrowRight, FileUser, Pickaxe } from '@lucide/svelte';
+	import { Pickaxe } from '@lucide/svelte';
 
 	let isCard3Visible = $state(false);
 	let isCard4Visible = $state(false);
@@ -23,7 +23,7 @@
 				{HOME_CONF.card_1.title}
 			</h1>
 			<p class="mt-4 flex flex-col gap-2 text-xl text-secondary">
-				{#each HOME_CONF.card_1.points as item, index}
+				{#each HOME_CONF.card_1.points as item, index (index)}
 					<span
 						class="animate-in delay-[{index}] duration-1000 ease-linear fill-mode-backwards slide-in-from-right-10 fade-in"
 						style="animation-delay: {index * 150}ms;">{item}</span
@@ -76,7 +76,7 @@
 				{HOME_CONF.card_3.title}
 			</h1>
 			<p class="mt-4 flex flex-col gap-2 text-lg text-secondary">
-				{#each HOME_CONF.card_3.points as item, index}
+				{#each HOME_CONF.card_3.points as item, index (index)}
 					<span
 						class="animate-in delay-[{index}] duration-1000 ease-linear fill-mode-backwards slide-in-from-right-10 fade-in"
 						style="animation-delay: {index * 150}ms;">{item}</span
@@ -106,7 +106,7 @@
 				{HOME_CONF.card_4.title}
 			</h1>
 			<p class="mt-4 flex flex-col gap-2 text-lg text-secondary">
-				{#each HOME_CONF.card_4.points as item, index}
+				{#each HOME_CONF.card_4.points as item, index (index)}
 					<span
 						class="animate-in delay-[{index}] duration-1000 ease-linear fill-mode-backwards slide-in-from-right-10 fade-in"
 						style="animation-delay: {index * 150}ms;">{item}</span
@@ -136,7 +136,7 @@
 				{HOME_CONF.card_5.title}
 			</h1>
 			<p class="mt-4 flex flex-col gap-2 text-lg text-secondary">
-				{#each HOME_CONF.card_5.points as item, index}
+				{#each HOME_CONF.card_5.points as item, index (index)}
 					<span
 						class="animate-in delay-[{index}] duration-1000 ease-linear fill-mode-backwards slide-in-from-right-10 fade-in"
 						style="animation-delay: {index * 150}ms;">{item}</span
@@ -146,7 +146,7 @@
 		</article>
 	</section>
 
-  	<section
+	<section
 		class="flex justify-end"
 		use:viewport
 		onenterViewport={() => {
@@ -166,7 +166,7 @@
 				{HOME_CONF.card_6.title}
 			</h1>
 			<p class="mt-4 flex flex-col gap-2 text-lg text-secondary">
-				{#each HOME_CONF.card_6.points as item, index}
+				{#each HOME_CONF.card_6.points as item, index (index)}
 					<span
 						class="animate-in delay-[{index}] duration-1000 ease-linear fill-mode-backwards slide-in-from-right-10 fade-in"
 						style="animation-delay: {index * 150}ms;">{item}</span

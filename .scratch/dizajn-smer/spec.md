@@ -9,19 +9,19 @@
 
 Tomáš vybral koncept D podľa referencie <https://guymoorhouse.com/> (tmavý režim). Statická predloha beží na `/koncept/d` (+ `o-nas`, `sluzby`, `galeria`, `kontakt`), kód je v `src/routes/koncept/d/`. Prenesenie do reálneho webu rieši [tiket 15](../bks-web/issues/15-dizajn-prenesenie-konceptu-d.md).
 
-| Oblasť | Rozhodnutie |
-|--------|-------------|
-| Podklad | Svetlejší grafit: `--background` `oklch(0.235 0.003 60)`, `--surface` `oklch(0.27 0.004 60)`, `--card` `oklch(0.3 0.005 60)`, `--grout` `oklch(0.34 0.004 60)` (len deliace čiary), `--muted-foreground` `oklch(0.76 0.006 60)`. Ostatné farby podľa § 4.1. |
-| Písmo | **Manrope Variable** (`@fontsource-variable/manrope`), jediná rodina. Roboto sa odstráni. |
-| Typografia | Display `h1` 48 / 96 px, váha 500, line-height 1, tracking −0.05em. H2 32–40 / 40–64 px, váha 500, tracking −0.03 až −0.04em. Telo 16–18 px. |
-| Hero | Veľký nadpis + 1 veta, bez fotky cez celú šírku. Pod ním **koláž** 4 fotiek (hlavná fotka + pripnuté) posunutých cez okraj obrazovky, so zaoblenými rohmi. Na koláži modré pill tlačidlo „Nezáväzná cenová ponuka“. |
-| Tvar | Fotky `rounded-md`, tlačidlá ako pill (`rounded-full`), min. výška 44 px. Žiadne tiene. |
-| Škára (Q-D7) | **Vypúšťa sa** ako motív. Fotky majú voľné medzery a zaoblené rohy, `--grout` ostáva len na deliace čiary v zoznamoch. § 3.1 bod 2 a `TileGrid` so škárou neplatia. |
-| Služby | Kompaktný zoznam s čiarami: názov, popis, parameter vpravo. Žiadne dlaždice. |
-| Ukážka práce / galéria | Mriežka 3 stĺpce (desktop), štvorcové fotky, pod fotkou názov + 1 riadok popisu. **Na mobile si návštevník prepne 1 ⇄ 2 stĺpce** (predvolene 1 s popisom, pri 2 stĺpcoch bez popisu). Bez JS ostáva 1 stĺpec. |
-| Navigácia (Q-D6) | Plávajúca lišta s okrúhlymi rohmi a rámikom (podľa svelte-fluid.dev): logo + „BKS“, textové odkazy bez ikon, vpravo pill „Cenová ponuka“. **Jedna pill plocha sa posúva** na aktívnu položku aj na položku pod kurzorom/fokusom (prechod `left`/`width` 300 ms ease-out, vypnutý pri `prefers-reduced-motion`; bez JS má aktívna položka statické pozadie). Mobil: logo, „Zavolať“, ☰ → položky pod sebou v lište. |
-| Pätička | Blok „Ozvite sa“: veľké telefónne číslo, e-mail, pill tlačidlá (cenová ponuka, Facebook, Instagram), pod tým ©, pôsobnosť a ochrana osobných údajov. |
-| Prečo my | Veľký nadpis + fakty v malom (`FactList`). `CtaBand` sa nepoužíva, jeho úlohu má pätička. |
+| Oblasť                 | Rozhodnutie                                                                                                                                                                                                                                                                                                                                                                                                         |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Podklad                | Svetlejší grafit: `--background` `oklch(0.235 0.003 60)`, `--surface` `oklch(0.27 0.004 60)`, `--card` `oklch(0.3 0.005 60)`, `--grout` `oklch(0.34 0.004 60)` (len deliace čiary), `--muted-foreground` `oklch(0.76 0.006 60)`. Ostatné farby podľa § 4.1.                                                                                                                                                         |
+| Písmo                  | **Manrope Variable** (`@fontsource-variable/manrope`), jediná rodina. Roboto sa odstráni.                                                                                                                                                                                                                                                                                                                           |
+| Typografia             | Display `h1` 48 / 96 px, váha 500, line-height 1, tracking −0.05em. H2 32–40 / 40–64 px, váha 500, tracking −0.03 až −0.04em. Telo 16–18 px.                                                                                                                                                                                                                                                                        |
+| Hero                   | Veľký nadpis + 1 veta, bez fotky cez celú šírku. Pod ním **koláž** 4 fotiek (hlavná fotka + pripnuté) posunutých cez okraj obrazovky, so zaoblenými rohmi. Na koláži modré pill tlačidlo „Nezáväzná cenová ponuka“.                                                                                                                                                                                                 |
+| Tvar                   | Fotky `rounded-md`, tlačidlá ako pill (`rounded-full`), min. výška 44 px. Žiadne tiene.                                                                                                                                                                                                                                                                                                                             |
+| Škára (Q-D7)           | **Vypúšťa sa** ako motív. Fotky majú voľné medzery a zaoblené rohy, `--grout` ostáva len na deliace čiary v zoznamoch. § 3.1 bod 2 a `TileGrid` so škárou neplatia.                                                                                                                                                                                                                                                 |
+| Služby                 | Kompaktný zoznam s čiarami: názov, popis, parameter vpravo. Žiadne dlaždice.                                                                                                                                                                                                                                                                                                                                        |
+| Ukážka práce / galéria | Mriežka 3 stĺpce (desktop), štvorcové fotky, pod fotkou názov + 1 riadok popisu. **Na mobile si návštevník prepne 1 ⇄ 2 stĺpce** (predvolene 1 s popisom, pri 2 stĺpcoch bez popisu). Bez JS ostáva 1 stĺpec.                                                                                                                                                                                                       |
+| Navigácia (Q-D6)       | Plávajúca lišta s okrúhlymi rohmi a rámikom (podľa svelte-fluid.dev): logo + „BKS“, textové odkazy bez ikon, vpravo pill „Cenová ponuka“. **Jedna pill plocha sa posúva** na aktívnu položku aj na položku pod kurzorom/fokusom (prechod `left`/`width` 300 ms ease-out, vypnutý pri `prefers-reduced-motion`; bez JS má aktívna položka statické pozadie). Mobil: logo, „Zavolať“, ☰ → položky pod sebou v lište. |
+| Pätička                | Blok „Ozvite sa“: veľké telefónne číslo, e-mail, pill tlačidlá (cenová ponuka, Facebook, Instagram), pod tým ©, pôsobnosť a ochrana osobných údajov.                                                                                                                                                                                                                                                                |
+| Prečo my               | Veľký nadpis + fakty v malom (`FactList`). `CtaBand` sa nepoužíva, jeho úlohu má pätička.                                                                                                                                                                                                                                                                                                                           |
 
 ## 1. Design read
 
@@ -42,20 +42,20 @@ Pozreté: domov, `/contact` (desktop 1440 px, mobil 390 px), téma v `src/lib/st
 
 ### 2.2 Problémy (zoradené podľa dopadu)
 
-| # | Problém | Kde | Dopad |
-|---|---------|-----|-------|
-| P1 | **Na domovskej stránke nie je ani jedna fotka z galérie.** Fotka je len pozadie prekryté kartami. Hlavný cieľ webu (ukázať prácu) sa nenapĺňa. | `+layout.svelte` carousel | cieľ 1 |
-| P2 | **Chýba výrazná primárna akcia.** Jediné tlačidlo „Pozrieť galériu“ je outline v druhej karte; kontakt sa nikde neponúka. | `+page.svelte` | cieľ 3 |
-| P3 | **Navigácia na mobile pretečie.** 5 položiek s ikonou aj textom sa nezmestí, logo zmizne pod lištou, „Galéria“ a „Kontakt“ sú mimo obrazovky. | `NavBar.svelte` | použiteľnosť |
-| P4 | **Stena z rovnakých glass kariet.** 6 kariet s rovnakou štruktúrou (eyebrow, nadpis, zoznam), `bg-black/50 backdrop-blur shadow-2xl rounded-3xl`. Karta 3 a 5 sú obsahovo totožné. Žiadna hierarchia, všetko má rovnakú váhu. | `+page.svelte`, `.cardNormalize*` | čitateľnosť, dojem |
-| P5 | **Téma nie je konzistentná.** `:root` má bielu `--card`, modrú `--primary`; `.dark` má zelenú `--primary`, ale trieda `dark` sa nikde nepoužíva. `text-secondary` sa používa ako farba textu (je to farba pozadia). Eyebrows používajú `chart-3` (červená), ktorá s modrou loga súperí. | `layout.css` | konzistentnosť |
-| P6 | **Natvrdo zapísané farby** (`white/10`, `black/50`, `neutral-300`, `#222`, `#120F17`) napriek pravidlu v `CLAUDE.md`. | stránky, `Carousel.svelte` | údržba |
-| P7 | **Kontrast nespĺňa WCAG AA** pre malý text: modrá `#3C65B1` na tmavom pozadí 3.5:1, na glass karte 2.3:1; červené eyebrows 12 px na glass karte 2.9:1. | eyebrows, „BKS“ nadpis | prístupnosť |
-| P8 | **Obsah je bez JS neviditeľný.** Karty majú `opacity-0`, kým sa nespustí `use:viewport`. Vyhľadávač aj používateľ s pomalým JS vidí prázdno. Animácie trvajú 700–1000 ms, `ease-linear`, a ignorujú `prefers-reduced-motion`. | `+page.svelte` | SEO, a11y |
-| P9 | **Autoplay pozadia bez pauzy** (5 s, nedá sa zastaviť), JPG 1919 px bez `srcset`, prvý obrázok je LCP. | `+layout.svelte` | výkon, a11y |
-| P10 | **Sémantika:** 6× `<h1>` na stránke, `lang="en"`, `alt="carousel 1"`, odrážky písané ako „- “ v texte, texty v nav bez diakritiky („O Nas“, „Nase sluzby“). | rôzne | SEO |
-| P11 | **Prvky z ban listu:** gradientový nadpis „BKS“, eyebrow label nad každým nadpisom (5× ten istý text), číslovanie „01 • Precíznosť“, ikona pri každej položke nav, ťažké tiene, glassmorphism všade. | stránky | generický vzhľad |
-| P12 | Footer je placeholder („created“) s `mt-64`. Chýba telefón, pôsobnosť, sociálne siete. | `+layout.svelte` | cieľ 2, 3 |
+| #   | Problém                                                                                                                                                                                                                                                                                 | Kde                               | Dopad              |
+| --- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------- | ------------------ |
+| P1  | **Na domovskej stránke nie je ani jedna fotka z galérie.** Fotka je len pozadie prekryté kartami. Hlavný cieľ webu (ukázať prácu) sa nenapĺňa.                                                                                                                                          | `+layout.svelte` carousel         | cieľ 1             |
+| P2  | **Chýba výrazná primárna akcia.** Jediné tlačidlo „Pozrieť galériu“ je outline v druhej karte; kontakt sa nikde neponúka.                                                                                                                                                               | `+page.svelte`                    | cieľ 3             |
+| P3  | **Navigácia na mobile pretečie.** 5 položiek s ikonou aj textom sa nezmestí, logo zmizne pod lištou, „Galéria“ a „Kontakt“ sú mimo obrazovky.                                                                                                                                           | `NavBar.svelte`                   | použiteľnosť       |
+| P4  | **Stena z rovnakých glass kariet.** 6 kariet s rovnakou štruktúrou (eyebrow, nadpis, zoznam), `bg-black/50 backdrop-blur shadow-2xl rounded-3xl`. Karta 3 a 5 sú obsahovo totožné. Žiadna hierarchia, všetko má rovnakú váhu.                                                           | `+page.svelte`, `.cardNormalize*` | čitateľnosť, dojem |
+| P5  | **Téma nie je konzistentná.** `:root` má bielu `--card`, modrú `--primary`; `.dark` má zelenú `--primary`, ale trieda `dark` sa nikde nepoužíva. `text-secondary` sa používa ako farba textu (je to farba pozadia). Eyebrows používajú `chart-3` (červená), ktorá s modrou loga súperí. | `layout.css`                      | konzistentnosť     |
+| P6  | **Natvrdo zapísané farby** (`white/10`, `black/50`, `neutral-300`, `#222`, `#120F17`) napriek pravidlu v `CLAUDE.md`.                                                                                                                                                                   | stránky, `Carousel.svelte`        | údržba             |
+| P7  | **Kontrast nespĺňa WCAG AA** pre malý text: modrá `#3C65B1` na tmavom pozadí 3.5:1, na glass karte 2.3:1; červené eyebrows 12 px na glass karte 2.9:1.                                                                                                                                  | eyebrows, „BKS“ nadpis            | prístupnosť        |
+| P8  | **Obsah je bez JS neviditeľný.** Karty majú `opacity-0`, kým sa nespustí `use:viewport`. Vyhľadávač aj používateľ s pomalým JS vidí prázdno. Animácie trvajú 700–1000 ms, `ease-linear`, a ignorujú `prefers-reduced-motion`.                                                           | `+page.svelte`                    | SEO, a11y          |
+| P9  | **Autoplay pozadia bez pauzy** (5 s, nedá sa zastaviť), JPG 1919 px bez `srcset`, prvý obrázok je LCP.                                                                                                                                                                                  | `+layout.svelte`                  | výkon, a11y        |
+| P10 | **Sémantika:** 6× `<h1>` na stránke, `lang="en"`, `alt="carousel 1"`, odrážky písané ako „- “ v texte, texty v nav bez diakritiky („O Nas“, „Nase sluzby“).                                                                                                                             | rôzne                             | SEO                |
+| P11 | **Prvky z ban listu:** gradientový nadpis „BKS“, eyebrow label nad každým nadpisom (5× ten istý text), číslovanie „01 • Precíznosť“, ikona pri každej položke nav, ťažké tiene, glassmorphism všade.                                                                                    | stránky                           | generický vzhľad   |
+| P12 | Footer je placeholder („created“) s `mt-64`. Chýba telefón, pôsobnosť, sociálne siete.                                                                                                                                                                                                  | `+layout.svelte`                  | cieľ 2, 3          |
 
 ## 3. Navrhovaný smer: „Showroom“
 
@@ -79,20 +79,20 @@ Iba tmavá téma (viď [Q-D1](#9-otvorené-otázky)). Hodnoty sa zapíšu do `:r
 
 Odtieň neutrálnych farieb je jemne teplý (hue ~60), aby ladil s kameňom a drevom na fotkách. Nie je to béžová, je to grafit.
 
-| Token | Hodnota (návrh) | Použitie |
-|-------|-----------------|----------|
-| `--background` | `oklch(0.17 0.006 60)` | pozadie stránky (nie čistá čierna) |
-| `--surface` (nový) | `oklch(0.21 0.006 60)` | striedané sekcie, footer |
-| `--card` | `oklch(0.24 0.007 60)` | dlaždice v mriežke, formulár |
-| `--grout` (nový) | `oklch(0.30 0.006 60)` | škára medzi dlaždicami, deliace čiary |
-| `--border` | `oklch(1 0 0 / 10%)` | rámik inputov |
-| `--foreground` | `oklch(0.96 0.004 60)` | hlavný text (nie čistá biela) |
-| `--muted-foreground` | `oklch(0.74 0.008 60)` | sekundárny text, ≥ 4.5:1 na `--card` |
-| `--brand` (nový) | `#3C65B1` | logo, plochy tlačidiel, aktívna škára. **Nie na malý text.** |
-| `--primary` | `oklch(0.68 0.13 262)` ≈ `#6b97e8` | odkazy a akcentovaný text na tmavom (6.6:1 na pozadí, 5.7:1 na `--card`) |
-| `--primary-foreground` | `oklch(0.98 0.005 262)` | text na `--brand` ploche |
-| `--success` (nový) | z existujúcej zelenej | potvrdenie odoslania dopytu |
-| `--destructive` | ostáva | chyby formulára |
+| Token                  | Hodnota (návrh)                    | Použitie                                                                 |
+| ---------------------- | ---------------------------------- | ------------------------------------------------------------------------ |
+| `--background`         | `oklch(0.17 0.006 60)`             | pozadie stránky (nie čistá čierna)                                       |
+| `--surface` (nový)     | `oklch(0.21 0.006 60)`             | striedané sekcie, footer                                                 |
+| `--card`               | `oklch(0.24 0.007 60)`             | dlaždice v mriežke, formulár                                             |
+| `--grout` (nový)       | `oklch(0.30 0.006 60)`             | škára medzi dlaždicami, deliace čiary                                    |
+| `--border`             | `oklch(1 0 0 / 10%)`               | rámik inputov                                                            |
+| `--foreground`         | `oklch(0.96 0.004 60)`             | hlavný text (nie čistá biela)                                            |
+| `--muted-foreground`   | `oklch(0.74 0.008 60)`             | sekundárny text, ≥ 4.5:1 na `--card`                                     |
+| `--brand` (nový)       | `#3C65B1`                          | logo, plochy tlačidiel, aktívna škára. **Nie na malý text.**             |
+| `--primary`            | `oklch(0.68 0.13 262)` ≈ `#6b97e8` | odkazy a akcentovaný text na tmavom (6.6:1 na pozadí, 5.7:1 na `--card`) |
+| `--primary-foreground` | `oklch(0.98 0.005 262)`            | text na `--brand` ploche                                                 |
+| `--success` (nový)     | z existujúcej zelenej              | potvrdenie odoslania dopytu                                              |
+| `--destructive`        | ostáva                             | chyby formulára                                                          |
 
 Primárne tlačidlo: pozadie `--brand`, text `--primary-foreground` (5.4:1; samotná `--brand` proti pozadiu 3.4:1, teda OK pre plochy a UI prvky). Hover: o 6 % svetlejšia `--brand`.
 
@@ -102,13 +102,13 @@ Primárne tlačidlo: pozadie `--brand`, text `--primary-foreground` (5.4:1; samo
 
 Jedna rodina: **Roboto Variable** (už je v projekte; zmenu riešime v [Q-D2](#9-otvorené-otázky)).
 
-| Úroveň | Mobil / desktop | Váha | Line-height | Tracking |
-|--------|-----------------|------|-------------|----------|
-| Display (hero `<h1>`) | 40 / 72 px | 700 | 1.05 | -0.02em |
-| H2 (sekcia) | 28 / 40 px | 700 | 1.15 | -0.015em |
-| H3 (dlaždica, služba) | 20 / 22 px | 600 | 1.3 | -0.005em |
-| Body | 16 / 18 px | 400 | 1.6 | 0 |
-| Small (lokalita, meta) | 14 / 14 px | 400 | 1.5 | 0 |
+| Úroveň                 | Mobil / desktop | Váha | Line-height | Tracking |
+| ---------------------- | --------------- | ---- | ----------- | -------- |
+| Display (hero `<h1>`)  | 40 / 72 px      | 700  | 1.05        | -0.02em  |
+| H2 (sekcia)            | 28 / 40 px      | 700  | 1.15        | -0.015em |
+| H3 (dlaždica, služba)  | 20 / 22 px      | 600  | 1.3         | -0.005em |
+| Body                   | 16 / 18 px      | 400  | 1.6         | 0        |
+| Small (lokalita, meta) | 14 / 14 px      | 400  | 1.5         | 0        |
 
 - Max šírka odseku 65 znakov. Text zarovnaný vľavo, nikdy nie vycentrované viacriadkové odseky.
 - Žiadny UPPERCASE okrem loga. Čísla v argumentoch („25+“, „30–40 %“) môžu byť Display veľkosti, to je jediná „ozdoba“ typografie.
@@ -137,19 +137,19 @@ Jedna rodina: **Roboto Variable** (už je v projekte; zmenu riešime v [Q-D2](#9
 
 Každý blok, ktorý sa opakuje, je jeden komponent (`CLAUDE.md`). Texty z `src/lib/content/*`.
 
-| Komponent | Umiestnenie | Popis a stavy |
-|-----------|-------------|---------------|
-| `SiteHeader` | organism | Desktop: logo (grafika + „BKS“) vľavo, 5 textových odkazov bez ikon, vpravo primárne tlačidlo „Cenová ponuka“. Nad hero priehľadná, po scrolle `--background/90` + blur. Aktívna položka: 2 px čiara pod textom v `--brand` (pôvodný crossfade pill môže ostať ako posun čiary). Mobil: logo, tlačidlo „Zavolať“ (`tel:`), tlačidlo menu (44×44) → sheet s odkazmi pod sebou (shadcn `Sheet`). |
-| `Hero` | organism | **Prepracované 2026-11-24 podľa guymoorhouse.com:** veľký `<h1>` slogan (display typografia, 2–3 riadky) na tmavom pozadí, pod ním koláž dlaždíc rôznych veľkostí, posunutých a presahujúcich okraj. Najväčšia dlaždica je hlavná fotka, ostatné sú pripnuté fotky. Text nikdy neleží na fotke. Pôvodný návrh (fotka cez celú šírku) je zrušený. Pod nadpisom: pod ním 1 veta o pôsobnosti, primárne tlačidlo + sekundárny textový odkaz „Pozrieť galériu“. Fotka je hlavná fotka z vzhľadu (jedna, statická). Na mobile text pod fotkou, nie cez ňu. |
-| `FactStrip` | molecule | 3–4 fakty v rade oddelené škárou: veľké číslo + krátky popis („25+ rokov“, „30–40 % zľava na materiál“, „Cenová ponuka zdarma“). Nahrádza zoznamy „Prečo my“. |
-| `TileGrid` | atom | Mriežka so škárou 2 px (`gap-0.5 bg-grout`). Používajú ju služby aj galéria. Props: `columns` (mobil 1, tablet 2, desktop 3–4), snippet pre dlaždicu. |
-| `ServiceTile` | molecule | Nadpis služby + 1 veta. Voliteľne malá fotka. Bez ikon a bez odznakov. Dlhý názov sa zalomí, nesmie pretiecť. |
-| `GalleryPhoto` | molecule | Fotka 4:3 v mriežke so škárou, bez textu pod ňou. Celá dlaždica je tlačidlo, ktoré otvorí `Lightbox`. Alt = popis fotky. |
-| `SectionHeading` | atom | `<h2>` + voliteľný 1-riadkový popis + voliteľný textový odkaz vpravo („Celá galéria“). Bez eyebrow. |
-| `CtaBand` | organism | Pás na `--surface`: nadpis „Plánujete kúpeľňu alebo rekonštrukciu?“, 1 veta, primárne tlačidlo + telefón ako odkaz. Na konci každej verejnej stránky okrem `/kontakt`. |
-| `SiteFooter` | organism | Logo, kontakt (telefón, e-mail), pôsobnosť, odkazy na FB/IG (text, nie ikony bez popisu), odkaz na ochranu osobných údajov, rok. |
-| `ContactForm` | organism | Polia podľa SPEC § 7. Label nad poľom, výška inputu 48 px, chyba pod poľom v `--destructive` s ikonou. Stavy viď § 7. |
-| `Lightbox` | organism | Klik na fotku v galérii (aj na úvode) otvorí fullscreen prehliadač s popisom fotky, šípky a swipe cez celú galériu, `Esc` zavrie, focus trap. |
+| Komponent        | Umiestnenie | Popis a stavy                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| ---------------- | ----------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `SiteHeader`     | organism    | Desktop: logo (grafika + „BKS“) vľavo, 5 textových odkazov bez ikon, vpravo primárne tlačidlo „Cenová ponuka“. Nad hero priehľadná, po scrolle `--background/90` + blur. Aktívna položka: 2 px čiara pod textom v `--brand` (pôvodný crossfade pill môže ostať ako posun čiary). Mobil: logo, tlačidlo „Zavolať“ (`tel:`), tlačidlo menu (44×44) → sheet s odkazmi pod sebou (shadcn `Sheet`).                                                                                                                                                        |
+| `Hero`           | organism    | **Prepracované 2026-11-24 podľa guymoorhouse.com:** veľký `<h1>` slogan (display typografia, 2–3 riadky) na tmavom pozadí, pod ním koláž dlaždíc rôznych veľkostí, posunutých a presahujúcich okraj. Najväčšia dlaždica je hlavná fotka, ostatné sú pripnuté fotky. Text nikdy neleží na fotke. Pôvodný návrh (fotka cez celú šírku) je zrušený. Pod nadpisom: pod ním 1 veta o pôsobnosti, primárne tlačidlo + sekundárny textový odkaz „Pozrieť galériu“. Fotka je hlavná fotka z vzhľadu (jedna, statická). Na mobile text pod fotkou, nie cez ňu. |
+| `FactStrip`      | molecule    | 3–4 fakty v rade oddelené škárou: veľké číslo + krátky popis („25+ rokov“, „30–40 % zľava na materiál“, „Cenová ponuka zdarma“). Nahrádza zoznamy „Prečo my“.                                                                                                                                                                                                                                                                                                                                                                                         |
+| `TileGrid`       | atom        | Mriežka so škárou 2 px (`gap-0.5 bg-grout`). Používajú ju služby aj galéria. Props: `columns` (mobil 1, tablet 2, desktop 3–4), snippet pre dlaždicu.                                                                                                                                                                                                                                                                                                                                                                                                 |
+| `ServiceTile`    | molecule    | Nadpis služby + 1 veta. Voliteľne malá fotka. Bez ikon a bez odznakov. Dlhý názov sa zalomí, nesmie pretiecť.                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| `GalleryPhoto`   | molecule    | Fotka 4:3 v mriežke so škárou, bez textu pod ňou. Celá dlaždica je tlačidlo, ktoré otvorí `Lightbox`. Alt = popis fotky.                                                                                                                                                                                                                                                                                                                                                                                                                              |
+| `SectionHeading` | atom        | `<h2>` + voliteľný 1-riadkový popis + voliteľný textový odkaz vpravo („Celá galéria“). Bez eyebrow.                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| `CtaBand`        | organism    | Pás na `--surface`: nadpis „Plánujete kúpeľňu alebo rekonštrukciu?“, 1 veta, primárne tlačidlo + telefón ako odkaz. Na konci každej verejnej stránky okrem `/kontakt`.                                                                                                                                                                                                                                                                                                                                                                                |
+| `SiteFooter`     | organism    | Logo, kontakt (telefón, e-mail), pôsobnosť, odkazy na FB/IG (text, nie ikony bez popisu), odkaz na ochranu osobných údajov, rok.                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| `ContactForm`    | organism    | Polia podľa SPEC § 7. Label nad poľom, výška inputu 48 px, chyba pod poľom v `--destructive` s ikonou. Stavy viď § 7.                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| `Lightbox`       | organism    | Klik na fotku v galérii (aj na úvode) otvorí fullscreen prehliadač s popisom fotky, šípky a swipe cez celú galériu, `Esc` zavrie, focus trap.                                                                                                                                                                                                                                                                                                                                                                                                         |
 
 Na vyradenie: `atoms/Carousel.svelte` (demo s 3D rotáciou a natvrdo zapísanými farbami), triedy `.cardNormalize*`, `textsPaterns.ts` (presun do `content/`).
 
@@ -186,18 +186,18 @@ Desktop: dva stĺpce. Vľavo `h1`, telefón a e-mail (veľko, klikateľné), pô
 
 ## 7. Stavy
 
-| Situácia | Riešenie |
-|----------|----------|
-| Prázdna galéria | Domov: sekcia „Ukážka práce“ sa nezobrazí. `/galeria`: veta „Fotky práve dopĺňame.“ + CTA na kontakt. |
-| Menej ako 8 fotiek | Úvod ukáže toľko, koľko ich je; mriežka sa neroztiahne prázdnymi dlaždicami. |
-| Načítavanie fotiek | Rezervovaný pomer strán (4:3) a plocha `--card`, `loading="lazy"` mimo prvej obrazovky, žiadne skeleton animácie. |
-| Fotka sa nenačíta | Plocha `--card` s popisom fotky (ak je), dlaždica ostáva klikateľná. |
-| Formulár: odosiela sa | Tlačidlo zablokované, text „Odosielam…“, spinner 16 px. |
-| Formulár: chyba poľa | Správa pod poľom, focus na prvé chybné pole, zadané údaje ostanú. |
-| Formulár: chyba servera / rate-limit | Hlásenie nad tlačidlom + telefón ako alternatíva. |
-| Formulár: odoslané | Formulár sa nahradí potvrdením („Ďakujeme, ozveme sa do …“) so zelenou ikonou. |
-| Dlhé texty | Popis fotky v lightboxe max 2 riadky, názov služby sa zalomí. Testovať s „Rekonštrukcia kúpeľne a WC v rodinnom dome, veľkoformát 120×280, Bratislava-Petržalka“. |
-| 404 / chyba | Jednoduchá stránka v rovnakom layoute s odkazmi na galériu a kontakt. |
+| Situácia                             | Riešenie                                                                                                                                                          |
+| ------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Prázdna galéria                      | Domov: sekcia „Ukážka práce“ sa nezobrazí. `/galeria`: veta „Fotky práve dopĺňame.“ + CTA na kontakt.                                                             |
+| Menej ako 8 fotiek                   | Úvod ukáže toľko, koľko ich je; mriežka sa neroztiahne prázdnymi dlaždicami.                                                                                      |
+| Načítavanie fotiek                   | Rezervovaný pomer strán (4:3) a plocha `--card`, `loading="lazy"` mimo prvej obrazovky, žiadne skeleton animácie.                                                 |
+| Fotka sa nenačíta                    | Plocha `--card` s popisom fotky (ak je), dlaždica ostáva klikateľná.                                                                                              |
+| Formulár: odosiela sa                | Tlačidlo zablokované, text „Odosielam…“, spinner 16 px.                                                                                                           |
+| Formulár: chyba poľa                 | Správa pod poľom, focus na prvé chybné pole, zadané údaje ostanú.                                                                                                 |
+| Formulár: chyba servera / rate-limit | Hlásenie nad tlačidlom + telefón ako alternatíva.                                                                                                                 |
+| Formulár: odoslané                   | Formulár sa nahradí potvrdením („Ďakujeme, ozveme sa do …“) so zelenou ikonou.                                                                                    |
+| Dlhé texty                           | Popis fotky v lightboxe max 2 riadky, názov služby sa zalomí. Testovať s „Rekonštrukcia kúpeľne a WC v rodinnom dome, veľkoformát 120×280, Bratislava-Petržalka“. |
+| 404 / chyba                          | Jednoduchá stránka v rovnakom layoute s odkazmi na galériu a kontakt.                                                                                             |
 
 ## 8. Prístupnosť, SEO a výkon (dizajnové požiadavky)
 
@@ -212,15 +212,15 @@ Desktop: dva stĺpce. Vľavo `h1`, telefón a e-mail (veľko, klikateľné), pô
 
 Každá má navrhnutý default. Ak nepríde iná odpoveď, pracuje sa s defaultom.
 
-| # | Otázka | Default |
-|---|--------|---------|
-| Q-D1 | Iba tmavá téma, alebo aj svetlá? | **Rozhodnuté:** iba tmavá (grafit podľa § 0). |
-| Q-D2 | Ostáva Roboto? | **Rozhodnuté 2026-11-24:** nie, písmo je **Manrope**. |
-| Q-D3 | ~~Hero: jedna statická fotka, alebo prelínanie viacerých?~~ | **Rozhodnuté:** jedna statická hlavná fotka, majiteľ ju mení vo vzhľade. |
-| Q-D4 | Sú `desktopWall1/2.jpg` vlastná práca, alebo fotobanka? | **Rozhodnuté:** pôsobia ako fotobanka, nepoužívajú sa. Koncepty a seed používajú vlastné fotky (`sliderShow/*.jpg` zo starého webu, v `static/koncept/`). |
-| Q-D5 | Primárna akcia: formulár, alebo telefón? | **Rozhodnuté:** „Cenová ponuka“ (formulár), na mobile v lište „Zavolať“. |
-| Q-D6 | Zachovať animovanú „pill“ v navigácii? | **Rozhodnuté 2026-11-24:** áno, jedna posúvajúca sa pill plocha (§ 0). |
-| Q-D7 | Motív škáry? | **Rozhodnuté 2026-11-24:** škára sa vypúšťa (§ 0). Logo ostáva jediné miesto s kosoštvorcom. |
+| #    | Otázka                                                      | Default                                                                                                                                                   |
+| ---- | ----------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Q-D1 | Iba tmavá téma, alebo aj svetlá?                            | **Rozhodnuté:** iba tmavá (grafit podľa § 0).                                                                                                             |
+| Q-D2 | Ostáva Roboto?                                              | **Rozhodnuté 2026-11-24:** nie, písmo je **Manrope**.                                                                                                     |
+| Q-D3 | ~~Hero: jedna statická fotka, alebo prelínanie viacerých?~~ | **Rozhodnuté:** jedna statická hlavná fotka, majiteľ ju mení vo vzhľade.                                                                                  |
+| Q-D4 | Sú `desktopWall1/2.jpg` vlastná práca, alebo fotobanka?     | **Rozhodnuté:** pôsobia ako fotobanka, nepoužívajú sa. Koncepty a seed používajú vlastné fotky (`sliderShow/*.jpg` zo starého webu, v `static/koncept/`). |
+| Q-D5 | Primárna akcia: formulár, alebo telefón?                    | **Rozhodnuté:** „Cenová ponuka“ (formulár), na mobile v lište „Zavolať“.                                                                                  |
+| Q-D6 | Zachovať animovanú „pill“ v navigácii?                      | **Rozhodnuté 2026-11-24:** áno, jedna posúvajúca sa pill plocha (§ 0).                                                                                    |
+| Q-D7 | Motív škáry?                                                | **Rozhodnuté 2026-11-24:** škára sa vypúšťa (§ 0). Logo ostáva jediné miesto s kosoštvorcom.                                                              |
 
 ## 10. Postup
 
