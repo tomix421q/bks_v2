@@ -6,7 +6,7 @@
 	let { class: className = '' }: { class?: string } = $props();
 
 	const input =
-		'focus-ring mt-2 block min-h-12 w-full rounded-md border border-input bg-background px-4 text-base font-normal text-foreground';
+		'mt-2 block min-h-12 w-full rounded-md border border-input bg-background px-4 text-base font-normal text-foreground outline-none transition-[border-color,box-shadow] duration-200 ease-out hover:border-muted-foreground/40 focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/30';
 </script>
 
 <form class="rounded-md bg-surface p-6 md:p-8 {className}" onsubmit={(e) => e.preventDefault()}>

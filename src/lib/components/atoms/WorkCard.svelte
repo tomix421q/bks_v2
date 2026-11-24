@@ -10,10 +10,14 @@
 	}: { photo: Photo; href?: string; compact?: boolean } = $props();
 </script>
 
-<figure>
+<!-- Hovering the card zooms the photo (PhotoTile) and tints the title. -->
+<figure class="group/card">
 	<PhotoTile {photo} {href} class="aspect-square" />
 	<figcaption class="mt-4 {compact ? 'max-sm:hidden' : ''}">
-		<span class="block text-base font-medium">{photo.title}</span>
+		<span
+			class="block text-base font-medium transition-colors duration-200 ease-out group-hover/card:text-primary"
+			>{photo.title}</span
+		>
 		<span class="mt-1 line-clamp-2 block text-base leading-normal text-muted-foreground"
 			>{photo.alt}</span
 		>

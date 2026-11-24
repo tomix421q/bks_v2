@@ -32,6 +32,13 @@
 	--input: oklch(1 0 0 / 15%);
 	--ring: oklch(0.68 0.13 262);
 	--radius: 0.625rem;
+	/*
+	 * Glass (spec § 0 "Sklo", § 4.6 point 2; used only by atoms/GlassPanel.svelte).
+	 * The edge fades out within the top 1rem, so text below it keeps >= 4.5:1 over a white photo.
+	 */
+	--hairline: oklch(1 0 0 / 10%);
+	--glass-edge: linear-gradient(to bottom, oklch(1 0 0 / 12%), oklch(1 0 0 / 0%) 1rem);
+	--glass-highlight: inset 0 1px 0 oklch(1 0 0 / 8%);
 	color-scheme: dark;
 }
 
@@ -58,6 +65,7 @@
 	--color-success: var(--success);
 	--color-destructive: var(--destructive);
 	--color-border: var(--border);
+	--color-hairline: var(--hairline);
 	--color-input: var(--input);
 	--color-ring: var(--ring);
 	--radius-sm: calc(var(--radius) * 0.6);
@@ -69,20 +77,120 @@
 	--radius-4xl: calc(var(--radius) * 2.6);
 }
 
-/* Shared page width: 1296 px max, 16 / 64 px side padding. */
-@utility page-container {
-	@apply mx-auto w-full max-w-[1296px] px-4 md:px-16;
+/*
+ * Fluid spacing and motion tokens (ticket 16). Fluid values scale linearly between
+ * 320 and 1440 px viewports; every clamp() keeps a rem part so browser zoom still works.
+ */
+@theme {
+	--spacing-stack: clamp(1.5rem, 1.29rem + 1.07vw, 2.25rem); /* 24 → 36 px, heading to content */
+	--spacing-section: clamp(4rem, 2.86rem + 5.71vw, 8rem); /* 64 → 128 px */
+	--spacing-section-lg: clamp(6rem, 4.86rem + 5.71vw, 10rem); /* 96 → 160 px */
+	--spacing-intro: clamp(8rem, 7.43rem + 2.86vw, 10rem); /* 128 → 160 px, below the floating nav */
+
+	--ease-spring: cubic-bezier(0.32, 0.72, 0, 1);
+	--ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+
+	--animate-rise: rise 0.9s var(--ease-out-expo) both;
+	--animate-rise-fade: rise-fade 0.9s var(--ease-out-expo) both;
+	--animate-fade: fade 0.9s var(--ease-out-expo) both;
+
+	/* Transform-only, so LCP elements (h1, first photos) are never invisible. */
+	@keyframes rise {
+		from {
+			translate: 0 1rem;
+		}
+	}
+	@keyframes rise-fade {
+		from {
+			opacity: 0;
+			translate: 0 1rem;
+		}
+	}
+	@keyframes fade {
+		from {
+			opacity: 0;
+		}
+	}
 }
 
-/* Typography scale from spec § 0. Display shrinks below 400 px so long Slovak words fit at 320 px. */
+/* Shared page width: 1296 px max, side padding 16 → 64 px. */
+@utility page-container {
+	@apply mx-auto w-full max-w-[1296px];
+	padding-inline: clamp(1rem, 0.14rem + 4.29vw, 4rem);
+}
+
+/* Fluid type scale (spec § 0, ticket 16). Display is 36 px at 320 px so long Slovak words fit. */
 @utility text-display {
-	@apply text-[min(48px,12vw)] leading-none font-medium tracking-[-0.05em] md:text-[96px];
+	font-size: clamp(2.25rem, 1.18rem + 5.36vw, 6rem); /* 36 → 96 px */
+	line-height: 1;
+	font-weight: 500;
+	letter-spacing: -0.05em;
+	text-wrap: balance;
 }
 @utility text-statement {
-	@apply text-[40px] leading-[1.05] font-medium tracking-[-0.04em] md:text-[64px];
+	font-size: clamp(2.25rem, 1.75rem + 2.5vw, 4rem); /* 36 → 64 px */
+	line-height: 1.05;
+	font-weight: 500;
+	letter-spacing: -0.04em;
+	text-wrap: balance;
 }
 @utility text-heading {
-	@apply text-[32px] leading-tight font-medium tracking-[-0.03em] md:text-[40px];
+	font-size: clamp(1.875rem, 1.7rem + 0.89vw, 2.5rem); /* 30 → 40 px */
+	line-height: 1.15;
+	font-weight: 500;
+	letter-spacing: -0.03em;
+	text-wrap: balance;
+}
+@utility text-phone {
+	font-size: clamp(2.25rem, 1.89rem + 1.79vw, 3.5rem); /* 36 → 56 px */
+	line-height: 1.15;
+	font-weight: 500;
+	letter-spacing: -0.03em;
+}
+@utility text-lead {
+	font-size: clamp(1.125rem, 1.09rem + 0.18vw, 1.25rem); /* 18 → 20 px */
+	line-height: 1.6;
+	text-wrap: pretty;
+}
+
+/*
+ * Scroll reveal, driven by the `reveal` attachment (src/lib/attachments/reveal.ts).
+ * Elements are visible by default; only JS sets data-reveal="hidden", and only with motion allowed.
+ */
+@media (prefers-reduced-motion: no-preference) {
+	/* Hiding is instant; only the way in is animated. */
+	[data-reveal='shown'] {
+		transition:
+			opacity 0.7s var(--ease-out-expo),
+			translate 0.7s var(--ease-out-expo);
+		transition-delay: var(--reveal-delay, 0ms);
+	}
+	[data-reveal='hidden'] {
+		opacity: 0;
+		translate: 0 0.75rem;
+	}
+}
+
+/*
+ * Hero collage parallax (ticket 18, spec § 4.6 point 4). Each photo slot moves up by its
+ * --parallax over the first screen of scrolling, so the photos drift at different speeds.
+ * Runs on the slot wrapper, never on the photo, so it doesn't fight the entrance animation.
+ * Uses the root scroll timeline (not view()) so every photo is at rest on load.
+ * Without support or with reduced motion the collage is static.
+ */
+@supports (animation-timeline: view()) {
+	@media (prefers-reduced-motion: no-preference) {
+		[data-parallax] {
+			animation: parallax linear both;
+			animation-timeline: scroll(root);
+			animation-range: 0 100vh;
+		}
+	}
+}
+@keyframes parallax {
+	to {
+		translate: 0 calc(var(--parallax, 0px) * -1);
+	}
 }
 
 /* Visible focus ring for custom interactive elements (spec § 8). */
@@ -99,5 +207,50 @@
 	}
 	body {
 		@apply bg-background text-foreground antialiased;
+	}
+}
+
+/* ---- Micro-interactions and page transitions (ticket 16, steps 7–8) ---- */
+
+/*
+ * Text link with an underline that grows from the left on hover and keyboard focus.
+ * With reduced motion the underline appears instantly.
+ */
+@utility link-underline {
+	text-decoration: none;
+	background-image: linear-gradient(currentColor, currentColor);
+	background-repeat: no-repeat;
+	background-position: 0 100%;
+	background-size: 0% 1px;
+	&:hover,
+	&:focus-visible {
+		background-size: 100% 1px;
+	}
+	@media (prefers-reduced-motion: no-preference) {
+		transition: background-size 0.45s var(--ease-out-expo);
+	}
+}
+
+/*
+ * Page crossfade driven by onNavigate in +layout.svelte (only with motion allowed).
+ * The floating header has its own name, so it stays put instead of fading with the page.
+ */
+@media (prefers-reduced-motion: no-preference) {
+	::view-transition-old(root) {
+		animation: 0.2s var(--ease-out-expo) both vt-fade-out;
+	}
+	::view-transition-new(root) {
+		animation: 0.35s var(--ease-out-expo) both vt-rise-in;
+	}
+}
+@keyframes vt-fade-out {
+	to {
+		opacity: 0;
+	}
+}
+@keyframes vt-rise-in {
+	from {
+		opacity: 0;
+		translate: 0 0.5rem;
 	}
 }

@@ -3,10 +3,13 @@
 	let { title, lead }: { title: string; lead?: string } = $props();
 </script>
 
-<header class="page-container pt-32 md:pt-40">
-	<h1 class="max-w-[14ch] text-display text-balance">{title}</h1>
+<!-- Entrance: the h1 only slides (never fades, it is the LCP element), the lead follows. -->
+<header class="page-container pt-intro">
+	<h1 class="max-w-[14ch] text-display motion-safe:animate-rise">{title}</h1>
 	{#if lead}
-		<p class="mt-6 max-w-[48ch] text-lg leading-relaxed text-muted-foreground md:text-xl">
+		<p
+			class="mt-6 max-w-[48ch] text-lead text-muted-foreground motion-safe:animate-rise-fade motion-safe:[animation-delay:120ms]"
+		>
 			{lead}
 		</p>
 	{/if}

@@ -5,10 +5,16 @@
 <script lang="ts">
 	import { page } from '$app/state';
 	import { afterNavigate } from '$app/navigation';
+	import { slide } from 'svelte/transition';
+	import { cubicOut } from 'svelte/easing';
+	import { prefersReducedMotion } from 'svelte/motion';
 	import Menu from '@lucide/svelte/icons/menu';
 	import X from '@lucide/svelte/icons/x';
-	import { COMPANY, NAV_ITEMS, ROUTES, UI_TEXT } from '$lib/content/site';
+	import { COMPANY, NAV_ITEMS, ROUTES, UI_TEXT, type CompanyInfo } from '$lib/content/site';
+	import GlassPanel from '$lib/components/atoms/GlassPanel.svelte';
 	import Pill from '$lib/components/atoms/Pill.svelte';
+
+	let { company }: { company: CompanyInfo } = $props();
 
 	let open = $state(false);
 	afterNavigate(() => (open = false));
@@ -45,10 +51,12 @@
 	}}
 />
 
-<header class="fixed inset-x-0 top-0 z-50 px-4 pt-4 md:pt-6">
-	<nav
+<!-- Own view-transition name: the header stays still while the page crossfades. -->
+<header class="fixed inset-x-0 top-0 z-50 px-4 pt-4 [view-transition-name:site-header] md:pt-6">
+	<GlassPanel
+		as="nav"
 		aria-label={UI_TEXT.nav.label}
-		class="mx-auto flex max-w-[1100px] flex-wrap items-center gap-2 rounded-[28px] border border-border bg-background/85 p-2 backdrop-blur-md"
+		class="mx-auto flex max-w-[1100px] flex-wrap items-center gap-2 rounded-[28px] p-2"
 	>
 		<a
 			href={ROUTES.home}
@@ -95,7 +103,9 @@
 
 		<!-- Mobile: call + menu -->
 		<div class="ml-auto flex items-center gap-1 md:hidden">
-			<Pill href={COMPANY.phoneHref} primary class="px-4">{UI_TEXT.cta.call}</Pill>
+			{#if company.phone}
+				<Pill href={company.phone.href} primary class="px-4">{UI_TEXT.cta.call}</Pill>
+			{/if}
 			<button
 				type="button"
 				class="inline-flex size-11 items-center justify-center rounded-full focus-ring"
@@ -109,7 +119,11 @@
 		</div>
 
 		{#if open}
-			<ul id="mobile-menu" class="w-full py-2 md:hidden">
+			<ul
+				id="mobile-menu"
+				class="w-full py-2 md:hidden"
+				transition:slide={{ duration: prefersReducedMotion.current ? 0 : 300, easing: cubicOut }}
+			>
 				{#each NAV_ITEMS as item, i (item.href)}
 					{@const active = i === activeIndex}
 					<li>
@@ -124,5 +138,5 @@
 				{/each}
 			</ul>
 		{/if}
-	</nav>
+	</GlassPanel>
 </header>

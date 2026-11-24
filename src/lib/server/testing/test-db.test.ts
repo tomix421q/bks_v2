@@ -1,35 +1,21 @@
 import { describe, expect, it } from 'vitest';
-import { integer, sqliteTable, text } from 'drizzle-orm/sqlite-core';
 import { createTestDb } from './test-db';
 
-const note = sqliteTable('note', {
-	id: integer('id').primaryKey({ autoIncrement: true }),
-	body: text('body').notNull()
-});
-
 describe('createTestDb', () => {
-	it('creates the tables of the given schema so rows can be written and read back', async () => {
-		const db = await createTestDb({ note });
+	it('applies the migrations from drizzle/, including the migration journal', async () => {
+		const db = await createTestDb();
 
-		await db.insert(note).values({ body: 'hello' });
+		const result = await db.run('select count(*) as n from __drizzle_migrations');
 
-		expect(await db.select().from(note)).toEqual([{ id: 1, body: 'hello' }]);
+		expect(Number(result.rows[0].n)).toBeGreaterThan(0);
 	});
 
 	it('gives every call its own isolated database', async () => {
-		const first = await createTestDb({ note });
-		const second = await createTestDb({ note });
+		const first = await createTestDb();
+		const second = await createTestDb();
 
-		await first.insert(note).values({ body: 'only in first' });
+		await first.run('insert into extra_service (text, "order") values (\'only in first\', 0)');
 
-		expect(await second.select().from(note)).toEqual([]);
-	});
-
-	it('applies the app schema by default', async () => {
-		const db = await createTestDb();
-
-		const result = await db.run('select 1');
-
-		expect(result.rows).toHaveLength(1);
+		expect((await second.run('select * from extra_service')).rows).toEqual([]);
 	});
 });

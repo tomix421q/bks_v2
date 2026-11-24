@@ -16,7 +16,7 @@
 
 	const classes = $derived(
 		cn(
-			'focus-ring inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-5 text-base font-medium whitespace-nowrap transition-colors duration-200 ease-out',
+			'focus-ring inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-5 text-base font-medium whitespace-nowrap transition-[color,background-color,scale] duration-200 ease-out motion-safe:active:scale-[0.97]',
 			primary
 				? 'bg-brand text-primary-foreground hover:bg-brand-hover'
 				: 'border border-border text-foreground hover:bg-surface',

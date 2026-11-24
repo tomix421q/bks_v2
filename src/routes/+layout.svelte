@@ -3,14 +3,30 @@
 	import favicon from '$lib/assets/tiler.png';
 	import SiteHeader from '$lib/components/organism/SiteHeader.svelte';
 	import SiteFooter from '$lib/components/organism/SiteFooter.svelte';
+	import { onNavigate } from '$app/navigation';
+	import { prefersReducedMotion } from 'svelte/motion';
 
-	let { children } = $props();
+	let { data, children } = $props();
+
+	// Crossfade between pages (styles in layout.css). Skipped without browser support,
+	// with reduced motion and for same-page navigations (e.g. ?strana= in the gallery).
+	onNavigate((navigation) => {
+		if (!document.startViewTransition || prefersReducedMotion.current) return;
+		if (navigation.from?.url.pathname === navigation.to?.url.pathname) return;
+
+		return new Promise((resolve) => {
+			document.startViewTransition(async () => {
+				resolve();
+				await navigation.complete;
+			});
+		});
+	});
 </script>
 
 <svelte:head><link rel="icon" href={favicon} /></svelte:head>
 
-<SiteHeader />
+<SiteHeader company={data.content.company} />
 <main>
 	{@render children()}
 </main>
-<SiteFooter />
+<SiteFooter company={data.content.company} />

@@ -19,7 +19,7 @@
 		loading={eager ? 'eager' : 'lazy'}
 		fetchpriority={eager ? 'high' : undefined}
 		decoding="async"
-		class="absolute inset-0 size-full object-cover transition-transform duration-200 ease-out motion-safe:group-hover:scale-[1.03]"
+		class="absolute inset-0 size-full object-cover transition-transform duration-[450ms] ease-(--ease-out-expo) motion-safe:group-hover:scale-[1.03] motion-safe:group-focus-visible:scale-[1.03]"
 	/>
 {/snippet}
 

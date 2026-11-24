@@ -12,7 +12,7 @@
 
 <PageIntro title={P.title} lead={P.lead} />
 
-<section class="page-container pt-16 pb-24 md:pt-24 md:pb-40">
+<section class="page-container pt-section pb-section-lg">
 	<h2 class="sr-only">{P.listHeading}</h2>
 	<WorkGrid photos={PHOTOS} />
 </section>

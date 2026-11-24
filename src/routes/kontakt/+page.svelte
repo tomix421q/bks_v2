@@ -1,9 +1,12 @@
 <script lang="ts">
-	import { COMPANY, PAGES, UI_TEXT, pageTitle } from '$lib/content/site';
+	import { PAGES, UI_TEXT, pageTitle } from '$lib/content/site';
 	import PageIntro from '$lib/components/atoms/PageIntro.svelte';
 	import ContactForm from '$lib/components/organism/ContactForm.svelte';
 
+	let { data } = $props();
+
 	const P = PAGES.contact;
+	const company = $derived(data.content.company);
 </script>
 
 <svelte:head>
@@ -12,23 +15,24 @@
 
 <PageIntro title={P.title} lead={P.lead} />
 
-<section class="page-container grid gap-12 pt-16 pb-24 md:grid-cols-12 md:pt-24 md:pb-40">
+<section class="page-container grid gap-12 pt-section pb-section-lg md:grid-cols-12">
 	<div class="md:col-span-5">
-		<a
-			href={COMPANY.phoneHref}
-			class="text-heading tabular-nums underline-offset-8 focus-ring hover:underline"
-			>{COMPANY.phone}</a
-		>
-		<p class="mt-2">
-			<a
-				href="mailto:{COMPANY.email}"
-				class="text-lg text-muted-foreground underline-offset-4 focus-ring hover:underline"
-				>{COMPANY.email}</a
+		{#if company.phone}
+			<a href={company.phone.href} class="link-underline text-heading tabular-nums focus-ring"
+				>{company.phone.display}</a
 			>
-		</p>
+		{/if}
+		{#if company.email}
+			<p class="mt-2">
+				<a
+					href="mailto:{company.email}"
+					class="link-underline text-lg text-muted-foreground focus-ring">{company.email}</a
+				>
+			</p>
+		{/if}
 		<p class="mt-8 text-base text-muted-foreground">
 			{UI_TEXT.footer.areaPrefix}
-			{COMPANY.area}
+			{company.serviceArea}
 		</p>
 	</div>
 	<ContactForm class="md:col-span-7" />

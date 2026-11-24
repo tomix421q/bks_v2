@@ -1,10 +1,30 @@
-// Default website texts (SK). Ticket 02 moves the owner-editable parts to the DB;
-// these stay as fallbacks and as the seed source.
+// System UI texts (SK) and fixed page copy. Texts the owner edits live in the DB
+// (see `SiteContent`); their defaults are in `defaults.ts`.
 
 export type Photo = { src: string; alt: string; title: string };
 export type Fact = { value: string; label: string };
-export type Service = { name: string; text: string; spec: string };
+export type Service = { name: string; description: string; spec: string };
 export type NavItem = { text: string; href: string };
+
+/** Company data for the public pages. Missing values are `null` and their links are hidden. */
+export type CompanyInfo = {
+	phone: { display: string; href: string } | null;
+	email: string | null;
+	serviceArea: string;
+	facebookUrl: string | null;
+	instagramUrl: string | null;
+};
+
+/** Owner-editable content of the public pages, as returned by the content module. */
+export type SiteContent = {
+	tagline: string;
+	introText: string;
+	aboutHtml: string;
+	company: CompanyInfo;
+	facts: Fact[];
+	services: Service[];
+	extras: string[];
+};
 
 export const ROUTES = {
 	home: '/',
@@ -25,16 +45,7 @@ export const NAV_ITEMS: NavItem[] = [
 
 export const COMPANY = {
 	name: 'BKS Obkladačské práce',
-	shortName: 'BKS',
-	// Placeholder: the real phone and e-mail come from company data in the admin (ticket 04).
-	phone: '+421 900 000 000',
-	phoneHref: 'tel:+421900000000',
-	email: 'info@bks-obkladacskeprace.sk',
-	area: 'Bratislava a okolie',
-	social: [
-		{ label: 'Facebook', href: 'https://www.facebook.com/' },
-		{ label: 'Instagram', href: 'https://www.instagram.com/' }
-	]
+	shortName: 'BKS'
 };
 
 export const UI_TEXT = {
@@ -55,6 +66,10 @@ export const UI_TEXT = {
 		heading: 'Ozvite sa',
 		areaPrefix: 'Pôsobíme:',
 		privacy: 'Ochrana osobných údajov'
+	},
+	social: {
+		facebook: 'Facebook',
+		instagram: 'Instagram'
 	},
 	workGrid: {
 		label: 'Zobrazenie fotiek',
@@ -108,63 +123,9 @@ export const PHOTOS: Photo[] = [
 	}
 ];
 
-export const FACTS: Fact[] = [
-	{ value: '25+', label: 'rokov skúseností s obkladom a dlažbou' },
-	{ value: '30–40 %', label: 'zľava na materiál u našich dodávateľov' },
-	{ value: '0 €', label: 'cenová ponuka aj obhliadka' },
-	{ value: '160×320', label: 'cm, najväčší formát, ktorý položíme' }
-];
-
-export const SERVICES: Service[] = [
-	{
-		name: 'Obklady a dlažby',
-		text: 'Klasické aj veľkoformátové, rektifikované aj s kalibrovanou hranou.',
-		spec: 'do 160×320 cm'
-	},
-	{
-		name: 'Rekonštrukcie bytov a domov',
-		text: 'Kúpeľňa, WC aj kuchyňa od búrania po odovzdanie.',
-		spec: 'na kľúč'
-	},
-	{
-		name: 'Jolly hrany',
-		text: 'Rohy obkladu rezané pod uhlom namiesto plastových líšt.',
-		spec: '45°'
-	},
-	{
-		name: 'Exteriérové dlažby na terče',
-		text: 'Terasy a balkóny bez lepidla, s odtokom vody pod dlažbou.',
-		spec: 'dlažba 2 cm'
-	},
-	{
-		name: 'Montáž sanity',
-		text: 'Závesné WC, sprchové žľaby, batérie a umývadlá.',
-		spec: 'vrátane osadenia'
-	},
-	{
-		name: 'Murárske práce a sadrokartóny',
-		text: 'Predsteny, niky do sprchy, vyrovnanie podkladu a maľovanie.',
-		spec: 'príprava podkladu'
-	},
-	{
-		name: 'Realizácia krbov',
-		text: 'Obklad krbu a okolia veľkoformátom alebo kameňom.',
-		spec: 'obklad a murovanie'
-	}
-];
-
-export const EXTRAS: string[] = [
-	'Dovoz materiálu na stavbu',
-	'Materiál so zľavou 30–40 %',
-	'Poradenstvo pri výbere obkladu a dlažby',
-	'Vodoinštalatéra, elektrikára a ďalších remeselníkov'
-];
-
 export const PAGES = {
 	home: {
 		title: 'Obkladačské práce Bratislava a okolie',
-		slogan: 'Obkladačské práce aj pre tých najnáročnejších.',
-		lead: 'Kúpeľne, WC a celé byty v Bratislave a okolí. Obklad a dlažbu kladieme 25 rokov, vrátane veľkoformátu do 160×320 cm.',
 		servicesHeading: 'Čo robíme',
 		workHeading: 'Ukážka práce',
 		workLead: 'Fotky priamo z našich zákaziek, bez fotobanky.',
@@ -172,11 +133,7 @@ export const PAGES = {
 	},
 	about: {
 		title: 'O nás',
-		heading: 'Robíme tak, ako by sme robili doma',
-		paragraphs: [
-			'Každú zákazku robíme s citom pre detail: rovné škáry, presné rezy a čisté hrany pri každom kuse dlažby.',
-			'S majiteľom sme v kontakte od obhliadky po odovzdanie. Poradíme s výberom materiálu a vybavíme ho za rozumné ceny.'
-		]
+		heading: 'Robíme tak, ako by sme robili doma'
 	},
 	services: {
 		title: 'Služby',

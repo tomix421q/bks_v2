@@ -239,7 +239,7 @@ Ukážková tabuľka `task` sa odstráni.
   - firemné údaje: `phone`, `email`, `inquiryEmail`, `companyId` (IČO), `address`, `serviceArea` (text so zoznamom miest)
   - sociálne siete: `facebookUrl`, `instagramUrl`
 - **`fact`:** `id`, `value`, `label`, `order`.
-- **`service`:** `id`, `name`, `description`, `order`.
+- **`service`:** `id`, `name`, `description`, `spec` (krátky parameter vpravo v zozname, napr. „do 160×320 cm“, voliteľný), `order`.
 - **`extra_service`:** `id`, `text`, `order`.
 
 ### Administrácia: interakcie

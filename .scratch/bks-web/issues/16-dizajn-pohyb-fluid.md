@@ -19,8 +19,8 @@
 4. Hierarchia: atóm `Eyebrow`, jednotné `h2` (`text-heading`), popisky na Kontakte, čiara pred `FactList`.
 5. Parallax koláže cez `animation-timeline: view()` s `@supports`. → [tiket 18](18-dizajn-hlbka-hero.md)
 6. Farby a hĺbka: väčšie rozostupy odtieňov pozadia, `--hairline` (→ [tiket 17](17-dizajn-glass-panel.md)), pás `bg-surface`, jemná žiara značky za heroom (→ [tiket 18](18-dizajn-hlbka-hero.md)).
-7. Mikrointerakcie: pomalší zoom fotky (450 ms, aj pri fokuse), hover na `WorkCard` a riadkoch služieb, `active:scale` na `Pill`, animované podčiarknutie odkazov, fokus polí formulára.
-8. Prechody: view transitions medzi stránkami (`onNavigate`), `transition:fly` mobilného menu, `animate:flip` pri prepnutí mriežky.
+7. Mikrointerakcie: pomalší zoom fotky (450 ms, aj pri fokuse), hover na `WorkCard` a riadkoch služieb, `active:scale` na `Pill`, animované podčiarknutie odkazov, fokus polí formulára. → hotové 2026-11-24
+8. Prechody: view transitions medzi stránkami (`onNavigate`), `transition:fly` mobilného menu, `animate:flip` pri prepnutí mriežky. → hotové 2026-11-24 (menu cez `slide`, mriežka cez ručný FLIP, viď Comments)
 
 ## Comments
 
@@ -30,3 +30,19 @@
 - Pri `prefers-reduced-motion: reduce` nebeží žiadna animácia a nič nie je skryté. Bez JS je skrytých prvkov 0.
 - Po doscrollovaní sa prvky objavia. Prvky, cez ktoré návštevník preskočí (napr. klávesom End), ostanú skryté, kým sa k nim nevráti. Je to zámer, nie sú vo výreze.
 - Balík `motion` je odobratý, attachment `reveal` je bez závislostí.
+
+**2026-11-24: Kroky 7 a 8 hotové.**
+
+- **Mikrointerakcie:**
+  - `PhotoTile`: zoom 450 ms s `--ease-out-expo`, aj pri fokuse klávesnicou.
+  - `WorkCard`: pri hoveri sa názov zafarbí na `text-primary`.
+  - `ServiceList`: názov služby sa pri hoveri zafarbí a posunie o 4 px.
+  - `Pill`: `active:scale-[0.97]`.
+  - Nová utilita `link-underline` (podčiarknutie narastá zľava) na odkazoch v pätičke a na Kontakte.
+  - Polia formulára majú pri fokuse plynulý rámik a prstenec v `--ring`.
+- **Prechody:**
+  - Crossfade stránok cez `onNavigate` a View Transitions API. Hlavička má vlastný `view-transition-name`, takže sa nehýbe.
+  - Mobilné menu sa rozbaľuje cez `transition:slide`, pretože je to rozbaľovanie v lište, nie let.
+  - Prepnutie mriežky 1 ⇄ 2 stĺpce rieši ručný FLIP vo `WorkGrid` (Web Animations API, iba `transform`). `animate:flip` sa spúšťa iba pri zmene poradia položiek, nie pri zmene CSS mriežky.
+- Pri `prefers-reduced-motion: reduce` je všetko okamžité (`prefersReducedMotion` zo `svelte/motion`, CSS pod `motion-safe` / `@media`).
+- `bun run check` a `bun run test` prejdú. Overenie v prehliadači ešte chýba.
