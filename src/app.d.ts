@@ -3,7 +3,10 @@
 declare global {
 	namespace App {
 		// interface Error {}
-		// interface Locals {}
+		interface Locals {
+			/** Set by the admin guard in hooks.server.ts from the signed session cookie. */
+			isAdmin: boolean;
+		}
 		// interface PageData {}
 		// interface PageState {}
 		// interface Platform {}

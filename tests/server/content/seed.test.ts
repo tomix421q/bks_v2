@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { createTestDb } from '$lib/server/testing/test-db';
 import { siteSettings } from '$lib/server/db/schema';
-import { getSiteContent } from './index';
-import { seedSiteContent } from './seed';
+import { getSiteContent } from '$lib/server/content';
+import { seedSiteContent } from '$lib/server/content/seed';
 
 describe('seedSiteContent', () => {
 	it('fills a fresh database with draft texts the owner only has to adjust', async () => {

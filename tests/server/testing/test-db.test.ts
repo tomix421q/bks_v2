@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { createTestDb } from './test-db';
+import { createTestDb } from '$lib/server/testing/test-db';
 
 describe('createTestDb', () => {
 	it('applies the migrations from drizzle/, including the migration journal', async () => {

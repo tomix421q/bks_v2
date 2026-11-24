@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import type { RequestEvent } from '@sveltejs/kit';
-import { handle } from './hooks.server';
+import { legacyRedirects } from '$lib/server/legacy-redirects';
 
 async function request(path: string): Promise<Response> {
 	const event = { url: new URL(path, 'https://bks.test') } as RequestEvent;
-	return handle({ event, resolve: async () => new Response('page', { status: 200 }) });
+	return legacyRedirects({ event, resolve: async () => new Response('page', { status: 200 }) });
 }
 
 describe('legacy English URLs', () => {

@@ -1,4 +1,7 @@
 import type { ServerInit } from '@sveltejs/kit';
+import { sequence } from '@sveltejs/kit/hooks';
+import { adminAuth } from '$lib/server/auth';
+import { createAdminGuard } from '$lib/server/auth/guard';
 import { legacyRedirects } from '$lib/server/legacy-redirects';
 
 // Seed draft texts on the first start so the website is never empty. The DB is imported lazily
@@ -17,5 +20,4 @@ export const init: ServerInit = async () => {
 	}
 };
 
-// Compose further handles (e.g. the /admin guard) with `sequence` from '@sveltejs/kit/hooks'.
-export const handle = legacyRedirects;
+export const handle = sequence(legacyRedirects, createAdminGuard(adminAuth()));

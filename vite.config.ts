@@ -16,13 +16,13 @@ export default defineConfig({
 			adapter: adapter(),
 			typescript: {
 				config: (config) => {
-					config.include.push('../drizzle.config.ts');
+					config.include.push('../drizzle.config.ts', '../tests/**/*.ts');
 				}
 			}
 		})
 	],
 	test: {
-		include: ['src/**/*.test.ts'],
+		include: ['tests/**/*.test.ts'],
 		environment: 'node'
 	}
 });

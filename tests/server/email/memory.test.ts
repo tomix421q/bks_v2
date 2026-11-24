@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { createMemoryEmailSender } from './memory';
+import { createMemoryEmailSender } from '$lib/server/email/memory';
 
 describe('memory email sender', () => {
 	it('records every sent message in order', async () => {

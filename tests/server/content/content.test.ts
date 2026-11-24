@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { createTestDb } from '$lib/server/testing/test-db';
 import { extraService, fact, service, siteSettings } from '$lib/server/db/schema';
-import { getSiteContent } from './index';
+import { getSiteContent } from '$lib/server/content';
 
 describe('getSiteContent', () => {
 	it('falls back to the default texts when nothing has been filled in yet', async () => {

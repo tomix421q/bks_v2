@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { createMemoryStorage } from './memory';
+import { createMemoryStorage } from '$lib/server/storage/memory';
 
 const bytes = new Uint8Array([1, 2, 3]);
 

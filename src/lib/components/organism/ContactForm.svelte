@@ -3,11 +3,9 @@
 	import { CONTACT_FORM as F } from '$lib/content/site';
 	import Button from '$lib/components/atoms/Button.svelte';
 	import GlassCard from '$lib/components/atoms/GlassCard.svelte';
+	import { FIELD_INPUT_CLASS as input } from '$lib/components/atoms/field';
 
 	let { class: className = '' }: { class?: string } = $props();
-
-	const input =
-		'mt-2 block min-h-12 w-full rounded-xl border border-input bg-background/70 px-4 text-base font-normal text-foreground outline-none transition-[border-color,box-shadow] duration-200 ease-out hover:border-muted-foreground/40 focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/30';
 </script>
 
 <GlassCard class="p-6 md:p-8 {className}">
