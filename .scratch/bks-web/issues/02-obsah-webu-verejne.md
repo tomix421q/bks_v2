@@ -14,3 +14,4 @@
 - [ ] Na mobile je v hlavičke tlačidlo „Zavolať“ s telefónom z firemných údajov (skryté, ak telefón chýba).
 - [ ] Stará konfigurácia textov v kóde je odstránená a jej obsah je v seede.
 - [ ] Každá stránka má jeden `<h1>` a obsah je viditeľný bez JS.
+- [ ] Prvé tabuľky majú vygenerovanú migráciu (`bun run db:generate`) a `createTestDb` aplikuje migrácie z `drizzle/` namiesto generovania tabuliek zo schémy (spec: „in-memory SQLite s Drizzle migráciami“).
