@@ -16,7 +16,7 @@
 				'Nivelačné klipy a kliešte'
 			],
 			linkText: 'Pozrieť galériu kúpeľní',
-			href: '/gallery'
+			href: '/galeria'
 		},
 		{
 			badge: '02 • Spoľahlivosť',
@@ -28,7 +28,7 @@
 				'Precízne silikónovanie'
 			],
 			linkText: 'Naše služby a cenník',
-			href: '/services'
+			href: '/sluzby'
 		},
 		{
 			badge: '03 • Vonkajšie realizácie',
@@ -36,7 +36,7 @@
 			desc: 'Pokládka na rektifikované terče alebo drenážne potery, ktoré bez poškodenia odolávajú zime a mrazom.',
 			points: ['Mrazuvzdorné postupy', 'Pokládka 2 cm dlažby na terče', 'Okapové profily a drenáž'],
 			linkText: 'Nezáväzná cenová ponuka',
-			href: '/contact'
+			href: '/kontakt'
 		}
 	];
 
@@ -59,7 +59,7 @@
 
 	<!-- CIK-CAK DLAŽDICE -->
 	<div class="flex flex-col gap-20 md:gap-32">
-		{#each TILES as tile, i}
+		{#each TILES as tile, i (tile.href)}
 			{@const isRight = i % 2 === 0}
 			{@const isVisible = visibleTiles[i]}
 
@@ -92,7 +92,7 @@
 					</p>
 
 					<ul class="my-6 space-y-2 text-sm text-neutral-200">
-						{#each tile.points as point}
+						{#each tile.points as point (point)}
 							<li class="flex items-center gap-2">
 								<CheckCircle2 class="size-4 shrink-0 text-primary" />
 								<span>{point}</span>

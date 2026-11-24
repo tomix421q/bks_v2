@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { HandCoins, House, icons, Images, PhoneCall, UserRoundSearch } from '@lucide/svelte';
+	import { HandCoins, House, Images, PhoneCall, UserRoundSearch } from '@lucide/svelte';
 	import Button from '../ui/button/button.svelte';
 	import { page } from '$app/state';
 	import { crossfade } from 'svelte/transition';
@@ -22,24 +22,24 @@
 			href: '/'
 		},
 		{
-			text: 'O Nas',
+			text: 'O nás',
 			icon: UserRoundSearch,
-			href: '/about'
+			href: '/o-nas'
 		},
 		{
-			text: 'Nase sluzby',
+			text: 'Naše služby',
 			icon: HandCoins,
-			href: '/services'
+			href: '/sluzby'
 		},
 		{
-			text: 'Galeria',
+			text: 'Galéria',
 			icon: Images,
-			href: '/gallery'
+			href: '/galeria'
 		},
 		{
 			text: 'Kontakt',
 			icon: PhoneCall,
-			href: '/contact'
+			href: '/kontakt'
 		}
 	];
 </script>
