@@ -6,9 +6,9 @@
 
 **Status:** ready-for-human
 
-- [ ] Dockerfile (bun build, `adapter-node`): DB na volume `/data`, migrácie sa nespúšťajú automaticky pri štarte bez súhlasu.
-- [ ] `.env.example` obsahuje všetky premenné z tiketov 03, 06, 10 a 11 s komentárom.
-- [ ] GitHub Actions spúšťa `bun run check`, `bun run lint` a `bun run test` na push aj PR.
+- [x] Dockerfile (bun build, `adapter-node`): DB na volume `/data`, migrácie sa nespúšťajú automaticky pri štarte bez súhlasu. Postup je v `docs/nasadenie.md`.
+- [x] `.env.example` obsahuje všetky premenné z tiketov 03, 06, 10 a 11 s komentárom.
+- [x] GitHub Actions spúšťa `bun run check`, `bun run lint` a `bun run test` na push aj PR.
 - [ ] Privátny GitHub repo existuje a CI v ňom prechádza.
 - [ ] Sprievodca (`/wizard`) pre ručné kroky:
   - presun DNS domény na Cloudflare
