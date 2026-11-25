@@ -34,10 +34,10 @@
 	class={cn(
 		'inline-flex size-10 shrink-0 items-center justify-center rounded-full focus-ring',
 		'transition-[background-color,box-shadow,color,scale] duration-200 disabled:pointer-events-none disabled:opacity-60 motion-safe:active:scale-95 [&_svg]:size-[1.125rem]',
-		// Shared glass recipe (strong fill, so the icon stays readable over photos).
+		// Shared glass recipe with the light fill, so the blurred photo shows through the button.
 		active
 			? 'border border-primary bg-(image:--button-primary) text-primary-foreground shadow-(--button-primary-shadow)'
-			: 'glass text-foreground glass-strong hover:glass-lifted',
+			: 'glass text-foreground hover:[--glass-current:var(--glass-fill-hover)] hover:glass-lifted',
 		tone === 'danger' &&
 			!active &&
 			'hover:border-destructive hover:text-primary-foreground hover:[--glass-current:var(--destructive)]',
