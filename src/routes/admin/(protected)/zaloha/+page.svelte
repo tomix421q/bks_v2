@@ -28,6 +28,7 @@
 					<li class="mt-1">{step}</li>
 				{/each}
 			</ol>
+			<p class="mt-3 text-base text-muted-foreground">{P.restore.moveHint}</p>
 		</AdminPanel>
 	</div>
 </AdminSection>

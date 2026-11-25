@@ -24,6 +24,24 @@ describe('file system storage', () => {
 		});
 	});
 
+	it('opens a stored file as a stream with its size and content type', async () => {
+		await storage.put('gallery/a.png', bytes, 'image/png');
+
+		const file = await storage.open('gallery/a.png');
+
+		expect(file).toMatchObject({ contentType: 'image/png', size: 3 });
+		expect(new Uint8Array(await new Response(file!.body).arrayBuffer())).toEqual(bytes);
+	});
+
+	it.each(['hero/none.webp', '../secret.webp', 'hero'])('opens nothing for %j', async (key) => {
+		await storage.put('hero/x.webp', bytes, 'image/webp');
+		expect(await storage.open(key)).toBeNull();
+	});
+
+	it('exposes its folder so the backup can pack it', () => {
+		expect(storage.dir).toBe(dir);
+	});
+
 	it('serves files from the /uploads route', () => {
 		expect(storage.publicUrl('hero/abc-800.webp')).toBe('/uploads/hero/abc-800.webp');
 	});
