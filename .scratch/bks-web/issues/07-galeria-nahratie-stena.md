@@ -6,14 +6,14 @@
 
 **Status:** ready-for-agent
 
-- [ ] Tabuľka fotiek podľa hlavnej špecifikácie (kľúč, rozmery, popis, pripnutie, čas nahratia). Pripnutie a popis sa v UI rieši až v tikete 08.
-- [ ] Nahratie fotky do galérie používa modul spracovania obrázkov s variantmi 400/1200/2000 px.
-- [ ] Testy modulu galérie:
+- [x] Tabuľka fotiek podľa hlavnej špecifikácie (kľúč, rozmery, popis, pripnutie, čas nahratia). Pripnutie a popis sa v UI rieši až v tikete 08.
+- [x] Nahratie fotky do galérie používa modul spracovania obrázkov s variantmi 400/1200/2000 px.
+- [x] Testy modulu galérie:
   - nahratá fotka je v zozname a má varianty v úložisku
   - zmazaná fotka zmizne zo zoznamu aj z úložiska
   - zlyhanie úložiska pri mazaní sa zaloguje a riadok sa aj tak zmaže
   - stránkovanie vracia správne dávky
-- [ ] Admin „Galéria“: mriežka náhľadov, nahratie viacerých súborov s priebehom a zmazanie s potvrdením.
-- [ ] `/galeria`: mriežka so `srcset` a lazy loadingom mimo prvej obrazovky a rezervovaným pomerom strán. Tlačidlo „Zobraziť ďalšie“ funguje aj ako odkaz s query parametrom bez JS.
-- [ ] Prázdna galéria ukáže „Fotky práve dopĺňame.“ a odkaz na kontakt.
-- [ ] Všetky admin akcie kontrolujú prihlásenie.
+- [x] Admin „Galéria“: mriežka náhľadov, nahratie viacerých súborov s priebehom a zmazanie s potvrdením.
+- [x] `/galeria`: mriežka so `srcset` a lazy loadingom mimo prvej obrazovky a rezervovaným pomerom strán. Tlačidlo „Zobraziť ďalšie“ funguje aj ako odkaz s query parametrom bez JS.
+- [x] Prázdna galéria ukáže „Fotky práve dopĺňame.“ a odkaz na kontakt.
+- [x] Všetky admin akcie kontrolujú prihlásenie.
