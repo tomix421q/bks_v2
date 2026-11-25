@@ -5,7 +5,7 @@
 	let { data, form } = $props();
 </script>
 
-<div class="grid gap-6">
+<div class="grid grid-cols-1 gap-4">
 	<AdminList kind="services" text={P.lists.services} items={data.services} answer={form} />
 	<AdminList kind="extras" text={P.lists.extras} items={data.extras} answer={form} />
 </div>

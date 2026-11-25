@@ -17,7 +17,8 @@
 	} = $props();
 </script>
 
-<div class="grid gap-5">
+<!-- Short fields sit two in a row from `sm`; long text and `wide` fields take the whole row. -->
+<div class="grid gap-x-4 gap-y-3 sm:grid-cols-2">
 	{#each fields as f (f.name)}
 		<FormField
 			id="{idPrefix}-{f.name}"
@@ -30,6 +31,7 @@
 			required={f.required}
 			value={values[f.name] ?? ''}
 			error={errors[f.name]}
+			class={f.multiline || f.wide ? 'sm:col-span-2' : undefined}
 		/>
 	{/each}
 </div>

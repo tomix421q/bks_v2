@@ -7,6 +7,6 @@
 	<meta name="robots" content="noindex, nofollow" />
 </svelte:head>
 
-<main class="page-container py-8 sm:py-12">
+<main class="page-container py-4 sm:py-8">
 	{@render children()}
 </main>

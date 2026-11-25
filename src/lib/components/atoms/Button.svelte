@@ -31,6 +31,8 @@
 		'data-save-button'?: boolean;
 		/** Id of the form a button outside it submits. */
 		form?: string;
+		/** Buttons only: posts the form to this action instead of its own. */
+		formaction?: string;
 		/** Buttons only: opens/closes a native `popover` element without JS. */
 		popovertarget?: string;
 		popovertargetaction?: HTMLButtonAttributes['popovertargetaction'];

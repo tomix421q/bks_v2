@@ -49,12 +49,9 @@
 </script>
 
 <div class={className}>
-	<label class="block text-base font-medium" for={id}
+	<label class="block text-sm font-medium" for={id}
 		>{label}{#if requiredMark}<span aria-hidden="true"> *</span>{/if}</label
 	>
-	{#if hint}
-		<p id={hintId} class="mt-1 text-sm text-muted-foreground">{hint}</p>
-	{/if}
 	{#if multiline}
 		<textarea
 			{id}
@@ -64,7 +61,7 @@
 			{required}
 			aria-invalid={error ? 'true' : undefined}
 			aria-describedby={describedby}
-			class={cn(FIELD_INPUT_CLASS, 'py-3')}></textarea>
+			class={cn(FIELD_INPUT_CLASS, 'mt-1 min-h-11 py-2')}></textarea>
 	{:else}
 		<input
 			{id}
@@ -75,10 +72,13 @@
 			{autocomplete}
 			aria-invalid={error ? 'true' : undefined}
 			aria-describedby={describedby}
-			class={FIELD_INPUT_CLASS}
+			class={cn(FIELD_INPUT_CLASS, 'mt-1 min-h-11')}
 		/>
 	{/if}
+	{#if hint}
+		<p id={hintId} class="mt-1 text-xs text-muted-foreground">{hint}</p>
+	{/if}
 	{#if error}
-		<p id={errorId} role="alert" class="mt-2 text-sm text-destructive">{error}</p>
+		<p id={errorId} role="alert" class="mt-1 text-sm text-destructive">{error}</p>
 	{/if}
 </div>

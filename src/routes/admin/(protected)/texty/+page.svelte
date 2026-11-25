@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
+	import { House } from '@lucide/svelte';
 	import { ADMIN_TEXTS_PAGE as P } from '$lib/content/admin';
 	import { FORM_KEYS, formState } from '$lib/utils/adminForm';
 	import { saveStatus } from '$lib/utils/saveStatus.svelte';
@@ -14,8 +15,8 @@
 	const intro = $derived(formState(form, FORM_KEYS.texts, data.texts));
 </script>
 
-<div class="grid gap-6">
-	<AdminPanel heading={P.intro.heading} lead={P.intro.lead}>
+<div class="grid grid-cols-1 gap-4">
+	<AdminPanel heading={P.intro.heading} lead={P.intro.lead} icon={House}>
 		<form method="POST" action="?/texts" data-save-key={FORM_KEYS.texts} use:enhance={save.submit}>
 			<AdminFields idPrefix={FORM_KEYS.texts} fields={P.intro.fields} {...intro} />
 			<SaveButton status={save.statusOf(FORM_KEYS.texts, form)} class="mt-4" />
