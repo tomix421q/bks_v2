@@ -213,3 +213,31 @@ export const ADMIN_COMPANY_PAGE = {
 		{ name: 'instagramUrl', label: 'Instagram', type: 'url' }
 	]
 } satisfies { lead: string; fields: AdminFieldText[] };
+
+/** Page „Záloha“. */
+export const ADMIN_BACKUP_PAGE = {
+	fileHref: `${ADMIN_ROUTES.backup}/subor`,
+	download: {
+		heading: 'Stiahnuť zálohu',
+		lead: 'Jeden súbor so všetkým, čo ste na webe zadali. Odporúčame ho stiahnuť pred väčšími zmenami a občas aj bez nich.',
+		button: 'Stiahnuť zálohu',
+		contentsHeading: 'Čo záloha obsahuje',
+		contents: [
+			'texty webu a text O nás',
+			'služby, doplnkové služby a fakty',
+			'firemné údaje a kontakty',
+			'zoznam fotiek s popismi'
+		],
+		photosNote:
+			'Samotné fotky v zálohe nie sú. Sú uložené v úložisku fotiek, ktoré ich chráni samo.'
+	},
+	restore: {
+		heading: 'Ako zálohu obnoviť',
+		lead: 'Obnovu robí správca servera, nerobí sa v administrácii. Nahradí sa tým všetko, čo je na webe teraz.',
+		steps: [
+			'Zastavte aplikáciu na serveri.',
+			'Súbor databázy v zložke /data na serveri nahraďte stiahnutým súborom zálohy (pôvodný si predtým odložte).',
+			'Spustite aplikáciu znova.'
+		]
+	}
+};
