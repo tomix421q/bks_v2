@@ -6,9 +6,9 @@
 
 **Status:** ready-for-agent
 
-- [ ] Otvorenie z galérie aj z úvodu. Listuje sa v poradí galérie.
-- [ ] Ovládanie: šípky na obrazovke, ← a → na klávesnici, swipe na mobile, Esc a tlačidlo Zavrieť.
-- [ ] Prístupnosť: focus trap, focus sa po zavretí vráti na fotku, ktorá lightbox otvorila, tlačidlá majú `aria-label`.
-- [ ] Popis fotky je pod obrázkom, najviac 2 riadky.
-- [ ] Pri `prefers-reduced-motion` sa vypnú prechody.
-- [ ] Bez JS je dlaždica odkaz na najväčší variant.
+- [x] Otvorenie z galérie aj z úvodu. Listuje sa v poradí galérie.
+- [x] Ovládanie: šípky na obrazovke, ← a → na klávesnici, swipe na mobile, Esc a tlačidlo Zavrieť.
+- [x] Prístupnosť: focus trap, focus sa po zavretí vráti na fotku, ktorá lightbox otvorila, tlačidlá majú `aria-label`.
+- [x] Popis fotky je pod obrázkom, najviac 2 riadky.
+- [x] Pri `prefers-reduced-motion` sa vypnú prechody.
+- [x] Bez JS je dlaždica odkaz na najväčší variant.

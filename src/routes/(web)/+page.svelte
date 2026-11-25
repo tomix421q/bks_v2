@@ -33,7 +33,7 @@
 	<title>{pageTitle(P.title)}</title>
 </svelte:head>
 
-<PhotoCollage photos={collage} label={UI_TEXT.collageLabel} href={ROUTES.gallery}>
+<PhotoCollage photos={collage} label={UI_TEXT.collageLabel}>
 	{#snippet intro()}
 		<PageIntro
 			title={data.content.tagline}
@@ -64,7 +64,7 @@
 				<Button href={ROUTES.gallery} variant="glass" arrow>{UI_TEXT.cta.galleryAll}</Button>
 			{/snippet}
 		</SectionHeader>
-		<WorkGrid photos={data.workPreview} href={ROUTES.gallery} />
+		<WorkGrid photos={data.workPreview} />
 	</section>
 {/if}
 

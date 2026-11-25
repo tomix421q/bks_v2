@@ -108,6 +108,16 @@ export const UI_TEXT = {
 		oneColumn: 'Jeden stĺpec s popisom',
 		twoColumns: 'Dva stĺpce bez popisu'
 	},
+	lightbox: {
+		label: 'Prehliadač fotiek',
+		close: 'Zavrieť',
+		previous: 'Predchádzajúca fotka',
+		next: 'Ďalšia fotka',
+		/** "3 / 12" */
+		position: (current: number, total: number) => `${current} / ${total}`,
+		/** Accessible name of a tile that opens the lightbox. */
+		open: (alt: string) => `Zväčšiť fotku: ${alt}`
+	},
 	collageLabel: 'Výber z našej práce',
 	siteTitleSuffix: 'BKS Obkladačské práce'
 };

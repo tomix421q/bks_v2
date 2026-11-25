@@ -1,15 +1,30 @@
 <!--
-	Rounded photo filling its box. With `href` the whole tile is a link (the lightbox replaces it in
-	ticket 09). `tilt` turns it a few degrees towards the pointer (spec § 4.6 point 5).
+	Rounded photo filling its box. With `href` the whole tile is a link; with `onopen` a plain click
+	opens the lightbox instead and `href` (the largest variant) is what works without JS. `tilt` turns it a few degrees towards the pointer (spec § 4.6 point 5).
 -->
 <script lang="ts">
-	import type { Photo } from '$lib/content/site';
+	import { UI_TEXT, type Photo } from '$lib/content/site';
 	import { cn } from '$lib/utils';
 	import { tilt as tiltAttachment } from '$lib/attachments/tilt';
 
-	type Props = { photo: Photo; href?: string; eager?: boolean; tilt?: boolean; class?: string };
+	type Props = {
+		photo: Photo;
+		href?: string;
+		/** Called on a plain click instead of following `href` (the lightbox); `href` is the no-JS fallback. */
+		onopen?: () => void;
+		eager?: boolean;
+		tilt?: boolean;
+		class?: string;
+	};
 
-	let { photo, href, eager = false, tilt = false, class: className }: Props = $props();
+	let { photo, href, onopen, eager = false, tilt = false, class: className }: Props = $props();
+
+	function onclick(event: MouseEvent) {
+		// Let the browser handle new-tab clicks (ctrl/cmd/shift/middle button).
+		if (!onopen || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey) return;
+		event.preventDefault();
+		onopen();
+	}
 
 	const tilting = $derived(tilt ? tiltAttachment() : undefined);
 
@@ -40,6 +55,8 @@
 {#if href}
 	<a
 		{href}
+		{onclick}
+		aria-label={onopen ? UI_TEXT.lightbox.open(photo.alt) : undefined}
 		{@attach tilting}
 		class="{classes} focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary"
 	>

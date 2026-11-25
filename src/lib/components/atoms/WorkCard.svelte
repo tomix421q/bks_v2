@@ -6,14 +6,21 @@
 	let {
 		photo,
 		href,
+		onopen,
 		compact = false,
 		eager = false
-	}: { photo: Photo; href?: string; compact?: boolean; eager?: boolean } = $props();
+	}: {
+		photo: Photo;
+		href?: string;
+		onopen?: () => void;
+		compact?: boolean;
+		eager?: boolean;
+	} = $props();
 </script>
 
 <!-- Hovering the card zooms the photo (PhotoTile) and tints the title. A photo without a title has no caption. -->
 <figure class="group/card">
-	<PhotoTile {photo} {href} {eager} tilt class="aspect-square" />
+	<PhotoTile {photo} {href} {onopen} {eager} tilt class="aspect-square" />
 	{#if photo.title}
 		<figcaption class="mt-4 {compact ? 'max-sm:hidden' : ''}">
 			<span

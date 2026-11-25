@@ -11,13 +11,13 @@
 	import { UI_TEXT } from '$lib/content/site';
 	import { reveal } from '$lib/attachments/reveal';
 	import WorkCard from '$lib/components/atoms/WorkCard.svelte';
+	import Lightbox from '$lib/components/organism/Lightbox.svelte';
 
 	/** `eagerCount`: how many of the first photos load at once (the rest is lazy). */
-	let {
-		photos,
-		href,
-		eagerCount = 0
-	}: { photos: Photo[]; href?: string; eagerCount?: number } = $props();
+	let { photos, eagerCount = 0 }: { photos: Photo[]; eagerCount?: number } = $props();
+
+	// Open photo of the lightbox; the tiles link to the largest variant for visitors without JS.
+	let openIndex = $state<number | null>(null);
 
 	let compact = $state(false);
 	// The toggle only works with JS, so it is rendered after hydration.
@@ -92,7 +92,15 @@
 	{#each photos as photo, i (photo.src)}
 		<!-- Stagger by column so each row comes in left to right. -->
 		<li {@attach reveal((i % 3) * 80)}>
-			<WorkCard {photo} {href} {compact} eager={i < eagerCount} />
+			<WorkCard
+				{photo}
+				href={photo.src}
+				onopen={() => (openIndex = i)}
+				{compact}
+				eager={i < eagerCount}
+			/>
 		</li>
 	{/each}
 </ul>
+
+<Lightbox {photos} bind:index={openIndex} />
