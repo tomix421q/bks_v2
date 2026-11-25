@@ -2,12 +2,13 @@
 
 Web beží ako Docker kontajner (`Dockerfile` v koreni repa). Coolify ho zostaví z verejného GitHub repa, Traefik v Coolify ukončí HTTPS a posiela prevádzku na port 3000. SQLite databáza aj fotky sú na volume `/data` (`/data/bks.db`, `/data/uploads/`, [ADR 0002](adr/0002-fotky-na-vps.md)).
 
-**Migrácie sa pri štarte nikdy nespúšťajú automaticky.** Pri štarte appka iba doplní predvolené texty (seed). Ak databáza nemá tabuľky, štart skončí chybou `Seeding site content failed. Run bun run db:migrate before starting.`
+**Migrácie sa pri štarte spúšťajú iba s tvojím súhlasom**, teda keď je v Coolify nastavená premenná `MIGRATE_ON_START=1`. Bez nej appka pri štarte iba doplní predvolené texty (seed) a ak databáza nemá tabuľky, štart skončí chybou `Seeding site content failed. Run bun run db:migrate before starting.` Spustené migrácie vidno v logu kontajnera (`MIGRATE_ON_START is set: applying database migrations ...`).
 
 ## Nastavenie v Coolify
 
 - Build pack: **Dockerfile**, port: **3000**.
 - Persistent storage: volume s cieľom `/data` (tu je `bks.db` a priečinok `uploads/` s fotkami).
+  - Kontajner beží pod používateľom `node` (uid 1000), takže `/data` musí byť pre neho zapisovateľné. Pomenovaný Docker volume (predvolené v Coolify) pri prvom pripojení zdedí vlastníka z image, tam netreba nič robiť. Ak použiješ bind mount (cestu na hostiteľovi), spusti na VPS `chown -R 1000:1000 <cesta na hostiteľovi>`, inak bude zápis databázy a fotiek zlyhávať.
 - Environment variables: pozri `.env.example`. Produkcia potrebuje:
   - `ORIGIN` (napr. `https://bks-obkladacskeprace.sk`), `ADDRESS_HEADER=X-Forwarded-For`, `XFF_DEPTH=1`
   - `BODY_SIZE_LIMIT=16M`
@@ -19,25 +20,20 @@ Web beží ako Docker kontajner (`Dockerfile` v koreni repa). Coolify ho zostav�
 
 ## Prvé nasadenie
 
-Prázdna databáza ešte nemá tabuľky, takže kontajner sa po štarte vypne. Terminál v Coolify potrebuje bežiaci kontajner, preto:
+Prázdna databáza ešte nemá tabuľky. Preto:
 
-1. V Coolify (Configuration, General) nastav **Custom Start Command** na `sleep infinity` a nasaď.
-2. Otvor **Terminal** kontajnera a spusti:
-
-   ```sh
-   bun run db:migrate
-   ```
-
-3. Zmaž Custom Start Command (späť na predvolený `node build/index.js`) a nasaď znova. Pri štarte sa doplnia predvolené texty (seed).
-4. Skontroluj web a `/admin/login`.
+1. V Coolify (Environment Variables) nastav `MIGRATE_ON_START=1` a nasaď.
+2. Pri štarte sa vytvoria tabuľky (migrácie z `drizzle/`) a potom sa doplnia predvolené texty (seed). Skontroluj to v logu kontajnera.
+3. Skontroluj web a `/admin/login`.
 
 ## Neskoršie zmeny schémy
 
-1. Nasaď novú verziu (kód s novými súbormi v `drizzle/`). Kým nespustíš migráciu, nová verzia môže zlyhať alebo čítať neexistujúce stĺpce, preto migruj hneď po nasadení.
-2. V Terminále kontajnera spusti `bun run db:migrate`.
-3. Ak appka po nasadení spadla, po migrácii ju v Coolify reštartuj.
+Máš dve možnosti:
 
-Pred migráciou, ktorá niečo maže alebo prepisuje, si skopíruj `/data/bks.db` (napr. `cp /data/bks.db /data/bks.db.bak`).
+- **Nechať `MIGRATE_ON_START=1` zapnuté.** Každé nasadenie pri štarte použije nové migrácie. Už použité sa preskočia, takže to nič nepokazí. Je to najjednoduchšie.
+- **Vypnúť ho (zmazať premennú) a migrovať ručne.** Po nasadení novej verzie otvor **Terminal** kontajnera a spusti `bun run db:migrate`. Kým migrácia nebeží, nová verzia môže zlyhať alebo čítať neexistujúce stĺpce, preto migruj hneď po nasadení; ak appka spadla, po migrácii ju v Coolify reštartuj.
+
+Pred nasadením, ktoré mení schému, si stiahni zálohu (tlačidlo „Záloha“ v administrácii, ZIP). Pred migráciou, ktorá niečo maže alebo prepisuje, si môžeš navyše skopírovať `/data/bks.db` (napr. `cp /data/bks.db /data/bks.db.bak`).
 
 ## Zálohy
 

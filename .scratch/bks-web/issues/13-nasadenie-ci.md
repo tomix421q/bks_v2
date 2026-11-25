@@ -6,7 +6,7 @@
 
 **Status:** ready-for-human
 
-- [x] Dockerfile (bun build, `adapter-node`): DB aj fotky na volume `/data` (`/data/uploads` patrí používateľovi kontajnera), migrácie sa nespúšťajú automaticky pri štarte bez súhlasu. Postup je v `docs/nasadenie.md`.
+- [x] Dockerfile (bun build, `adapter-node`): DB aj fotky na volume `/data` (`/data/uploads` patrí používateľovi kontajnera), migrácie sa nespúšťajú automaticky pri štarte bez súhlasu: spustia sa iba s premennou `MIGRATE_ON_START=1` (voliteľná, predvolene vypnutá), inak ručne cez `bun run db:migrate`. Postup je v `docs/nasadenie.md`.
 - [x] `.env.example` obsahuje všetky premenné z tiketov 03, 06, 10 a 11 s komentárom.
 - [x] GitHub Actions spúšťa `bun run check`, `bun run lint` a `bun run test` na push aj PR.
 - [ ] Verejný GitHub repo existuje a CI v ňom prechádza.

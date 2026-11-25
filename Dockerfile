@@ -42,5 +42,6 @@ EXPOSE 3000
 HEALTHCHECK --interval=30s --timeout=5s --start-period=20s --retries=3 \
   CMD node -e "fetch('http://127.0.0.1:'+process.env.PORT+'/').then(r=>process.exit(r.status<500?0:1)).catch(()=>process.exit(1))"
 
-# Migrations are never run on start. Run them by hand: docs/nasadenie.md
+# Migrations run on start only with MIGRATE_ON_START=1 (they are read from /app/drizzle).
+# Without it run them by hand: docs/nasadenie.md
 CMD ["node", "build/index.js"]
