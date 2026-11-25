@@ -8,6 +8,11 @@ let dir: string;
 let storage: FsStorage;
 const bytes = new Uint8Array([1, 2, 3]);
 
+const bytesOf = async (key: string) => {
+	const file = await storage.open(key);
+	return file && new Uint8Array(await new Response(file.body).arrayBuffer());
+};
+
 beforeEach(async () => {
 	dir = await mkdtemp(join(tmpdir(), 'bks-storage-'));
 	storage = createFsStorage({ dir });
@@ -15,22 +20,20 @@ beforeEach(async () => {
 afterEach(() => rm(dir, { recursive: true, force: true }));
 
 describe('file system storage', () => {
-	it('stores bytes under a nested key and reads them back with the content type', async () => {
+	it('opens a stored file as a stream with its size and content type', async () => {
 		await storage.put('hero/abc-800.webp', bytes, 'image/webp');
 
-		expect(await storage.read('hero/abc-800.webp')).toEqual({
-			bytes,
-			contentType: 'image/webp'
-		});
+		const file = await storage.open('hero/abc-800.webp');
+
+		expect(file).toMatchObject({ contentType: 'image/webp', size: 3 });
+		expect(await bytesOf('hero/abc-800.webp')).toEqual(bytes);
 	});
 
-	it('opens a stored file as a stream with its size and content type', async () => {
-		await storage.put('gallery/a.png', bytes, 'image/png');
-
-		const file = await storage.open('gallery/a.png');
-
-		expect(file).toMatchObject({ contentType: 'image/png', size: 3 });
-		expect(new Uint8Array(await new Response(file!.body).arrayBuffer())).toEqual(bytes);
+	it('serves an unknown extension as a plain binary', async () => {
+		await storage.put('gallery/a.bin', bytes, 'application/octet-stream');
+		expect(await storage.open('gallery/a.bin')).toMatchObject({
+			contentType: 'application/octet-stream'
+		});
 	});
 
 	it.each(['hero/none.webp', '../secret.webp', 'hero'])('opens nothing for %j', async (key) => {
@@ -52,18 +55,14 @@ describe('file system storage', () => {
 		await storage.delete('logo/abc.webp');
 		await storage.delete('logo/abc.webp');
 
-		expect(await storage.read('logo/abc.webp')).toBeNull();
-	});
-
-	it('answers null for an unknown key', async () => {
-		expect(await storage.read('hero/none.webp')).toBeNull();
+		expect(await storage.open('logo/abc.webp')).toBeNull();
 	});
 
 	it.each(['../secret.webp', 'hero/../../secret.webp', '/etc/passwd', 'hero/a\0b.webp', '..', ''])(
 		'refuses the key %j and writes nothing outside the folder',
 		async (key) => {
 			await expect(storage.put(key, bytes, 'image/webp')).rejects.toThrow(/key/i);
-			expect(await storage.read(key)).toBeNull();
+			expect(await storage.open(key)).toBeNull();
 			expect(await readdir(dir)).toEqual([]);
 		}
 	);

@@ -1,6 +1,6 @@
 import sharp from 'sharp';
 import { describe, expect, it } from 'vitest';
-import { ImageError, processImage } from '$lib/server/images/process';
+import { ImageError, MAX_IMAGE_BYTES, processImage } from '$lib/server/images/process';
 import { HERO_PRESET, LOGO_PRESET } from '$lib/server/images/presets';
 
 type Format = 'jpeg' | 'png' | 'webp';
@@ -131,6 +131,22 @@ describe('processImage', () => {
 		);
 
 		await expect(processImage(gif, HERO_PRESET)).rejects.toMatchObject({ code: 'unsupported' });
+	});
+
+	it('refuses a small file with absurd dimensions (pixel bomb) as too large', async () => {
+		// 9000 x 9000 = 81 MP, a single colour, so the PNG is only a few kB.
+		const bomb = await fixture(9000, 9000, 'png');
+		expect(bomb.byteLength).toBeLessThan(MAX_IMAGE_BYTES);
+
+		const error = await processImage(bomb, HERO_PRESET).catch((e) => e);
+
+		expect(error).toBeInstanceOf(ImageError);
+		expect(error.code).toBe('too-large');
+	});
+
+	it('still accepts a 48 MP phone photo', async () => {
+		const result = await processImage(await fixture(8000, 6000, 'png'), HERO_PRESET);
+		expect(result.width).toBe(8000);
 	});
 
 	it('refuses a file over 15 MB with a clear message', async () => {

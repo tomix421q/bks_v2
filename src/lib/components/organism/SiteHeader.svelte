@@ -14,17 +14,17 @@
 	import X from '@lucide/svelte/icons/x';
 	import {
 		COMPANY,
-		DEFAULT_LOGO_SRC,
+		DEFAULT_LOGO,
 		NAV_ITEMS,
 		ROUTES,
 		UI_TEXT,
-		type CompanyInfo
+		type CompanyInfo,
+		type Logo
 	} from '$lib/content/site';
 	import Button from '$lib/components/atoms/Button.svelte';
 	import GlassPanel from '$lib/components/atoms/GlassPanel.svelte';
 
-	let { company, logoSrc = DEFAULT_LOGO_SRC }: { company: CompanyInfo; logoSrc?: string } =
-		$props();
+	let { company, logo = DEFAULT_LOGO }: { company: CompanyInfo; logo?: Logo } = $props();
 
 	let open = $state(false);
 	afterNavigate(() => (open = false));
@@ -81,7 +81,14 @@
 				aria-label={UI_TEXT.nav.home}
 				class="flex min-h-11 items-center gap-3 rounded-full pr-2 focus-ring"
 			>
-				<img src={logoSrc} alt="" class="h-8 w-auto max-w-16 object-contain" height="32" />
+				<!-- width/height are the file's own size: with CSS h-8 w-auto they reserve the box (no layout shift). -->
+				<img
+					src={logo.src}
+					alt=""
+					width={logo.width ?? undefined}
+					height={logo.height ?? 32}
+					class="h-8 w-auto max-w-16 object-contain"
+				/>
 				<span class="text-lg font-semibold tracking-[-0.02em]">{COMPANY.shortName}</span>
 			</a>
 

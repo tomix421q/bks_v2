@@ -15,6 +15,13 @@
       "when": 1795606853571,
       "tag": "0001_sweet_masque",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1795609823998,
+      "tag": "0002_narrow_zemo",
+      "breakpoints": true
     }
   ]
 }

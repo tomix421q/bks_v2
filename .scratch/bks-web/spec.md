@@ -155,7 +155,7 @@ Fotky sa pri nahratí automaticky zmenšia, prevedú do WebP a zbavia polohy GPS
 ### Stack a prevádzka
 
 - **Stack:** SvelteKit 2 + Svelte 5 (runes), TypeScript, `adapter-node`, Drizzle ORM + SQLite (libsql), Tailwind 4, shadcn-svelte, bun. Prisma sa nepoužíva, aj keď ju má behzubrohlava.
-- **Nasadenie:** Docker image ako v behzubrohlave. SQLite aj fotky na Coolify volume `/data` (`/data/bks.db`, `/data/uploads/`). Migrácie cez `drizzle-kit`, na produkcii ich spúšťa človek.
+- **Nasadenie:** Docker image ako v behzubrohlave. SQLite aj fotky na Coolify volume `/data` (`/data/bks.db`, `/data/uploads/`). Migrácie cez `drizzle-kit`, na produkcii ich spúšťa človek: buď ručne v termináli kontajnera, alebo zapnutím voliteľnej premennej `MIGRATE_ON_START=1` (súhlas človeka; bez nej sa pri štarte nikdy nemigruje).
 - **Doména:** ostáva `bks-obkladacskeprace.sk`. DNS ostáva u WebSupportu. Stačí `A` záznam na VPS a záznamy pre overenie domény v Resend (ADR 0002).
 - **Analytika:** Umami self-hosted na tom istom VPS. Do layoutu sa vloží iba jeho skript a jeho adresa je v premennej prostredia. Bez cookies a bez cookie lišty.
 - **Jazyk:** iba slovenčina. Systémové texty UI (popisky formulára, chybové hlásenia) sú v jednom obsahovom module, nie v komponentoch.

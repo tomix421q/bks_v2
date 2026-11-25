@@ -228,6 +228,8 @@ export const ADMIN_GALLERY_PAGE = {
 	more: 'Zobraziť ďalšie',
 	photoAlt: (n: number) => `Fotka ${n}`,
 	delete: 'Zmazať',
+	editCaption: 'Upraviť popis',
+	cancel: 'Zrušiť',
 	deleteConfirm: 'Naozaj zmazať? Fotka zmizne z webu aj z úložiska.',
 	deleteConfirmYes: 'Áno, zmazať',
 	photoGone: 'Táto fotka už v galérii nie je. Obnovte stránku.',

@@ -1,4 +1,5 @@
 import { error } from '@sveltejs/kit';
+import { FILE_NOT_FOUND } from '$lib/content/errors';
 import { getFsStorage } from '$lib/server/storage';
 import type { RequestHandler } from './$types';
 
@@ -6,7 +7,7 @@ import type { RequestHandler } from './$types';
 // address, so this is a 404. Keys are random UUIDs and never change, hence `immutable`.
 export const GET: RequestHandler = async ({ params }) => {
 	const file = await getFsStorage()?.open(params.key);
-	if (!file) error(404, 'Súbor sa nenašiel.');
+	if (!file) error(404, FILE_NOT_FOUND);
 
 	return new Response(file.body, {
 		headers: {

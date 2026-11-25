@@ -1,4 +1,5 @@
 import { desc, eq } from 'drizzle-orm';
+import { SAVE_FAILED } from '$lib/content/errors';
 import { GALLERY_TEXT, type Photo } from '$lib/content/site';
 import type { Db } from '$lib/server/db/types';
 import { photo } from '$lib/server/db/schema';
@@ -10,16 +11,18 @@ import type { Storage } from '$lib/server/storage/types';
 /** Photos per batch of the public wall and the admin grid. */
 export const GALLERY_PAGE_SIZE = 24;
 
-/** Highest page the `?strana=N` link may ask for (cumulative, so it bounds the query size). */
-export const MAX_PAGE = 50;
+/**
+ * Highest page the `?strana=N` link may ask for (cumulative, so it bounds the query size).
+ * 200 pages are 4800 photos, far above the expected 300-500; `hasMore` is false on this page,
+ * so "show more" never links to a page that clamps back.
+ */
+export const MAX_PAGE = 200;
 
 /** Page number from the query string; anything but a positive whole number means page 1. */
 export function parsePage(value: string | null): number {
 	if (!value || !/^\d+$/.test(value)) return 1;
 	return Math.min(Math.max(Number(value), 1), MAX_PAGE);
 }
-
-const SAVE_FAILED = 'Fotku sa nepodarilo uložiť. Skúste to prosím znova.';
 
 /**
  * The gallery order, defined once: pinned photos first, then newest first. Ties (same
@@ -83,7 +86,7 @@ async function read(db: Db, storage: Storage, offset: number, limit: number, pag
 		.offset(offset);
 	return {
 		photos: rows.slice(0, limit).map((row, i) => toGalleryPhoto(storage, row, offset + i)),
-		hasMore: rows.length > limit,
+		hasMore: rows.length > limit && page < MAX_PAGE,
 		page
 	} satisfies GalleryPage;
 }
@@ -129,10 +132,20 @@ export async function addPhoto(db: Db, storage: Storage, bytes: Uint8Array): Pro
 	}
 }
 
-/** Adds the files one after another; a failing file does not stop the rest. */
-export async function addPhotos(db: Db, storage: Storage, files: Uint8Array[]) {
+/**
+ * Adds the files one after another (one in memory and in sharp at a time); a failing file does
+ * not stop the rest. A file may be given as a function that loads its bytes when its turn comes.
+ */
+export async function addPhotos(
+	db: Db,
+	storage: Storage,
+	files: (Uint8Array | (() => Promise<Uint8Array>))[]
+) {
 	const results: AddResult[] = [];
-	for (const bytes of files) results.push(await addPhoto(db, storage, bytes));
+	for (const file of files) {
+		const bytes = typeof file === 'function' ? await file() : file;
+		results.push(await addPhoto(db, storage, bytes));
+	}
 	return results;
 }
 

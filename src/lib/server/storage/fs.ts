@@ -1,8 +1,7 @@
 import { createReadStream } from 'node:fs';
-import { mkdir, readFile, rm, stat, writeFile } from 'node:fs/promises';
+import { mkdir, rm, stat, writeFile } from 'node:fs/promises';
 import { dirname, join, resolve, sep } from 'node:path';
 import { Readable } from 'node:stream';
-import type { StoredObject } from './memory';
 import type { Storage } from './types';
 
 /** Public path the app serves the files from (`src/routes/uploads`). */
@@ -19,17 +18,13 @@ export interface OpenedFile {
 export interface FsStorage extends Storage {
 	/** Absolute folder the files live in (the backup packs it). */
 	readonly dir: string;
-	read(key: string): Promise<StoredObject | null>;
 	/** Streams the file instead of loading it; `null` for a missing or invalid key. */
 	open(key: string): Promise<OpenedFile | null>;
 }
 
-// Content types are kept in the file extension, keys are made by this app (always .webp).
-const CONTENT_TYPES: Record<string, string> = {
-	webp: 'image/webp',
-	jpg: 'image/jpeg',
-	png: 'image/png'
-};
+// Content types are kept in the file extension. Every stored file is a WebP made by
+// `processImage` (the logo too, it is stored as lossless WebP), so keys always end in .webp.
+const CONTENT_TYPES: Record<string, string> = { webp: 'image/webp' };
 
 export function createFsStorage({ dir }: { dir: string }): FsStorage {
 	const root = resolve(dir);
@@ -67,20 +62,6 @@ export function createFsStorage({ dir }: { dir: string }): FsStorage {
 		async delete(key) {
 			await rm(pathOf(key), { force: true });
 		},
-		publicUrl: (key) => `${UPLOADS_PATH}/${key}`,
-		async read(key) {
-			let path: string;
-			try {
-				path = pathOf(key);
-			} catch {
-				return null;
-			}
-			try {
-				const bytes = new Uint8Array(await readFile(path));
-				return { bytes, contentType: contentTypeOf(key) };
-			} catch {
-				return null;
-			}
-		}
+		publicUrl: (key) => `${UPLOADS_PATH}/${key}`
 	};
 }

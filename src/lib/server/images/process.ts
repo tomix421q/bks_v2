@@ -1,4 +1,5 @@
 import sharp from 'sharp';
+import { IMAGE_ERRORS } from '$lib/content/errors';
 import type { ImagePreset } from './presets';
 import { variantWidths } from './variants';
 
@@ -6,9 +7,16 @@ export const MAX_IMAGE_BYTES = 15 * 1024 * 1024;
 
 const ACCEPTED_FORMATS = new Set(['jpeg', 'png', 'webp', 'heif', 'avif']);
 
+/**
+ * Most pixels sharp decodes (its default is 268 MP). 60 MP covers a 48 MP phone photo with room
+ * to spare, while a small file that unpacks to billions of pixels (decompression bomb) is refused
+ * before it eats the memory.
+ */
+export const MAX_INPUT_PIXELS = 60_000_000;
+
 const MESSAGES = {
-	unsupported: 'Tento súbor sa nepodarilo načítať. Nahrajte fotku vo formáte JPEG, PNG alebo WebP.',
-	'too-large': 'Súbor je príliš veľký. Najväčšia povolená veľkosť je 15 MB.'
+	unsupported: IMAGE_ERRORS.unsupported,
+	'too-large': IMAGE_ERRORS.tooLarge(MAX_IMAGE_BYTES / (1024 * 1024))
 } as const;
 
 /** The upload cannot be processed; `message` is Slovak text safe to show to the owner. */
@@ -45,7 +53,7 @@ export async function processImage(
 	if (input.byteLength === 0) throw new ImageError('unsupported');
 
 	try {
-		const source = sharp(input, { failOn: 'error' });
+		const source = sharp(input, { failOn: 'error', limitInputPixels: MAX_INPUT_PIXELS });
 		const meta = await source.metadata();
 		if (!meta.format || !ACCEPTED_FORMATS.has(meta.format) || !meta.width || !meta.height) {
 			throw new ImageError('unsupported');
@@ -77,6 +85,10 @@ export async function processImage(
 		return { width, height, variants };
 	} catch (error) {
 		if (error instanceof ImageError) throw error;
+		// sharp: "Input image exceeds pixel limit"
+		if (error instanceof Error && /pixel limit/i.test(error.message)) {
+			throw new ImageError('too-large');
+		}
 		throw new ImageError('unsupported');
 	}
 }
