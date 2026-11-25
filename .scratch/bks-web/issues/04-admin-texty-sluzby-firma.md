@@ -4,7 +4,7 @@
 
 **Blocked by:** 02, 03
 
-**Status:** ready-for-human
+**Status:** resolved (2026-11-25, vetva `feat/04-admin-texty`)
 
 - [x] Stránka „Texty a služby“: polia pre slogan a úvodný text a tri zoradené zoznamy (fakt = číslo + popis, služba = názov + 1–2 vety, doplnková služba = text).
 - [x] Stránka „Kontakt a firma“: všetky firemné údaje. Adresa pre dopyty je oddelená od verejného e-mailu.
@@ -26,3 +26,7 @@
 - Testy akcií sú v `tests/routes/admin/actions.test.ts` (alias `$routes` vo `vite.config.ts`).
 - Overené cez HTTP na dev serveri: pridanie, posun a zmazanie sa prejaví na `/sluzby`, chyba telefónu sa ukáže pri poli aj s vyplnenou hodnotou, neprihlásená akcia dostane 404.
 - **Zostáva na človeku:** ručne skontrolovať obe stránky na 390 px a s JS (vizuálna kontrola v prehliadači sa nerobila).
+
+**2026-11-25 (agent):**
+
+- Tomáš overil administráciu na mobile aj ukladanie textov. Tiket je uzavretý.

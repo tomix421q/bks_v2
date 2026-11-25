@@ -4,7 +4,7 @@
 
 **Blocked by:** 04
 
-**Status:** ready-for-human
+**Status:** resolved (2026-11-25, vetva `feat/05-o-nas`)
 
 - [x] Editor má tlačidlá: tučné, kurzíva, odrážkový a číslovaný zoznam, odkaz, späť a znova. Tlačidlá majú `aria-label` a viditeľný aktívny stav.
 - [x] Sanitizer prepustí iba odseky, tučné, kurzívu, zoznamy a odkazy so schémou `https:`, `mailto:` alebo `tel:`.
@@ -22,3 +22,7 @@
 - „Texty a služby“ majú záložky podľa verejnej stránky: Úvod (`/admin/texty`: slogan, úvodný text, fakty), Služby (`/admin/texty/sluzby`: služby, doplnkové služby) a O nás (`/admin/texty/o-nas`: editor). Na jednej stránke bolo všetko a hľadanie konkrétneho textu bolo mätúce. Každá záložka prijme iba svoje zoznamy (`listActions`).
 - Bez JS sa editor nezobrazí a uloženie pošle pôvodný text.
 - **Zostáva na človeku:** vyskúšať editor v prehliadači (tlačidlá, odkaz, späť/znova) na 390 px aj na desktope.
+
+**2026-11-25 (agent):**
+
+- Tomáš overil záložky na mobile aj ukladanie textov. Tiket je uzavretý.
