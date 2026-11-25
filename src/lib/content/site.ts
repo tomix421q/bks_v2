@@ -1,7 +1,16 @@
 // System UI texts (SK) and fixed page copy. Texts the owner edits live in the DB
 // (see `SiteContent`); their defaults are in `defaults.ts`.
 
-export type Photo = { src: string; alt: string; title: string };
+export type Photo = {
+	src: string;
+	alt: string;
+	title: string;
+	/** Responsive variants; with `width`/`height` the browser reserves the box before loading. */
+	srcset?: string;
+	sizes?: string;
+	width?: number;
+	height?: number;
+};
 export type Fact = { value: string; label: string };
 export type Service = { name: string; description: string; spec: string };
 export type NavItem = { text: string; href: string };
@@ -14,6 +23,15 @@ export type CompanyInfo = {
 	facebookUrl: string | null;
 	instagramUrl: string | null;
 };
+
+/** Hero photo with its variants (`src` is the largest one) and the size for the reserved box. */
+export type HeroImage = { src: string; srcset: string; width: number; height: number };
+
+/** Uploaded logo and hero photo; `null` means the defaults from `static/` are used. */
+export type Appearance = { logo: { src: string } | null; hero: HeroImage | null };
+
+/** Logo used until the owner uploads one. */
+export const DEFAULT_LOGO_SRC = '/logo/graphicTransparent.png';
 
 /** Owner-editable content of the public pages, as returned by the content module. */
 export type SiteContent = {
@@ -59,7 +77,10 @@ export const UI_TEXT = {
 	},
 	hero: {
 		/** Eyebrow above the home h1, followed by the service area from the DB. */
-		eyebrow: 'Obkladačské práce'
+		eyebrow: 'Obkladačské práce',
+		/** Caption and alt of the hero photo the owner uploaded (the owner writes no description). */
+		uploadedTitle: 'Naša práca',
+		uploadedAlt: 'Ukážka práce firmy BKS Obkladačské práce: obklad v kúpeľni alebo v kuchyni'
 	},
 	nav: {
 		label: 'Hlavná navigácia',

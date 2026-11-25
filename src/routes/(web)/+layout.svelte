@@ -9,7 +9,7 @@
 </script>
 
 <MarbleBackdrop />
-<SiteHeader company={data.content.company} />
+<SiteHeader company={data.content.company} logoSrc={data.appearance.logo?.src} />
 <main>
 	{@render children()}
 </main>

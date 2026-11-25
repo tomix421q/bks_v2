@@ -12,11 +12,19 @@
 	import { prefersReducedMotion } from 'svelte/motion';
 	import Menu from '@lucide/svelte/icons/menu';
 	import X from '@lucide/svelte/icons/x';
-	import { COMPANY, NAV_ITEMS, ROUTES, UI_TEXT, type CompanyInfo } from '$lib/content/site';
+	import {
+		COMPANY,
+		DEFAULT_LOGO_SRC,
+		NAV_ITEMS,
+		ROUTES,
+		UI_TEXT,
+		type CompanyInfo
+	} from '$lib/content/site';
 	import Button from '$lib/components/atoms/Button.svelte';
 	import GlassPanel from '$lib/components/atoms/GlassPanel.svelte';
 
-	let { company }: { company: CompanyInfo } = $props();
+	let { company, logoSrc = DEFAULT_LOGO_SRC }: { company: CompanyInfo; logoSrc?: string } =
+		$props();
 
 	let open = $state(false);
 	afterNavigate(() => (open = false));
@@ -73,7 +81,7 @@
 				aria-label={UI_TEXT.nav.home}
 				class="flex min-h-11 items-center gap-3 rounded-full pr-2 focus-ring"
 			>
-				<img src="/logo/graphicTransparent.png" alt="" width="48" height="32" />
+				<img src={logoSrc} alt="" class="h-8 w-auto max-w-16 object-contain" height="32" />
 				<span class="text-lg font-semibold tracking-[-0.02em]">{COMPANY.shortName}</span>
 			</a>
 

@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { PAGES, PHOTOS, ROUTES, UI_TEXT, pageTitle } from '$lib/content/site';
+	import { PAGES, PHOTOS, ROUTES, UI_TEXT, pageTitle, type Photo } from '$lib/content/site';
 	import Button from '$lib/components/atoms/Button.svelte';
 	import FactList from '$lib/components/atoms/FactList.svelte';
 	import PageIntro from '$lib/components/atoms/PageIntro.svelte';
@@ -12,8 +12,21 @@
 	let { data } = $props();
 
 	const P = PAGES.home;
+	// Width of the first collage slot (see PhotoCollage): 52 % of the screen, 28 % from md.
+	const HERO_SIZES = '(min-width: 768px) 28vw, 52vw';
 	// Collage order after concept D: main photo first, then pinned photos.
-	const collage = [PHOTOS[0], PHOTOS[2], PHOTOS[1], PHOTOS[3]];
+	// The uploaded hero photo takes the first slot; it is an LCP candidate, so no lazy loading.
+	const heroPhoto = $derived<Photo>(
+		data.appearance.hero
+			? {
+					...data.appearance.hero,
+					sizes: HERO_SIZES,
+					title: UI_TEXT.hero.uploadedTitle,
+					alt: UI_TEXT.hero.uploadedAlt
+				}
+			: PHOTOS[0]
+	);
+	const collage = $derived([heroPhoto, PHOTOS[2], PHOTOS[1], PHOTOS[3]]);
 	const workPreview = PHOTOS.slice(0, 6);
 </script>
 
