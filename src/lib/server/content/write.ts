@@ -1,5 +1,6 @@
 import type { Db } from '$lib/server/db/types';
 import { siteSettings } from '$lib/server/db/schema';
+import { sanitizeAboutHtml } from './sanitize';
 import { SETTINGS_ID } from './settings';
 import { validate, type FieldRule } from './validate';
 
@@ -36,6 +37,29 @@ function settingsSection<K extends SettingsField>(rules: Record<K, FieldRule>) {
 
 /** Tagline and intro text of the home page. Empty values fall back to the default texts. */
 export const saveTexts = settingsSection(TEXT_RULES);
+
+export const ABOUT_RULES = {
+	aboutHtml: { max: 10_000 }
+} satisfies Record<string, FieldRule>;
+
+// The editor sends "<p></p>" for an empty text; without any visible text it counts as empty.
+const hasText = (html: string) =>
+	html
+		.replace(/<[^>]*>/g, '')
+		.replace(/&nbsp;/g, ' ')
+		.trim() !== '';
+
+/** The "O nás" text from the editor, cleaned on the server. Empty falls back to the default. */
+export async function saveAbout(
+	db: Db,
+	input: FormInput
+): Promise<SaveResult<keyof typeof ABOUT_RULES>> {
+	const result = validate(ABOUT_RULES, input);
+	if (!result.ok) return result;
+	const clean = sanitizeAboutHtml(result.data.aboutHtml);
+	await saveSettings(db, { aboutHtml: hasText(clean) ? clean : '' });
+	return { ok: true };
+}
 
 export const COMPANY_RULES = {
 	phone: { max: 30, format: 'phone' },

@@ -1,6 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import { createTestDb } from '$lib/server/testing/test-db';
-import { getAdminContent, getSiteContent, saveCompany, saveTexts } from '$lib/server/content';
+import {
+	getAdminContent,
+	getSiteContent,
+	saveAbout,
+	saveCompany,
+	saveTexts
+} from '$lib/server/content';
 
 describe('saveTexts', () => {
 	it('stores the tagline and intro text so the public pages show them', async () => {
@@ -26,6 +32,46 @@ describe('saveTexts', () => {
 			values: { tagline, introText: 'Úvod.' }
 		});
 		expect((await getSiteContent(db)).introText).not.toBe('Úvod.');
+	});
+});
+
+describe('saveAbout', () => {
+	it('stores the cleaned "O nás" text for the public page', async () => {
+		const db = await createTestDb();
+
+		const result = await saveAbout(db, {
+			aboutHtml: '<p onclick="x()">Robíme <strong>poctivo</strong>.</p><script>alert(1)</script>'
+		});
+
+		expect(result).toEqual({ ok: true });
+		expect((await getSiteContent(db)).aboutHtml).toBe('<p>Robíme <strong>poctivo</strong>.</p>');
+	});
+
+	it.each(['', '<p></p>', '<p> <br></p>', '<script>alert(1)</script>'])(
+		'falls back to the default text when the editor sends %j',
+		async (aboutHtml) => {
+			const db = await createTestDb();
+			await saveAbout(db, { aboutHtml: '<p>Starý text.</p>' });
+
+			expect(await saveAbout(db, { aboutHtml })).toEqual({ ok: true });
+
+			expect((await getSiteContent(db)).aboutHtml).toContain('<p>');
+			expect((await getSiteContent(db)).aboutHtml).not.toContain('Starý text.');
+			expect((await getAdminContent(db)).aboutHtml).toBe('');
+		}
+	);
+
+	it('rejects a text over the length limit and keeps it in the form', async () => {
+		const db = await createTestDb();
+		const aboutHtml = `<p>${'a'.repeat(10_001)}</p>`;
+
+		const result = await saveAbout(db, { aboutHtml });
+
+		expect(result).toEqual({
+			ok: false,
+			errors: { aboutHtml: 'Najviac 10000 znakov.' },
+			values: { aboutHtml }
+		});
 	});
 });
 

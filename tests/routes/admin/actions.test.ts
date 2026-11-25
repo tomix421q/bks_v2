@@ -25,6 +25,7 @@ function event(isAdmin: boolean, fields: Record<string, string>) {
 
 const FIELDS: Record<string, Record<string, string>> = {
 	texts: { tagline: 'Cudzí slogan', introText: '' },
+	about: { aboutHtml: '<p>Cudzí text.</p>' },
 	addItem: { kind: 'extras', text: 'Cudzia položka' },
 	updateItem: { kind: 'extras', id: '1', text: 'Cudzia položka' },
 	deleteItem: { kind: 'extras', id: '1' },
@@ -56,6 +57,14 @@ describe('admin actions', () => {
 		await texts.actions.texts(event(true, { tagline: 'Nový slogan', introText: '' }));
 
 		expect((await getSiteContent(holder.db)).tagline).toBe('Nový slogan');
+	});
+
+	it('saves the cleaned "O nás" text for a logged-in owner', async () => {
+		await texts.actions.about(
+			event(true, { aboutHtml: '<p>Nový <em>text</em>.</p><img src=x onerror=alert(1)>' })
+		);
+
+		expect((await getSiteContent(holder.db)).aboutHtml).toBe('<p>Nový <em>text</em>.</p>');
 	});
 
 	it('returns the field error and the entered values for an invalid phone', async () => {

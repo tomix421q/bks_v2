@@ -21,6 +21,7 @@ function toPhone(value: string | undefined): CompanyInfo['phone'] {
 /** Stored values exactly as the owner entered them, for the admin forms (no defaults). */
 export type AdminContent = {
 	texts: { tagline: string; introText: string };
+	aboutHtml: string;
 	company: {
 		phone: string;
 		email: string;
@@ -50,6 +51,7 @@ export async function getAdminContent(db: Db): Promise<AdminContent> {
 
 	return {
 		texts: { tagline: s?.tagline ?? '', introText: s?.introText ?? '' },
+		aboutHtml: s?.aboutHtml ?? '',
 		company: {
 			phone: s?.phone ?? '',
 			email: s?.email ?? '',

@@ -128,6 +128,11 @@ export const ADMIN_TEXTS_PAGE = {
 			{ name: 'introText', label: 'Úvodný text', multiline: true }
 		]
 	},
+	about: {
+		heading: 'O nás',
+		lead: 'Text stránky O nás. Odseky, tučné písmo, kurzíva, zoznamy a odkazy. Prázdny text použije predvolený.',
+		label: 'Text stránky O nás'
+	},
 	lists: {
 		facts: {
 			heading: 'Fakty',
@@ -164,6 +169,7 @@ export const ADMIN_TEXTS_PAGE = {
 	}
 } satisfies {
 	intro: { heading: string; lead: string; fields: AdminFieldText[] };
+	about: { heading: string; lead: string; label: string };
 	lists: Record<AdminListKind, AdminListText>;
 };
 

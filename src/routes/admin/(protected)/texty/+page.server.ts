@@ -10,6 +10,7 @@ import {
 	getAdminContent,
 	isListKind,
 	moveListItem,
+	saveAbout,
 	saveTexts,
 	updateListItem
 } from '$lib/server/content';
@@ -17,8 +18,8 @@ import type { Actions, PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async ({ locals }) => {
 	requireAdmin(locals);
-	const { texts, facts, services, extras } = await getAdminContent(db);
-	return { texts, facts, services, extras };
+	const { texts, aboutHtml, facts, services, extras } = await getAdminContent(db);
+	return { texts, aboutHtml, facts, services, extras };
 };
 
 const E = ADMIN_TEXT.errors;
@@ -41,6 +42,11 @@ export const actions: Actions = {
 		requireAdmin(locals);
 		const input = Object.fromEntries(await request.formData());
 		return formAnswer(FORM_KEYS.texts, await saveTexts(db, input));
+	},
+	about: async ({ locals, request }) => {
+		requireAdmin(locals);
+		const input = Object.fromEntries(await request.formData());
+		return formAnswer(FORM_KEYS.about, await saveAbout(db, input));
 	},
 	addItem: async ({ locals, request }) => {
 		requireAdmin(locals);

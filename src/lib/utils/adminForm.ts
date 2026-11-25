@@ -3,6 +3,7 @@ import type { AdminListKind } from '$lib/content/admin';
 /** Names of the forms on the admin pages, shared by the actions and the pages. */
 export const FORM_KEYS = {
 	texts: 'texts',
+	about: 'about',
 	company: 'company',
 	add: (kind: AdminListKind) => `${kind}:new`,
 	item: (kind: AdminListKind, id: number) => `${kind}:${id}`,
