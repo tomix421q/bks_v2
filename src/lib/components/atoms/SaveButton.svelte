@@ -13,12 +13,14 @@
 		status,
 		label = ADMIN_TEXT.save.idle,
 		form,
+		size = 'sm',
 		class: className
 	}: {
 		status: SaveStatus;
 		label?: string;
 		/** Id of the form, when the button sits outside it. */
 		form?: string;
+		size?: 'xs' | 'sm';
 		class?: string;
 	} = $props();
 
@@ -28,7 +30,7 @@
 
 <Button
 	type="submit"
-	size="sm"
+	{size}
 	{form}
 	disabled={status === 'saving'}
 	data-save-button

@@ -17,7 +17,8 @@
 	type Props = {
 		href?: string;
 		variant?: 'primary' | 'glass' | 'link';
-		size?: 'sm' | 'md' | 'lg';
+		/** `xs` is for compact admin controls (dialog footers, list rows). */
+		size?: 'xs' | 'sm' | 'md' | 'lg';
 		arrow?: boolean;
 		type?: HTMLButtonAttributes['type'];
 		/** Buttons only, e.g. while a form is submitting. */
@@ -52,6 +53,7 @@
 	}: Props = $props();
 
 	const SIZES = {
+		xs: 'min-h-10 px-4 text-sm',
 		sm: 'min-h-11 px-4 text-[0.9375rem]',
 		md: 'min-h-12 px-6 text-base',
 		lg: 'min-h-14 px-7 text-base sm:text-lg'

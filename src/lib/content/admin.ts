@@ -63,6 +63,7 @@ export const ADMIN_TEXT = {
 	viewSite: 'Zobraziť web',
 	logout: 'Odhlásiť',
 	close: 'Zavrieť',
+	cancel: 'Zrušiť',
 	backToHome: 'Späť na rozcestník',
 	placeholder: 'Táto časť sa pripravuje.',
 	save: { idle: 'Uložiť', saving: 'Ukladám…', saved: 'Uložené' },
@@ -120,7 +121,6 @@ export const ADMIN_LIST_TEXT = {
 	delete: 'Zmazať',
 	confirmDelete: 'Naozaj zmazať? Položka zmizne aj z webu.',
 	confirmYes: 'Áno, zmazať',
-	cancel: 'Zrušiť',
 	empty: 'Zatiaľ tu nič nie je. Pridajte prvú položku nižšie.'
 };
 
@@ -235,7 +235,6 @@ export const ADMIN_GALLERY_PAGE = {
 	photoAlt: (n: number) => `Fotka ${n}`,
 	delete: 'Zmazať',
 	editCaption: 'Upraviť popis',
-	cancel: 'Zrušiť',
 	deleteConfirm: 'Naozaj zmazať? Fotka zmizne z webu aj z úložiska.',
 	deleteConfirmYes: 'Áno, zmazať',
 	photoGone: 'Táto fotka už v galérii nie je. Obnovte stránku.',

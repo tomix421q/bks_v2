@@ -17,6 +17,7 @@
 	import AdminPanel from '$lib/components/atoms/AdminPanel.svelte';
 	import Button from '$lib/components/atoms/Button.svelte';
 	import IconButton from '$lib/components/atoms/IconButton.svelte';
+	import Popover from '$lib/components/atoms/Popover.svelte';
 	import SaveButton from '$lib/components/atoms/SaveButton.svelte';
 	import AdminFields from './AdminFields.svelte';
 
@@ -53,9 +54,6 @@
 	const added = $derived(formState(answer, newKey, emptyValues));
 	// The add form opens by itself when its last submit failed, so the error is visible.
 	const addFailed = $derived(Object.values(added.errors).some(Boolean));
-
-	const popoverClass =
-		'm-auto w-[min(22rem,calc(100vw-2rem))] rounded-2xl border border-border bg-card p-4 text-foreground shadow-xl backdrop:bg-foreground/30';
 </script>
 
 <AdminPanel heading={text.heading} lead={text.lead} icon={ICONS[kind]}>
@@ -79,7 +77,7 @@
 						>
 						<div class="flex items-center gap-1.5">
 							<!-- Outside its form so the header stays in one row; linked by `form`. -->
-							<SaveButton status={save.statusOf(key, answer)} form={key} class="mr-1 min-h-10" />
+							<SaveButton size="xs" status={save.statusOf(key, answer)} form={key} class="mr-1" />
 							<IconButton
 								type="submit"
 								form={actionsForm}
@@ -126,17 +124,14 @@
 						<input type="hidden" name="id" value={item.id} />
 					</form>
 
-					<div id={deleteId} popover="auto" class={popoverClass}>
+					<Popover id={deleteId}>
 						<p>{T.confirmDelete}</p>
-						<div class="mt-4 flex justify-end gap-2">
-							<Button variant="link" popovertarget={deleteId} popovertargetaction="hide">
-								{T.cancel}
-							</Button>
-							<Button type="submit" size="sm" form={actionsForm} formaction="?/deleteItem">
+						{#snippet actions()}
+							<Button type="submit" size="xs" form={actionsForm} formaction="?/deleteItem">
 								{T.confirmYes}
 							</Button>
-						</div>
-					</div>
+						{/snippet}
+					</Popover>
 				</li>
 			{/each}
 		</ol>

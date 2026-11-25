@@ -15,6 +15,7 @@
 	import Button from '$lib/components/atoms/Button.svelte';
 	import FormField from '$lib/components/atoms/FormField.svelte';
 	import IconButton from '$lib/components/atoms/IconButton.svelte';
+	import Popover from '$lib/components/atoms/Popover.svelte';
 	import SaveButton from '$lib/components/atoms/SaveButton.svelte';
 
 	let {
@@ -50,9 +51,6 @@
 			if (opts.result.type === 'success') captionPopover?.hidePopover();
 		};
 	};
-
-	const popoverClass =
-		'm-auto w-[min(24rem,calc(100vw-2rem))] rounded-2xl border border-border bg-card p-4 text-foreground shadow-xl backdrop:bg-foreground/30';
 </script>
 
 <li class="relative overflow-hidden rounded-xl border border-border bg-card">
@@ -113,14 +111,14 @@
 		</p>
 	{/if}
 
-	<div id={captionId} popover="auto" bind:this={captionPopover} class={popoverClass}>
+	<Popover id={captionId} bind:element={captionPopover}>
 		<form
+			id="{key}-caption-form"
 			method="POST"
 			action="?/caption"
 			data-save-key={key}
 			use:enhance={submitCaption}
 			aria-label={name}
-			class="grid gap-3"
 		>
 			<input type="hidden" name="id" value={photo.id} />
 			<FormField
@@ -133,25 +131,19 @@
 				value={fields.values.caption}
 				error={fields.errors.caption}
 			/>
-			<div class="flex justify-end gap-2">
-				<Button variant="link" popovertarget={captionId} popovertargetaction="hide">
-					{P.cancel}
-				</Button>
-				<SaveButton status={save.statusOf(key, answer)} />
-			</div>
 		</form>
-	</div>
+		{#snippet actions()}
+			<SaveButton size="xs" form="{key}-caption-form" status={save.statusOf(key, answer)} />
+		{/snippet}
+	</Popover>
 
-	<div id={deleteId} popover="auto" class={popoverClass}>
-		<form method="POST" action="?/delete" use:enhance class="grid gap-4">
+	<Popover id={deleteId}>
+		<form id="{key}-delete-form" method="POST" action="?/delete" use:enhance>
 			<p>{P.deleteConfirm}</p>
 			<input type="hidden" name="id" value={photo.id} />
-			<div class="flex justify-end gap-2">
-				<Button variant="link" popovertarget={deleteId} popovertargetaction="hide">
-					{P.cancel}
-				</Button>
-				<Button type="submit" size="sm">{P.deleteConfirmYes}</Button>
-			</div>
 		</form>
-	</div>
+		{#snippet actions()}
+			<Button type="submit" size="xs" form="{key}-delete-form">{P.deleteConfirmYes}</Button>
+		{/snippet}
+	</Popover>
 </li>
