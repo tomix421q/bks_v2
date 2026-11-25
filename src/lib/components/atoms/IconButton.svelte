@@ -45,7 +45,7 @@
 				)
 			: overlay
 				? // Over a photo: a light, half-transparent white blur, no border, sheen or shadow.
-					'bg-background/40 text-foreground backdrop-blur-sm hover:bg-background/65'
+					'bg-background/60 text-foreground backdrop-blur-sm hover:bg-background/80'
 				: // Shared glass recipe on light surfaces.
 					'glass text-foreground hover:[--glass-current:var(--glass-fill-hover)] hover:glass-lifted',
 		tone === 'danger' &&
