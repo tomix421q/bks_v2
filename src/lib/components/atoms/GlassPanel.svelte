@@ -5,11 +5,12 @@
 -->
 <script lang="ts">
 	import type { Snippet } from 'svelte';
-	import type { HTMLAnchorAttributes, HTMLAttributes } from 'svelte/elements';
+	import type { HTMLAnchorAttributes, HTMLAttributes, HTMLButtonAttributes } from 'svelte/elements';
 	import { cn } from '$lib/utils';
 
 	type Props = HTMLAttributes<HTMLElement> &
-		Pick<HTMLAnchorAttributes, 'href'> & {
+		Pick<HTMLAnchorAttributes, 'href'> &
+		Pick<HTMLButtonAttributes, 'type' | 'disabled'> & {
 			/** Rendered element, e.g. `nav`, `a` or `ul`. */
 			as?: keyof HTMLElementTagNameMap;
 			/** Over photos: a nearly opaque fill. */

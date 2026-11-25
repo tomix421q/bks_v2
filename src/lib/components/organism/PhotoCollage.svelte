@@ -12,16 +12,19 @@
 	import Button from '$lib/components/atoms/Button.svelte';
 	import GlassPanel from '$lib/components/atoms/GlassPanel.svelte';
 	import PhotoTile from '$lib/components/atoms/PhotoTile.svelte';
+	import Lightbox from '$lib/components/organism/Lightbox.svelte';
 
 	type Props = {
 		photos: Photo[];
 		label: string;
-		href?: string;
 		cta?: { href: string; label: string };
 		intro: Snippet;
 	};
 
-	let { photos, label, href, cta, intro }: Props = $props();
+	let { photos, label, cta, intro }: Props = $props();
+
+	// Open photo of the lightbox; the tiles link to the largest variant for visitors without JS.
+	let openIndex = $state<number | null>(null);
 
 	/*
 	 * Slot geometry as % of the width (mobile / md+). Tops are in vw so the layout scales.
@@ -56,7 +59,8 @@
 		}
 	];
 
-	const tiles = $derived(photos.slice(0, SLOTS.length).map((photo, i) => ({ photo, ...SLOTS[i] })));
+	const shown = $derived(photos.slice(0, SLOTS.length));
+	const tiles = $derived(shown.map((photo, index) => ({ photo, index, ...SLOTS[index] })));
 	const [first, ...rest] = $derived(tiles);
 </script>
 
@@ -67,7 +71,14 @@
 		class="absolute aspect-[4/5] {t.slot} {overlay ? 'z-10' : ''}"
 		style:--parallax="{t.parallax}px"
 	>
-		<PhotoTile photo={t.photo} {href} eager={t.eager} tilt class="size-full {t.tile}" />
+		<PhotoTile
+			photo={t.photo}
+			href={t.photo.src}
+			onopen={() => (openIndex = t.index)}
+			eager={t.eager}
+			tilt
+			class="size-full {t.tile}"
+		/>
 		{@render overlay?.()}
 	</div>
 {/snippet}
@@ -112,3 +123,5 @@
 		</div>
 	</section>
 </div>
+
+<Lightbox photos={shown} bind:index={openIndex} />
