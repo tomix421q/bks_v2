@@ -5,11 +5,22 @@
 	import { ADMIN_ROUTES, ADMIN_TEXT } from '$lib/content/admin';
 	import { pageTitle } from '$lib/content/site';
 
-	let { title, children }: { title: string; children?: Snippet } = $props();
+	let {
+		title,
+		subtitle,
+		children
+	}: {
+		title: string;
+		/** Current tab of a section with tabs; goes into the browser title before the section. */
+		subtitle?: string;
+		children?: Snippet;
+	} = $props();
+
+	const head = $derived([subtitle, title, ADMIN_TEXT.title].filter(Boolean).join(' · '));
 </script>
 
 <svelte:head>
-	<title>{pageTitle(`${title} · ${ADMIN_TEXT.title}`)}</title>
+	<title>{pageTitle(head)}</title>
 </svelte:head>
 
 <a

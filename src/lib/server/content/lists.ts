@@ -33,9 +33,6 @@ const tableOf = (kind: ListKind) => TABLES[kind] as typeof fact;
 const rulesOf = <K extends ListKind>(kind: K) =>
 	LIST_RULES[kind] as Record<ListField<K>, FieldRule>;
 
-export const isListKind = (value: unknown): value is ListKind =>
-	typeof value === 'string' && value in LIST_RULES;
-
 /** Appends a new item at the end of the list. */
 export async function addListItem<K extends ListKind>(
 	db: Db,

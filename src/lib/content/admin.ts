@@ -8,6 +8,8 @@ export const ADMIN_ROUTES = {
 	gallery: '/admin/galeria',
 	appearance: '/admin/vzhlad',
 	texts: '/admin/texty',
+	textsServices: '/admin/texty/sluzby',
+	textsAbout: '/admin/texty/o-nas',
 	company: '/admin/firma',
 	backup: '/admin/zaloha'
 } as const;
@@ -116,6 +118,16 @@ export const ADMIN_LIST_TEXT = {
 	delete: 'Zmazať',
 	confirmDelete: 'Naozaj zmazať túto položku? Zmizne aj z webu.',
 	empty: 'Zatiaľ tu nič nie je. Pridajte prvú položku nižšie.'
+};
+
+/** Tabs of „Texty a služby“, one per public page the texts appear on. */
+export const ADMIN_TEXTS_TABS = {
+	label: 'Časti textov',
+	tabs: [
+		{ title: 'Úvod', href: ADMIN_ROUTES.texts },
+		{ title: 'Služby', href: ADMIN_ROUTES.textsServices },
+		{ title: 'O nás', href: ADMIN_ROUTES.textsAbout }
+	]
 };
 
 /** Page „Texty a služby“. */

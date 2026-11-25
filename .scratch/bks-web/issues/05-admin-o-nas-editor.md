@@ -19,5 +19,6 @@
 - Sanitizer `sanitizeAboutHtml` (`sanitize-html`) prepustí `p`, `br`, `strong`, `em`, `ul`, `ol`, `li` a `a`. Odkaz s inou schémou stratí odkaz, ale text ostane. Každý odkaz dostane `rel="noopener nofollow"`.
 - Editor `RichTextEditor` (Tiptap StarterKit obmedzený na to, čo prepustí sanitizer) posiela HTML v skrytom poli. Adresu odkazu pýta cez `window.prompt`, ako v behzubrohlave. Typografia je spoločná s `/o-nas` (`RICH_TEXT_CLASS`).
 - `saveAbout` je v module obsahu: limit 10 000 znakov, vyčistenie na serveri. Text bez viditeľného obsahu (napr. `<p></p>`) sa uloží ako prázdny, a web potom ukáže predvolený text.
-- Editor je na stránke „Texty a služby“ (podľa dlaždice na rozcestníku). Bez JS sa editor nezobrazí a uloženie pošle pôvodný text.
+- „Texty a služby“ majú záložky podľa verejnej stránky: Úvod (`/admin/texty`: slogan, úvodný text, fakty), Služby (`/admin/texty/sluzby`: služby, doplnkové služby) a O nás (`/admin/texty/o-nas`: editor). Na jednej stránke bolo všetko a hľadanie konkrétneho textu bolo mätúce. Každá záložka prijme iba svoje zoznamy (`listActions`).
+- Bez JS sa editor nezobrazí a uloženie pošle pôvodný text.
 - **Zostáva na človeku:** vyskúšať editor v prehliadači (tlačidlá, odkaz, späť/znova) na 390 px aj na desktope.
