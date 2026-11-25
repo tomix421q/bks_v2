@@ -7,7 +7,7 @@
 **Status:** ready-for-agent
 
 - [ ] Spoločná funkcia skladá meta údaje stránky. Každá verejná stránka má unikátny `title` a `description` s lokálnym zameraním (Bratislava a okolie).
-- [ ] Open Graph a Twitter karta: obrázok je hlavná fotka, prípadne prvá fotka galérie alebo predvolený obrázok.
+- [ ] Open Graph a Twitter karta: obrázok je hlavná fotka, prípadne prvá fotka galérie alebo predvolený obrázok. Fotky sú na vlastnom serveri (`/uploads/<kľúč>`, ADR 0002), takže URL obrázka v `og:image` musí byť absolútna (pôvodná adresa webu + cesta).
 - [ ] `sitemap.xml` obsahuje päť verejných stránok a stránku ochrany osobných údajov. `robots.txt` zakazuje `/admin` a odkazuje na sitemapu.
 - [ ] JSON-LD `LocalBusiness`: názov, telefón, e-mail, pôsobnosť (`areaServed`), logo, URL a `sameAs` s Facebookom a Instagramom. Prázdne údaje sa vynechajú.
 - [ ] Testy: JSON-LD sa správne zloží z obsahu webu a vynechá prázdne polia, sitemap obsahuje správne URL.

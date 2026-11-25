@@ -1,3 +1,5 @@
+> Nahradené [ADR 0002](0002-fotky-na-vps.md).
+
 # Fotky sú v Cloudflare R2, nie na VPS ani v Hetzner Object Storage
 
 Fotky galérie, logo a hlavná fotka sa ukladajú do Cloudflare R2 (bucket s jurisdikciou `eu`). Na verejnom webe sa zobrazujú cez vlastnú subdoménu za Cloudflare cache, napr. `foto.bks-obkladacskeprace.sk`. Server pri nahratí fotku zmenší cez `sharp` do WebP a do R2 pošle hotové veľkosti. Na VPS ostáva iba SQLite.

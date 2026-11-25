@@ -277,25 +277,27 @@ export const ADMIN_BACKUP_PAGE = {
 	fileHref: `${ADMIN_ROUTES.backup}/subor`,
 	download: {
 		heading: 'Stiahnuť zálohu',
-		lead: 'Jeden súbor so všetkým, čo ste na webe zadali. Odporúčame ho stiahnuť pred väčšími zmenami a občas aj bez nich.',
+		lead: 'Jeden ZIP súbor so všetkým, čo ste na webe zadali, vrátane fotiek. Odporúčame ho stiahnuť pred väčšími zmenami a občas aj bez nich.',
 		button: 'Stiahnuť zálohu',
 		contentsHeading: 'Čo záloha obsahuje',
 		contents: [
 			'texty webu a text O nás',
 			'služby, doplnkové služby a fakty',
 			'firemné údaje a kontakty',
-			'zoznam fotiek s popismi'
+			'galéria vrátane všetkých fotiek, loga a hlavnej fotky'
 		],
 		photosNote:
-			'Samotné fotky v zálohe nie sú. Sú uložené v úložisku fotiek, ktoré ich chráni samo.'
+			'Súbor môže mať niekoľko stoviek MB podľa počtu fotiek (300 až 500 fotiek je zhruba 150 až 350 MB), sťahovanie preto môže chvíľu trvať.'
 	},
 	restore: {
 		heading: 'Ako zálohu obnoviť',
 		lead: 'Obnovu robí správca servera, nerobí sa v administrácii. Nahradí sa tým všetko, čo je na webe teraz.',
 		steps: [
-			'Zastavte aplikáciu na serveri.',
-			'Súbor databázy v zložke /data na serveri nahraďte stiahnutým súborom zálohy (pôvodný si predtým odložte).',
+			'V Coolify zastavte aplikáciu.',
+			'Rozbaľte stiahnutý ZIP do volume /data: súbor bks.db a zložku uploads/ dajte na miesto pôvodných (tie si predtým odložte bokom).',
 			'Spustite aplikáciu znova.'
-		]
+		],
+		moveHint:
+			'Presun na nový server: v Coolify nasaďte aplikáciu z GitHubu s volume /data a premennými prostredia, potom urobte tieto tri kroky.'
 	}
 };

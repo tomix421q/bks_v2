@@ -1,14 +1,27 @@
-import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
+import { createReadStream } from 'node:fs';
+import { mkdir, readFile, rm, stat, writeFile } from 'node:fs/promises';
 import { dirname, join, resolve, sep } from 'node:path';
+import { Readable } from 'node:stream';
 import type { StoredObject } from './memory';
 import type { Storage } from './types';
 
-/** Public path the dev server serves the files from (`src/routes/uploads`). */
+/** Public path the app serves the files from (`src/routes/uploads`). */
 export const UPLOADS_PATH = '/uploads';
 
-/** File-system storage for development. `read` backs the route that serves the files. */
+/** A stored file opened for streaming to a client. */
+export interface OpenedFile {
+	body: ReadableStream<Uint8Array>;
+	contentType: string;
+	size: number;
+}
+
+/** File-system storage (production default, ADR 0002). `open` backs the route serving the files. */
 export interface FsStorage extends Storage {
+	/** Absolute folder the files live in (the backup packs it). */
+	readonly dir: string;
 	read(key: string): Promise<StoredObject | null>;
+	/** Streams the file instead of loading it; `null` for a missing or invalid key. */
+	open(key: string): Promise<OpenedFile | null>;
 }
 
 // Content types are kept in the file extension, keys are made by this app (always .webp).
@@ -30,7 +43,22 @@ export function createFsStorage({ dir }: { dir: string }): FsStorage {
 		return path;
 	}
 
+	const contentTypeOf = (key: string) =>
+		CONTENT_TYPES[key.split('.').pop() ?? ''] ?? 'application/octet-stream';
+
 	return {
+		dir: root,
+		async open(key) {
+			try {
+				const path = pathOf(key);
+				const info = await stat(path);
+				if (!info.isFile()) return null;
+				const body = Readable.toWeb(createReadStream(path)) as ReadableStream<Uint8Array>;
+				return { body, contentType: contentTypeOf(key), size: info.size };
+			} catch {
+				return null;
+			}
+		},
 		async put(key, bytes) {
 			const path = pathOf(key);
 			await mkdir(dirname(path), { recursive: true });
@@ -49,8 +77,7 @@ export function createFsStorage({ dir }: { dir: string }): FsStorage {
 			}
 			try {
 				const bytes = new Uint8Array(await readFile(path));
-				const extension = key.split('.').pop() ?? '';
-				return { bytes, contentType: CONTENT_TYPES[extension] ?? 'application/octet-stream' };
+				return { bytes, contentType: contentTypeOf(key) };
 			} catch {
 				return null;
 			}

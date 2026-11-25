@@ -1,3 +1,4 @@
+import { unzipSync } from 'fflate';
 import { describe, expect, it, vi } from 'vitest';
 import type { Db } from '$lib/server/db/types';
 import { createTestDb } from '$lib/server/testing/test-db';
@@ -19,17 +20,17 @@ describe('GET /admin/zaloha/subor', () => {
 		await expect(call(false)).rejects.toMatchObject({ status: 404 });
 	});
 
-	it('sends the database as a download that is never cached', async () => {
+	it('sends a ZIP with the database as a download that is never cached', async () => {
 		holder.db = await createTestDb();
 
 		const response = await call(true);
 
 		expect(response.headers.get('content-disposition')).toMatch(
-			/^attachment; filename="bks-zaloha-\d{4}-\d{2}-\d{2}\.db"$/
+			/^attachment; filename="bks-zaloha-\d{4}-\d{2}-\d{2}\.zip"$/
 		);
-		expect(response.headers.get('content-type')).toBe('application/vnd.sqlite3');
+		expect(response.headers.get('content-type')).toBe('application/zip');
 		expect(response.headers.get('cache-control')).toBe('no-store');
-		const bytes = new Uint8Array(await response.arrayBuffer());
-		expect(new TextDecoder().decode(bytes.slice(0, 15))).toBe('SQLite format 3');
+		const files = unzipSync(new Uint8Array(await response.arrayBuffer()));
+		expect(new TextDecoder().decode(files['bks.db'].slice(0, 15))).toBe('SQLite format 3');
 	});
 });

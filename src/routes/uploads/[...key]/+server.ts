@@ -2,15 +2,18 @@ import { error } from '@sveltejs/kit';
 import { getFsStorage } from '$lib/server/storage';
 import type { RequestHandler } from './$types';
 
-// Serves the dev file storage. With R2 the files come from its own address, so this is a 404.
+// Serves the photos from the file storage (ADR 0002). With R2 the files come from its own
+// address, so this is a 404. Keys are random UUIDs and never change, hence `immutable`.
 export const GET: RequestHandler = async ({ params }) => {
-	const object = await getFsStorage()?.read(params.key);
-	if (!object) error(404, 'Súbor sa nenašiel.');
+	const file = await getFsStorage()?.open(params.key);
+	if (!file) error(404, 'Súbor sa nenašiel.');
 
-	return new Response(object.bytes as BodyInit, {
+	return new Response(file.body, {
 		headers: {
-			'content-type': object.contentType,
-			'cache-control': 'public, max-age=31536000, immutable'
+			'content-type': file.contentType,
+			'content-length': String(file.size),
+			'cache-control': 'public, max-age=31536000, immutable',
+			'x-content-type-options': 'nosniff'
 		}
 	});
 };

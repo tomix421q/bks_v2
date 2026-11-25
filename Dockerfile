@@ -31,10 +31,11 @@ COPY src/lib/server/db/schema.ts ./src/lib/server/db/schema.ts
 ENV NODE_ENV=production \
     PORT=3000 \
     HOST=0.0.0.0 \
-    DATABASE_URL=file:/data/bks.db
+    DATABASE_URL=file:/data/bks.db \
+    UPLOADS_DIR=/data/uploads
 
-# SQLite lives on the /data volume (Coolify mounts a persistent volume there).
-RUN mkdir -p /data && chown -R node:node /data /app
+# SQLite and the photos live on the /data volume (Coolify mounts a persistent volume there, ADR 0002).
+RUN mkdir -p /data/uploads && chown -R node:node /data /app
 USER node
 EXPOSE 3000
 

@@ -1,21 +1,21 @@
 # Nasadenie (Coolify + Docker)
 
-Web beží ako Docker kontajner (`Dockerfile` v koreni repa). Coolify ho zostaví z verejného GitHub repa, Traefik v Coolify ukončí HTTPS a posiela prevádzku na port 3000. Fotky sú v Cloudflare R2, na disku je iba SQLite databáza na volume `/data`.
+Web beží ako Docker kontajner (`Dockerfile` v koreni repa). Coolify ho zostaví z verejného GitHub repa, Traefik v Coolify ukončí HTTPS a posiela prevádzku na port 3000. SQLite databáza aj fotky sú na volume `/data` (`/data/bks.db`, `/data/uploads/`, [ADR 0002](adr/0002-fotky-na-vps.md)).
 
 **Migrácie sa pri štarte nikdy nespúšťajú automaticky.** Pri štarte appka iba doplní predvolené texty (seed). Ak databáza nemá tabuľky, štart skončí chybou `Seeding site content failed. Run bun run db:migrate before starting.`
 
 ## Nastavenie v Coolify
 
 - Build pack: **Dockerfile**, port: **3000**.
-- Persistent storage: volume s cieľom `/data` (tu je `bks.db`).
+- Persistent storage: volume s cieľom `/data` (tu je `bks.db` a priečinok `uploads/` s fotkami).
 - Environment variables: pozri `.env.example`. Produkcia potrebuje:
   - `ORIGIN` (napr. `https://bks-obkladacskeprace.sk`), `ADDRESS_HEADER=X-Forwarded-For`, `XFF_DEPTH=1`
   - `BODY_SIZE_LIMIT=16M`
   - `ADMIN_PASSWORD`, `ADMIN_SESSION_SECRET`
-  - `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `R2_BUCKET`, `R2_PUBLIC_URL`
   - `RESEND_API_KEY`, `INQUIRY_FROM`
   - `UMAMI_SCRIPT_URL`, `UMAMI_WEBSITE_ID` (prázdne = bez analytiky)
-  - `DATABASE_URL` je v image nastavená na `file:/data/bks.db`, nemeň ju.
+  - `DATABASE_URL` (`file:/data/bks.db`) a `UPLOADS_DIR` (`/data/uploads`) sú nastavené v image, nemeň ich.
+  - `R2_*` nechaj prázdne, fotky idú na disk.
 
 ## Prvé nasadenie
 
@@ -41,4 +41,4 @@ Pred migráciou, ktorá niečo maže alebo prepisuje, si skopíruj `/data/bks.db
 
 ## Zálohy
 
-Zálohuj volume `/data` (Coolify: Scheduled Backups alebo snapshot VPS). Fotky v R2 sú oddelene.
+Tlačidlo „Záloha“ v administrácii stiahne ZIP s `bks.db` a `uploads/`. Presun na nový server: nasaď appku v Coolify s volume `/data`, rozbaľ ZIP do `/data` a spusti ju. Navyše sa oplatí zapnúť zálohy VPS u poskytovateľa.

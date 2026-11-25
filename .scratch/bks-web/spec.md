@@ -22,9 +22,9 @@ Nový prezentačný web so serverovým vykresľovaním a lokálnym SEO pre Brati
   - vzhľad: logo a hlavná fotka
   - texty a služby: slogan, fakty, služby, doplnkové služby, „O nás“
   - firemné údaje: kontakt, IČO, pôsobnosť, sociálne siete, adresa pre dopyty
-  - zálohu: stiahnutie DB
+  - zálohu: stiahnutie jedného ZIP s databázou aj fotkami
 
-Fotky sa pri nahratí automaticky zmenšia, prevedú do WebP a zbavia polohy GPS. Uložia sa mimo servera v Cloudflare R2 ([ADR 0001](../../docs/adr/0001-fotky-v-cloudflare-r2.md)).
+Fotky sa pri nahratí automaticky zmenšia, prevedú do WebP a zbavia polohy GPS. Uložia sa na VPS do zložky `/data/uploads` a servíruje ich samotná aplikácia ([ADR 0002](../../docs/adr/0002-fotky-na-vps.md)).
 
 ## Používateľské príbehy
 
@@ -138,7 +138,7 @@ Fotky sa pri nahratí automaticky zmenšia, prevedú do WebP a zbavia polohy GPS
 
 ### Majiteľ: záloha
 
-73. Ako majiteľ chcem jedným tlačidlom stiahnuť zálohu všetkého, čo som zadal (texty, služby, firemné údaje, zoznam fotiek), aby som o to neprišiel.
+73. Ako majiteľ chcem jedným tlačidlom stiahnuť zálohu všetkého, čo som zadal (texty, služby, firemné údaje, galériu aj s fotkami) ako jeden ZIP, aby som o to neprišiel.
 
 ### Vyhľadávače a prevádzka
 
@@ -147,16 +147,16 @@ Fotky sa pri nahratí automaticky zmenšia, prevedú do WebP a zbavia polohy GPS
 76. Ako vyhľadávač chcem v štruktúrovaných dátach (`LocalBusiness`) nájsť názov firmy, telefón, pôsobnosť, logo a odkazy na sociálne siete, zostavené z aktuálnych firemných údajov.
 77. Ako prevádzkovateľ (Tomáš) chcem merať návštevnosť cez Umami bez cookies, aby web nepotreboval cookie lištu.
 78. Ako prevádzkovateľ chcem web nasadiť ako Docker kontajner s perzistentným úložiskom pre databázu, rovnako ako behzubrohlavu.
-79. Ako prevádzkovateľ chcem mať všetky tajné údaje (heslo do administrácie, kľúč na podpis prihlásenia, prístup k R2, kľúč pre Resend) v premenných prostredia a ich zoznam v `.env.example`.
-80. Ako prevádzkovateľ chcem lokálne vyvíjať bez skutočného R2 a Resend, aby som mohol pracovať offline a nič neodoslať omylom.
+79. Ako prevádzkovateľ chcem mať všetky tajné údaje (heslo do administrácie, kľúč na podpis prihlásenia, kľúč pre Resend) v premenných prostredia a ich zoznam v `.env.example`.
+80. Ako prevádzkovateľ chcem lokálne vyvíjať bez skutočného Resend (fotky idú na lokálny disk), aby som mohol pracovať offline a nič neodoslať omylom.
 
 ## Implementačné rozhodnutia
 
 ### Stack a prevádzka
 
 - **Stack:** SvelteKit 2 + Svelte 5 (runes), TypeScript, `adapter-node`, Drizzle ORM + SQLite (libsql), Tailwind 4, shadcn-svelte, bun. Prisma sa nepoužíva, aj keď ju má behzubrohlava.
-- **Nasadenie:** Docker image ako v behzubrohlave. SQLite na volume `/data`. Migrácie cez `drizzle-kit`, na produkcii ich spúšťa človek.
-- **Doména:** ostáva `bks-obkladacskeprace.sk`. DNS sa presúva na Cloudflare, pretože to vyžaduje vlastná doména pre R2 (ADR 0001).
+- **Nasadenie:** Docker image ako v behzubrohlave. SQLite aj fotky na Coolify volume `/data` (`/data/bks.db`, `/data/uploads/`). Migrácie cez `drizzle-kit`, na produkcii ich spúšťa človek.
+- **Doména:** ostáva `bks-obkladacskeprace.sk`. DNS ostáva u WebSupportu. Stačí `A` záznam na VPS a záznamy pre overenie domény v Resend (ADR 0002).
 - **Analytika:** Umami self-hosted na tom istom VPS. Do layoutu sa vloží iba jeho skript a jeho adresa je v premennej prostredia. Bez cookies a bez cookie lišty.
 - **Jazyk:** iba slovenčina. Systémové texty UI (popisky formulára, chybové hlásenia) sú v jednom obsahovom module, nie v komponentoch.
 
@@ -190,8 +190,9 @@ Fotky sa pri nahratí automaticky zmenšia, prevedú do WebP a zbavia polohy GPS
    - Kľúč v úložisku je náhodné UUID plus veľkosť, nikdy nie pôvodný názov súboru.
 
 3. **Úložisko (adaptér).** Rozhranie `put(key, bytes, contentType)`, `delete(key)`, `publicUrl(key)`.
-   - Produkčný adaptér: S3 klient proti Cloudflare R2 (jurisdikcia `eu`). Verejné URL ide cez vlastnú subdoménu, ktorej adresa je v premennej prostredia.
-   - Lokálny a testovací adaptér: súborový systém (dev) alebo pamäť (testy).
+   - Produkčný adaptér: súborový systém v zložke z `UPLOADS_DIR` (produkcia `/data/uploads`, bez nastavenia `.uploads/`). Verejná URL je `/uploads/<kľúč>`, súbory servíruje aplikácia (stream, `Cache-Control: public, max-age=31536000, immutable`, ochrana proti `..` v ceste).
+   - Voliteľný adaptér: S3 klient proti Cloudflare R2, zapne sa iba keď sú nastavené všetky `R2_*` (ADR 0002).
+   - Testovací adaptér: pamäť.
    - Aplikácia nevie, ktorý adaptér beží.
 
 4. **Obsah webu.** Jeden modul číta a zapisuje všetko, čo majiteľ mení okrem galérie:
@@ -226,7 +227,7 @@ Fotky sa pri nahratí automaticky zmenšia, prevedú do WebP a zbavia polohy GPS
    - `sitemap.xml` obsahuje päť verejných stránok a stránku o ochrane osobných údajov.
    - `robots.txt` zakazuje `/admin`.
 
-10. **Záloha.** Admin endpoint vráti konzistentnú kópiu SQLite (`VACUUM INTO`, ako v behzubrohlave) ako súbor na stiahnutie. Fotky v nej nie sú (ADR 0001).
+10. **Záloha.** Admin endpoint vráti konzistentnú kópiu SQLite (`VACUUM INTO`, ako v behzubrohlave) spolu so všetkými fotkami z `UPLOADS_DIR` ako jeden streamovaný ZIP `bks-zaloha-RRRR-MM-DD.zip` (`bks.db` + `uploads/…`). Pri R2 adaptéri obsahuje ZIP iba databázu. Presun na nový server: nasadiť aplikáciu v Coolify s volume `/data`, rozbaliť ZIP do `/data`, spustiť.
 
 ### Dátový model (Drizzle, SQLite)
 
@@ -283,7 +284,7 @@ Riadi sa [`.scratch/dizajn-smer/spec.md`](../dizajn-smer/spec.md). Tokeny, kompo
 - Ďalšie jazyky.
 - Google Analytics a cookie lišta.
 - Page builder, voľné rozloženie stránok, farby a obrázky v texte „O nás“.
-- Záloha fotiek (rieši redundancia R2).
+- Automatické zálohovanie na iné miesto (záloha je ručné stiahnutie ZIP, prípadne zálohy VPS).
 - Blog, cenník, rezervácie, e-shop.
 - Samotná registrácia Google Business Profile (urobí sa ručne mimo webu, web naň len odkáže).
 
@@ -292,9 +293,8 @@ Riadi sa [`.scratch/dizajn-smer/spec.md`](../dizajn-smer/spec.md). Tokeny, kompo
 - **Prvé fotky:** do galérie sa nahrajú cez administráciu z `sliderShow/*.jpg` zo starého webu (`../bks_new_/bks/public`). Treba overiť, či `static/home/desktopWall*.jpg` je vlastná práca, alebo fotobanka (dizajn Q-D4).
 - **Firemné údaje** (telefón, e-mail, IČO, adresa, presný zoznam miest pôsobnosti) dodá majiteľ. Do seedu idú ako prázdne alebo placeholder hodnoty a majiteľ ich doplní v administrácii. Pôsobnosť je Bratislava a okolie.
 - **Prerekvizity pred nasadením:**
-  - presun DNS na Cloudflare
-  - R2 bucket s jurisdikciou `eu` + vlastná subdoména
-  - overenie domény v Resend
+  - `A` záznam domény na VPS u WebSupportu
+  - overenie domény v Resend (DNS záznamy u WebSupportu)
   - Umami inštancia
   - privátny GitHub repo s CI
 
