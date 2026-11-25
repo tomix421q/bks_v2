@@ -4,7 +4,7 @@
 
 **Blocked by:** 01
 
-**Status:** ready-for-human
+**Status:** resolved (2026-11-25, vetva `feat/03-prihlasenie`)
 
 - [x] Heslo a tajomstvo na podpis sú v premenných prostredia a sú zapísané v `.env.example`.
 - [x] Správne heslo nastaví `httpOnly`, `sameSite=lax` cookie s platnosťou 8 h (`secure` v produkcii) a presmeruje na rozcestník.
@@ -13,7 +13,7 @@
 - [x] Server hook nastaví príznak admina. Každý admin `load` aj action ho kontroluje znova, nielen UI.
 - [x] Neprihlásený dostane 404 na všetkých `/admin/*` okrem `/admin/login`.
 - [x] Rozcestník má dlaždice podľa glosára, odkaz na verejný web a tlačidlo Odhlásiť.
-- [ ] Administrácia je použiteľná na mobile (390 px).
+- [x] Administrácia je použiteľná na mobile (390 px).
 
 ## Comments
 
@@ -25,3 +25,9 @@
 - `/admin/zaloha` je zatiaľ prázdna stránka. Tiket 12 ju nahradí endpointom `+server.ts`.
 - Overené cez HTTP (dev server): 404 bez prihlásenia, chyba pri zlom hesle (401), zámok po 5 pokusoch, cookie `HttpOnly; SameSite=Lax`, odhlásenie zmaže cookie.
 - **Zostáva na človeku:** ručne skontrolovať prihlásenie a rozcestník na 390 px a doplniť `ADMIN_PASSWORD` a `ADMIN_SESSION_SECRET` do `.env`.
+
+**2026-11-25 (agent):**
+
+- Tomáš skontroloval mobil, tiket je uzavretý.
+- Prihlásenie funguje ako na behzubrohlave. Skrytý roh vľavo hore otvorí dialóg s heslom a krížikom (zavrie ho aj Escape a klik mimo). Prihlásenému sa v tom istom rohu zobrazí zelený otvorený zámok, ktorý vedie na rozcestník.
+- Formulár je jeden organizmus `AdminLoginForm`. Používa ho dialóg aj stránka `/admin/login` a odosiela sa vždy na jej action, takže bez JS funguje aj odkaz v rohu. Krížik na stránke vedie na domov.
