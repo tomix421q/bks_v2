@@ -185,6 +185,24 @@ export const ADMIN_TEXTS_PAGE = {
 	lists: Record<AdminListKind, AdminListText>;
 };
 
+/** Page „Vzhľad“. */
+export const ADMIN_APPEARANCE_PAGE = {
+	fileLabel: 'Vybrať súbor',
+	fileHint: 'JPEG, PNG alebo WebP, najviac 15 MB. Fotka sa sama otočí a zmenší.',
+	missingFile: 'Vyberte súbor s obrázkom.',
+	defaultNote: 'Zatiaľ sa používa predvolený obrázok.',
+	logo: {
+		heading: 'Logo',
+		lead: 'Zobrazuje sa v hlavičke webu. Priehľadné pozadie ostane zachované.',
+		previewAlt: 'Aktuálne logo'
+	},
+	hero: {
+		heading: 'Hlavná fotka',
+		lead: 'Veľká fotka na úvodnej stránke. Na webe sa zobrazuje orezaná na výšku, preto je najlepšia fotka s dôležitým motívom v strede.',
+		previewAlt: 'Aktuálna hlavná fotka'
+	}
+};
+
 /** Page „Kontakt a firma“. */
 export const ADMIN_COMPANY_PAGE = {
 	lead: 'Údaje, ktoré návštevník vidí v pätičke a na stránke Kontakt. Prázdne pole sa na webe nezobrazí.',

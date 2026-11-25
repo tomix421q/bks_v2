@@ -1,0 +1,107 @@
+import { eq } from 'drizzle-orm';
+import type { Appearance } from '$lib/content/site';
+import type { Db } from '$lib/server/db/types';
+import { siteSettings } from '$lib/server/db/schema';
+import { ImageError } from '$lib/server/images/process';
+import { HERO_PRESET, LOGO_PRESET, type ImagePreset } from '$lib/server/images/presets';
+import { deleteImage, imageSources, imageUrl, storeImage } from '$lib/server/images/store';
+import type { Storage } from '$lib/server/storage/types';
+import type { SaveResult } from './write';
+import { SETTINGS_ID } from './settings';
+
+const SAVE_FAILED = 'Fotku sa nepodarilo uložiť. Skúste to prosím znova.';
+
+/** Logo and hero photo as the pages show them; `null` means "not uploaded, use the default". */
+export async function getAppearance(db: Db, storage: Storage): Promise<Appearance> {
+	const row = await db.select().from(siteSettings).where(eq(siteSettings.id, SETTINGS_ID)).get();
+	const { logoKey, heroKey, heroWidth, heroHeight } = row ?? {};
+
+	return {
+		logo: logoKey ? { src: imageUrl(storage, LOGO_PRESET, logoKey) } : null,
+		hero:
+			heroKey && heroWidth && heroHeight
+				? {
+						...imageSources(storage, HERO_PRESET, heroKey, heroWidth),
+						width: heroWidth,
+						height: heroHeight
+					}
+				: null
+	};
+}
+
+type Current = { baseKey: string | null; width?: number | null };
+
+/**
+ * Processes and stores a new image, saves it in the settings row and only then removes the old
+ * variants, so a failure never leaves the site without an image.
+ */
+async function replaceImage(
+	db: Db,
+	storage: Storage,
+	preset: ImagePreset,
+	bytes: Uint8Array,
+	read: (row: typeof siteSettings.$inferSelect | undefined) => Current,
+	patch: (stored: {
+		baseKey: string;
+		width: number;
+		height: number;
+	}) => Partial<typeof siteSettings.$inferInsert>
+): Promise<SaveResult<'file'>> {
+	const fail = (message: string): SaveResult<'file'> => ({
+		ok: false,
+		errors: { file: message },
+		values: { file: '' }
+	});
+
+	const before = read(
+		await db.select().from(siteSettings).where(eq(siteSettings.id, SETTINGS_ID)).get()
+	);
+
+	let stored;
+	try {
+		stored = await storeImage(storage, preset, bytes);
+	} catch (error) {
+		if (error instanceof ImageError) return fail(error.message);
+		console.error('Storing an image failed', error);
+		return fail(SAVE_FAILED);
+	}
+
+	try {
+		const values = patch(stored);
+		await db
+			.insert(siteSettings)
+			.values({ id: SETTINGS_ID, ...values })
+			.onConflictDoUpdate({ target: siteSettings.id, set: values });
+	} catch (error) {
+		await deleteImage(storage, preset, stored.baseKey, stored.width);
+		console.error('Saving an image failed', error);
+		return fail(SAVE_FAILED);
+	}
+
+	if (before.baseKey) {
+		await deleteImage(storage, preset, before.baseKey, before.width ?? undefined);
+	}
+	return { ok: true };
+}
+
+/** The logo from the Vzhľad page (one variant, max 512 px, transparency kept). */
+export const saveLogo = (db: Db, storage: Storage, bytes: Uint8Array) =>
+	replaceImage(
+		db,
+		storage,
+		LOGO_PRESET,
+		bytes,
+		(row) => ({ baseKey: row?.logoKey ?? null }),
+		({ baseKey }) => ({ logoKey: baseKey })
+	);
+
+/** The hero photo of the home page (800/1600/2000 px WebP variants). */
+export const saveHero = (db: Db, storage: Storage, bytes: Uint8Array) =>
+	replaceImage(
+		db,
+		storage,
+		HERO_PRESET,
+		bytes,
+		(row) => ({ baseKey: row?.heroKey ?? null, width: row?.heroWidth }),
+		({ baseKey, width, height }) => ({ heroKey: baseKey, heroWidth: width, heroHeight: height })
+	);

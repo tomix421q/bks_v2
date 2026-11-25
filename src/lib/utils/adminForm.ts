@@ -5,6 +5,8 @@ export const FORM_KEYS = {
 	texts: 'texts',
 	about: 'about',
 	company: 'company',
+	logo: 'logo',
+	hero: 'hero',
 	add: (kind: AdminListKind) => `${kind}:new`,
 	item: (kind: AdminListKind, id: number) => `${kind}:${id}`,
 	/** Move and delete: they change the whole list, not one form. */

@@ -8,6 +8,7 @@ import { SETTINGS_ID } from './settings';
 export { SETTINGS_ID } from './settings';
 export * from './write';
 export * from './lists';
+export * from './images';
 
 const orDefault = (value: string | undefined, fallback: string) => value?.trim() || fallback;
 const orNull = (value: string | undefined) => value?.trim() || null;

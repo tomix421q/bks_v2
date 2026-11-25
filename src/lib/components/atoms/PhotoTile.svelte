@@ -25,6 +25,10 @@
 {#snippet image()}
 	<img
 		src={photo.src}
+		srcset={photo.srcset}
+		sizes={photo.sizes}
+		width={photo.width}
+		height={photo.height}
 		alt={photo.alt}
 		loading={eager ? 'eager' : 'lazy'}
 		fetchpriority={eager ? 'high' : undefined}

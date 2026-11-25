@@ -6,18 +6,18 @@
 
 **Status:** ready-for-agent
 
-- [ ] Modul spracovania obrázkov:
+- [x] Modul spracovania obrázkov:
   - prijme JPEG, PNG, WebP a HEIC/AVIF, ak ho `sharp` podporí, s limitom 15 MB
   - otočí podľa EXIF a potom metadáta zahodí
   - vytvorí varianty bez zväčšovania menších originálov a vráti rozmery
   - hlavná fotka má varianty 800/1600/2000 px, logo najviac 512 px
-- [ ] Testy: počet a šírky variantov, žiadny variant nie je širší než originál, výstup nemá EXIF ani GPS, nepodporovaný súbor alebo prekročený limit vráti zrozumiteľnú chybu.
-- [ ] Adaptér úložiska:
+- [x] Testy: počet a šírky variantov, žiadny variant nie je širší než originál, výstup nemá EXIF ani GPS, nepodporovaný súbor alebo prekročený limit vráti zrozumiteľnú chybu.
+- [x] Adaptér úložiska:
   - produkčne S3 klient proti R2, verejná URL cez subdoménu z premennej prostredia
   - v dev súborový systém
   - v testoch pamäť
   - kľúče sú náhodné UUID, nikdy nie pôvodný názov súboru
-- [ ] Premenné prostredia pre R2 sú v `.env.example`.
-- [ ] Stránka „Vzhľad“: náhľad aktuálneho loga a hlavnej fotky, nahratie nových. Pri nahradení sa staré varianty zmažú z úložiska.
-- [ ] Bez nahratého loga alebo hlavnej fotky web použije predvolené zo `static/`.
-- [ ] Hlavná fotka na úvode: `<picture>`/`srcset`, `fetchpriority="high"`, rezervovaný pomer strán.
+- [x] Premenné prostredia pre R2 sú v `.env.example`.
+- [x] Stránka „Vzhľad“: náhľad aktuálneho loga a hlavnej fotky, nahratie nových. Pri nahradení sa staré varianty zmažú z úložiska.
+- [x] Bez nahratého loga alebo hlavnej fotky web použije predvolené zo `static/`.
+- [x] Hlavná fotka na úvode: `<picture>`/`srcset`, `fetchpriority="high"`, rezervovaný pomer strán.
