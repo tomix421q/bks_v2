@@ -14,6 +14,8 @@ export default defineConfig({
 					filename.split(/[/\\]/).includes('node_modules') ? undefined : true
 			},
 			adapter: adapter(),
+			// Lets tests import route modules (load functions, actions) without relative paths.
+			alias: { $routes: 'src/routes' },
 			typescript: {
 				config: (config) => {
 					config.include.push('../drizzle.config.ts', '../tests/**/*.ts');

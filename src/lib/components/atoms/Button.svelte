@@ -25,6 +25,10 @@
 		target?: string;
 		rel?: string;
 		'aria-label'?: string;
+		/** Marks the button saveStatus() tracks (see SaveButton). */
+		'data-save-button'?: boolean;
+		/** Id of the form a button outside it submits. */
+		form?: string;
 		class?: string;
 		children: Snippet;
 	};

@@ -1,0 +1,79 @@
+<!--
+	Labelled text input or textarea with an optional hint and a field error, used by the admin
+	forms. The error is announced and linked to the input through aria-describedby.
+-->
+<script lang="ts">
+	import type { HTMLInputAttributes } from 'svelte/elements';
+	import { cn } from '$lib/utils';
+	import { FIELD_INPUT_CLASS } from './field';
+
+	type Props = {
+		/** Unique in the page; `name` alone is not, several list items share it. */
+		id: string;
+		name: string;
+		label: string;
+		value: string;
+		error?: string;
+		hint?: string;
+		multiline?: boolean;
+		rows?: number;
+		required?: boolean;
+		type?: 'text' | 'email' | 'tel' | 'url';
+		autocomplete?: HTMLInputAttributes['autocomplete'];
+		class?: string;
+	};
+
+	let {
+		id,
+		name,
+		label,
+		value,
+		error,
+		hint,
+		multiline = false,
+		rows = 3,
+		required = false,
+		type = 'text',
+		autocomplete,
+		class: className
+	}: Props = $props();
+
+	const hintId = $derived(`${id}-hint`);
+	const errorId = $derived(`${id}-error`);
+	const describedby = $derived(
+		[hint && hintId, error && errorId].filter(Boolean).join(' ') || undefined
+	);
+</script>
+
+<div class={className}>
+	<label class="block text-base font-medium" for={id}>{label}</label>
+	{#if hint}
+		<p id={hintId} class="mt-1 text-sm text-muted-foreground">{hint}</p>
+	{/if}
+	{#if multiline}
+		<textarea
+			{id}
+			{name}
+			{rows}
+			{value}
+			{required}
+			aria-invalid={error ? 'true' : undefined}
+			aria-describedby={describedby}
+			class={cn(FIELD_INPUT_CLASS, 'py-3')}></textarea>
+	{:else}
+		<input
+			{id}
+			{name}
+			{type}
+			{value}
+			{required}
+			{autocomplete}
+			aria-invalid={error ? 'true' : undefined}
+			aria-describedby={describedby}
+			class={FIELD_INPUT_CLASS}
+		/>
+	{/if}
+	{#if error}
+		<p id={errorId} role="alert" class="mt-2 text-sm text-destructive">{error}</p>
+	{/if}
+</div>

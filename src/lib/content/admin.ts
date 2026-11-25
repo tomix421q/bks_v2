@@ -63,6 +63,20 @@ export const ADMIN_TEXT = {
 	close: 'Zavrieť',
 	backToHome: 'Späť na rozcestník',
 	placeholder: 'Táto časť sa pripravuje.',
+	save: { idle: 'Uložiť', saving: 'Ukladám…', saved: 'Uložené' },
+	errors: {
+		required: 'Vyplňte toto pole.',
+		tooLong: (max: number) => `Najviac ${max} znakov.`,
+		email: 'Zadajte e-mail v tvare meno@domena.sk.',
+		phone: 'Zadajte telefón v tvare +421 905 123 456 alebo 0905 123 456.',
+		companyId: 'IČO má 8 číslic.',
+		unknownList: 'Neznámy zoznam.',
+		missingItem: 'Chýba položka.',
+		social: {
+			facebook: 'Zadajte odkaz v tvare https://www.facebook.com/…',
+			instagram: 'Zadajte odkaz v tvare https://www.instagram.com/…'
+		}
+	},
 	login: {
 		title: 'Prihlásenie',
 		lead: 'Administrácia webu BKS Obkladačské práce.',
@@ -72,3 +86,112 @@ export const ADMIN_TEXT = {
 		blocked: 'Príliš veľa pokusov. Skúste to znova o 10 minút.'
 	}
 };
+
+export type AdminFieldText = {
+	name: string;
+	label: string;
+	hint?: string;
+	multiline?: boolean;
+	required?: boolean;
+	type?: 'text' | 'email' | 'tel' | 'url';
+	autocomplete?: 'tel' | 'email' | 'street-address' | 'off';
+};
+
+/** The ordered lists of „Texty a služby“: Fakty, Služby, Doplnkové služby. */
+export type AdminListKind = 'facts' | 'services' | 'extras';
+
+export type AdminListText = {
+	heading: string;
+	lead: string;
+	/** Heading of one item, for screen readers and the move/delete labels. */
+	itemName: string;
+	addHeading: string;
+	fields: AdminFieldText[];
+};
+
+export const ADMIN_LIST_TEXT = {
+	add: 'Pridať',
+	moveUp: 'Posunúť vyššie',
+	moveDown: 'Posunúť nižšie',
+	delete: 'Zmazať',
+	confirmDelete: 'Naozaj zmazať túto položku? Zmizne aj z webu.',
+	empty: 'Zatiaľ tu nič nie je. Pridajte prvú položku nižšie.'
+};
+
+/** Page „Texty a služby“. */
+export const ADMIN_TEXTS_PAGE = {
+	intro: {
+		heading: 'Úvodná stránka',
+		lead: 'Prázdne pole použije predvolený text.',
+		fields: [
+			{ name: 'tagline', label: 'Slogan', hint: 'Hlavný nadpis úvodnej stránky.' },
+			{ name: 'introText', label: 'Úvodný text', multiline: true }
+		]
+	},
+	lists: {
+		facts: {
+			heading: 'Fakty',
+			lead: 'Výrazné číslo a krátky popis na úvodnej stránke, napr. „25+“ a „rokov skúseností“.',
+			itemName: 'Fakt',
+			addHeading: 'Nový fakt',
+			fields: [
+				{ name: 'value', label: 'Číslo', required: true },
+				{ name: 'label', label: 'Popis', required: true }
+			]
+		},
+		services: {
+			heading: 'Služby',
+			lead: 'Názov a jedna až dve vety. Zobrazujú sa na úvode a na stránke Služby.',
+			itemName: 'Služba',
+			addHeading: 'Nová služba',
+			fields: [
+				{ name: 'name', label: 'Názov', required: true },
+				{ name: 'description', label: 'Popis', multiline: true, required: true },
+				{
+					name: 'spec',
+					label: 'Parameter (nepovinné)',
+					hint: 'Krátky údaj vpravo v zozname, napr. „do 160×320 cm“.'
+				}
+			]
+		},
+		extras: {
+			heading: 'Doplnkové služby',
+			lead: 'Čo vybavíte popri práci. Jednoduchý zoznam na stránke Služby.',
+			itemName: 'Doplnková služba',
+			addHeading: 'Nová doplnková služba',
+			fields: [{ name: 'text', label: 'Text', required: true }]
+		}
+	}
+} satisfies {
+	intro: { heading: string; lead: string; fields: AdminFieldText[] };
+	lists: Record<AdminListKind, AdminListText>;
+};
+
+/** Page „Kontakt a firma“. */
+export const ADMIN_COMPANY_PAGE = {
+	lead: 'Údaje, ktoré návštevník vidí v pätičke a na stránke Kontakt. Prázdne pole sa na webe nezobrazí.',
+	fields: [
+		{ name: 'phone', label: 'Telefón', type: 'tel', autocomplete: 'tel' },
+		{ name: 'email', label: 'Verejný e-mail', type: 'email', autocomplete: 'email' },
+		{
+			name: 'inquiryEmail',
+			label: 'E-mail pre dopyty',
+			type: 'email',
+			hint: 'Sem chodia dopyty z kontaktného formulára. Na webe sa nezobrazuje.'
+		},
+		{ name: 'companyId', label: 'IČO', hint: 'Zatiaľ sa na webe nezobrazuje.' },
+		{
+			name: 'address',
+			label: 'Adresa',
+			autocomplete: 'street-address',
+			hint: 'Zatiaľ sa na webe nezobrazuje.'
+		},
+		{
+			name: 'serviceArea',
+			label: 'Pôsobnosť',
+			hint: 'Mestá a regióny, napr. „Bratislava, Senec, Pezinok“.'
+		},
+		{ name: 'facebookUrl', label: 'Facebook', type: 'url' },
+		{ name: 'instagramUrl', label: 'Instagram', type: 'url' }
+	]
+} satisfies { lead: string; fields: AdminFieldText[] };

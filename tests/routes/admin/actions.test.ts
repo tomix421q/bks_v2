@@ -1,0 +1,70 @@
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+import type { Db } from '$lib/server/db/types';
+import { createTestDb } from '$lib/server/testing/test-db';
+import { addListItem, getAdminContent, getSiteContent } from '$lib/server/content';
+
+// The admin routes use the app database; tests swap it for a fresh in-memory one.
+const holder = vi.hoisted(() => ({ db: undefined as unknown as Db }));
+vi.mock('$lib/server/db', () => ({
+	get db() {
+		return holder.db;
+	}
+}));
+
+const texts = await import('$routes/admin/(protected)/texty/+page.server');
+const company = await import('$routes/admin/(protected)/firma/+page.server');
+
+function event(isAdmin: boolean, fields: Record<string, string>) {
+	const body = new FormData();
+	for (const [key, value] of Object.entries(fields)) body.set(key, value);
+	return {
+		locals: { isAdmin },
+		request: new Request('https://bks.test/admin', { method: 'POST', body })
+	} as never;
+}
+
+const FIELDS: Record<string, Record<string, string>> = {
+	texts: { tagline: 'Cudzí slogan', introText: '' },
+	addItem: { kind: 'extras', text: 'Cudzia položka' },
+	updateItem: { kind: 'extras', id: '1', text: 'Cudzia položka' },
+	deleteItem: { kind: 'extras', id: '1' },
+	moveItem: { kind: 'extras', id: '1', direction: 'down' },
+	company: { phone: '0905 000 000' }
+};
+
+beforeEach(async () => {
+	holder.db = await createTestDb();
+	await addListItem(holder.db, 'extras', { text: 'Dovoz materiálu' });
+	await addListItem(holder.db, 'extras', { text: 'Poradenstvo' });
+});
+
+describe('admin actions', () => {
+	const all = [
+		...Object.entries(texts.actions).map(([name, action]) => ({ page: 'texty', name, action })),
+		...Object.entries(company.actions).map(([name, action]) => ({ page: 'firma', name, action }))
+	];
+
+	it.each(all)('$page/$name answers 404 without a session and changes nothing', async (a) => {
+		const before = await getSiteContent(holder.db);
+
+		await expect(a.action(event(false, FIELDS[a.name]))).rejects.toMatchObject({ status: 404 });
+
+		expect(await getSiteContent(holder.db)).toEqual(before);
+	});
+
+	it('saves the texts for a logged-in owner', async () => {
+		await texts.actions.texts(event(true, { tagline: 'Nový slogan', introText: '' }));
+
+		expect((await getSiteContent(holder.db)).tagline).toBe('Nový slogan');
+	});
+
+	it('returns the field error and the entered values for an invalid phone', async () => {
+		const result = await company.actions.company(event(true, { phone: '123' }));
+
+		expect(result).toMatchObject({
+			status: 400,
+			data: { errors: { phone: expect.any(String) }, values: { phone: '123' } }
+		});
+		expect((await getAdminContent(holder.db)).company.phone).toBe('');
+	});
+});
