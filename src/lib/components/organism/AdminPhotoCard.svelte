@@ -93,14 +93,18 @@
 			name="id"
 			value={photo.id}
 			form={bulkForm}
-			bind:group={selected}
+			checked={selected.includes(photo.id)}
+			onchange={(e) =>
+				(selected = e.currentTarget.checked
+					? [...selected, photo.id]
+					: selected.filter((id) => id !== photo.id))}
 			aria-label={P.selectPhoto(name)}
 			class="absolute top-2 right-2 size-6 accent-primary"
 		/>
 	</label>
 
 	<div
-		class="absolute right-2 bottom-2 z-10 flex gap-1 group-has-[#gallery-select:checked]/select:hidden"
+		class="absolute right-2 bottom-2 z-10 flex flex-col gap-1 group-has-[#gallery-select:checked]/select:hidden"
 	>
 		<IconButton overlay label="{P.editCaption} – {name}" popovertarget={captionId}>
 			<Pencil aria-hidden="true" />
@@ -134,7 +138,7 @@
 
 	{#if photo.caption || fields.errors.caption}
 		<p
-			class="absolute inset-x-0 bottom-0 truncate bg-background/85 py-1.5 pr-20 pl-3 text-sm backdrop-blur-sm"
+			class="absolute inset-x-0 bottom-0 truncate bg-background/85 py-1.5 pr-12 pl-3 text-sm backdrop-blur-sm"
 		>
 			{#if fields.errors.caption}
 				<span class="text-destructive">{fields.errors.caption}</span>
