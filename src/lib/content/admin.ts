@@ -60,6 +60,7 @@ export const ADMIN_TEXT = {
 	title: 'Administrácia',
 	viewSite: 'Zobraziť web',
 	logout: 'Odhlásiť',
+	close: 'Zavrieť',
 	backToHome: 'Späť na rozcestník',
 	placeholder: 'Táto časť sa pripravuje.',
 	login: {
