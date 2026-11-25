@@ -180,7 +180,9 @@
 			<input type="hidden" name="id" value={photo.id} />
 		</form>
 		{#snippet actions()}
-			<Button type="submit" size="xs" form="{key}-delete-form">{P.deleteConfirmYes}</Button>
+			<Button type="submit" variant="danger" size="xs" form="{key}-delete-form"
+				>{P.deleteConfirmYes}</Button
+			>
 		{/snippet}
 	</Popover>
 </li>

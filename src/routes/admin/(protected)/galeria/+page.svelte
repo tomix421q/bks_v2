@@ -94,6 +94,7 @@
 							{P.selectedCount(selected.length)}
 						</span>
 						<Button
+							variant="danger"
 							size="xs"
 							popovertarget={BULK_CONFIRM}
 							disabled={selecting && selected.length === 0}
@@ -105,7 +106,9 @@
 					<Popover id={BULK_CONFIRM} bind:element={confirm}>
 						<p>{P.deleteSelectedConfirm(selected.length || null)}</p>
 						{#snippet actions()}
-							<Button type="submit" size="xs" form={BULK_FORM}>{P.deleteConfirmYes}</Button>
+							<Button type="submit" variant="danger" size="xs" form={BULK_FORM}
+								>{P.deleteConfirmYes}</Button
+							>
 						{/snippet}
 					</Popover>
 				{:else}

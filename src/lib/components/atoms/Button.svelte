@@ -4,6 +4,7 @@
 	  (sweep after Magic UI "Shimmer Button"), pulled slightly towards the pointer (after
 	  Svelte Bits "Magnet", see attachments/magnetic.ts).
 	- glass: the shared glass recipe, brighter on hover, same sweep and magnet.
+	- danger: solid destructive red; every button that deletes something uses it.
 	- link: plain text with a growing underline.
 	`arrow` adds an arrow that slides right on hover. All motion is off with reduced motion.
 -->
@@ -16,7 +17,7 @@
 
 	type Props = {
 		href?: string;
-		variant?: 'primary' | 'glass' | 'link';
+		variant?: 'primary' | 'glass' | 'danger' | 'link';
 		/** `xs` is for compact admin controls (dialog footers, list rows). */
 		size?: 'xs' | 'sm' | 'md' | 'lg';
 		arrow?: boolean;
@@ -64,6 +65,7 @@
 			'bg-(image:--button-primary) text-primary-foreground shadow-(--button-primary-shadow) hover:shadow-(--button-primary-shadow-hover)',
 		glass:
 			'glass text-foreground hover:glass-lifted hover:[--glass-current:var(--glass-fill-hover)]',
+		danger: 'bg-destructive text-primary-foreground shadow-sm hover:bg-destructive/90',
 		link: 'link-underline min-h-11 rounded-none px-0 text-foreground'
 	};
 

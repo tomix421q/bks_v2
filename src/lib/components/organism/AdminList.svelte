@@ -127,7 +127,13 @@
 					<Popover id={deleteId}>
 						<p>{T.confirmDelete}</p>
 						{#snippet actions()}
-							<Button type="submit" size="xs" form={actionsForm} formaction="?/deleteItem">
+							<Button
+								type="submit"
+								variant="danger"
+								size="xs"
+								form={actionsForm}
+								formaction="?/deleteItem"
+							>
 								{T.confirmYes}
 							</Button>
 						{/snippet}
