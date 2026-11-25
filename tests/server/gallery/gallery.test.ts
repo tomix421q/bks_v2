@@ -6,6 +6,7 @@ import { createMemoryStorage, type MemoryStorage } from '$lib/server/storage/mem
 import { photo as photoTable } from '$lib/server/db/schema';
 import {
 	CAPTION_MAX_LENGTH,
+	GALLERY_PAGE_SIZE,
 	HOME_PHOTO_COUNT,
 	MAX_PAGE,
 	addPhoto,
@@ -159,6 +160,26 @@ describe('listPhotos', () => {
 	it('returns nothing beyond the last page', async () => {
 		const page = await listPhotos(db, storage, 9, 2);
 		expect(page).toEqual({ photos: [], hasMore: false, page: 9 });
+	});
+
+	it('stops offering more on the last page the link may ask for', async () => {
+		// One photo more than the cap needs at one photo per page; seed() is slow, so insert directly.
+		await db.insert(photoTable).values(
+			Array.from({ length: MAX_PAGE + 1 }, (_, i) => ({
+				storageKey: `k${i}`,
+				width: 1000,
+				height: 700,
+				createdAt: new Date(1_700_000_000_000 + i * 1000)
+			}))
+		);
+
+		expect((await listPhotos(db, storage, MAX_PAGE - 1, 1)).hasMore).toBe(true);
+		expect((await listPhotos(db, storage, MAX_PAGE, 1)).hasMore).toBe(false);
+		expect((await listPhotosThrough(db, storage, MAX_PAGE, 1)).hasMore).toBe(false);
+	});
+
+	it('reaches photos far beyond the old 1200 limit', () => {
+		expect(MAX_PAGE * GALLERY_PAGE_SIZE).toBeGreaterThanOrEqual(4000);
 	});
 
 	it('lists everything up to a page cumulatively', async () => {

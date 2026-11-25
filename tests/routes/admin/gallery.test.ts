@@ -3,6 +3,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Db } from '$lib/server/db/types';
 import { createTestDb } from '$lib/server/testing/test-db';
 import { createMemoryStorage } from '$lib/server/storage/memory';
+import { ADMIN_GALLERY_PAGE } from '$lib/content/admin';
 import { listPhotos } from '$lib/server/gallery';
 
 const holder = vi.hoisted(() => ({ db: undefined as unknown as Db }));
@@ -82,7 +83,8 @@ describe('Galéria admin page', () => {
 		const [{ id }] = (await listPhotos(holder.db, storage, 1)).photos;
 
 		await expect(page.actions.delete(event(true, { id: 'x' }))).resolves.toMatchObject({
-			status: 400
+			status: 400,
+			data: { error: ADMIN_GALLERY_PAGE.photoGone }
 		});
 		await page.actions.delete(event(true, { id: String(id) }));
 

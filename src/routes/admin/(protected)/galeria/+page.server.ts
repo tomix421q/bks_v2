@@ -2,7 +2,7 @@ import { fail } from '@sveltejs/kit';
 import { ADMIN_GALLERY_PAGE as P } from '$lib/content/admin';
 import { requireAdmin } from '$lib/server/auth';
 import { db } from '$lib/server/db';
-import { formAnswer } from '$lib/server/admin-form';
+import { formAnswer, parseId } from '$lib/server/admin-form';
 import {
 	addPhotos,
 	deletePhoto,
@@ -44,7 +44,7 @@ export const actions = {
 		const outcomes = await addPhotos(
 			db,
 			getStorage(),
-			await Promise.all(files.map(async (f) => new Uint8Array(await f.arrayBuffer())))
+			files.map((f) => async () => new Uint8Array(await f.arrayBuffer()))
 		);
 		const results: UploadResult[] = outcomes.map((r, i) => ({
 			name: files[i].name,
@@ -56,9 +56,8 @@ export const actions = {
 
 	delete: async ({ locals, request }) => {
 		requireAdmin(locals);
-		const id = Number((await request.formData()).get('id'));
-		if (!Number.isInteger(id) || id < 1)
-			return fail(400, { form: 'delete', error: P.uploadFailed });
+		const id = parseId((await request.formData()).get('id'));
+		if (id === null) return fail(400, { form: 'delete', error: P.photoGone });
 		await deletePhoto(db, getStorage(), id);
 		return { form: 'delete', deleted: true };
 	},
@@ -67,8 +66,8 @@ export const actions = {
 	caption: async ({ locals, request }) => {
 		requireAdmin(locals);
 		const data = await request.formData();
-		const id = Number(data.get('id'));
-		if (!Number.isInteger(id) || id < 1) return fail(400, { form: 'caption', error: P.photoGone });
+		const id = parseId(data.get('id'));
+		if (id === null) return fail(400, { form: 'caption', error: P.photoGone });
 		const text = String(data.get('caption') ?? '');
 		const result = await updateCaption(db, id, text);
 		return formAnswer(
@@ -83,8 +82,8 @@ export const actions = {
 	pin: async ({ locals, request }) => {
 		requireAdmin(locals);
 		const data = await request.formData();
-		const id = Number(data.get('id'));
-		if (!Number.isInteger(id) || id < 1) return fail(400, { form: 'pin', error: P.photoGone });
+		const id = parseId(data.get('id'));
+		if (id === null) return fail(400, { form: 'pin', error: P.photoGone });
 		const result = await setPinned(db, id, data.get('pinned') === 'true');
 		if (!result.ok) return fail(404, { form: 'pin', error: result.error });
 		return { form: 'pin', saved: true };
