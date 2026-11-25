@@ -44,14 +44,14 @@
 					!overlay && 'border border-primary'
 				)
 			: overlay
-				? // Over a photo: just a light blur behind the icon, no border, sheen or shadow.
-					'bg-foreground/10 text-background backdrop-blur-sm hover:bg-foreground/30'
+				? // Over a photo: a light, half-transparent white blur, no border, sheen or shadow.
+					'bg-background/40 text-foreground backdrop-blur-sm hover:bg-background/65'
 				: // Shared glass recipe on light surfaces.
 					'glass text-foreground hover:[--glass-current:var(--glass-fill-hover)] hover:glass-lifted',
 		tone === 'danger' &&
 			!active &&
 			(overlay
-				? 'hover:bg-destructive'
+				? 'hover:bg-destructive hover:text-primary-foreground'
 				: 'hover:border-destructive hover:text-primary-foreground hover:[--glass-current:var(--destructive)]'),
 		className
 	)}
