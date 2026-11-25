@@ -23,6 +23,8 @@
 		/** Buttons only, e.g. while a form is submitting. */
 		disabled?: boolean;
 		target?: string;
+		/** Links only: the target is saved as a file instead of opened (also skips client routing). */
+		download?: boolean;
 		rel?: string;
 		'aria-label'?: string;
 		/** Marks the button saveStatus() tracks (see SaveButton). */
