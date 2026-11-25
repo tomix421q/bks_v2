@@ -4,7 +4,7 @@
 	import ContactDetails from '$lib/components/organism/ContactDetails.svelte';
 	import ContactForm from '$lib/components/organism/ContactForm.svelte';
 
-	let { data } = $props();
+	let { data, form } = $props();
 
 	const P = PAGES.contact;
 	const company = $derived(data.content.company);
@@ -18,5 +18,5 @@
 
 <section class="page-container grid gap-12 pt-section pb-section-lg md:grid-cols-12">
 	<ContactDetails {company} class="md:col-span-5" />
-	<ContactForm class="md:col-span-7" />
+	<ContactForm {form} {company} class="md:col-span-7" />
 </section>

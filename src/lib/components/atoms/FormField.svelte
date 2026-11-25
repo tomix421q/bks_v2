@@ -18,6 +18,8 @@
 		multiline?: boolean;
 		rows?: number;
 		required?: boolean;
+		/** Adds a visual asterisk after the label (hidden from screen readers, `required` is announced). */
+		requiredMark?: boolean;
 		type?: 'text' | 'email' | 'tel' | 'url';
 		autocomplete?: HTMLInputAttributes['autocomplete'];
 		class?: string;
@@ -33,6 +35,7 @@
 		multiline = false,
 		rows = 3,
 		required = false,
+		requiredMark = false,
 		type = 'text',
 		autocomplete,
 		class: className
@@ -46,7 +49,9 @@
 </script>
 
 <div class={className}>
-	<label class="block text-base font-medium" for={id}>{label}</label>
+	<label class="block text-base font-medium" for={id}
+		>{label}{#if requiredMark}<span aria-hidden="true"> *</span>{/if}</label
+	>
 	{#if hint}
 		<p id={hintId} class="mt-1 text-sm text-muted-foreground">{hint}</p>
 	{/if}
