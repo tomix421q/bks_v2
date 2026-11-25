@@ -1,0 +1,17 @@
+node_modules
+.svelte-kit
+build
+.env
+.env.*
+!.env.example
+*.db
+*.db-*
+.uploads
+.scratch
+.playwright-mcp
+.claude
+.git
+.github
+tests
+docs
+*.md
