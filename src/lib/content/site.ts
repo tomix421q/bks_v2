@@ -173,7 +173,6 @@ export const CONTACT_FORM = {
 		}
 	],
 	message: 'Čo potrebujete',
-	consent: 'Súhlasím so spracovaním osobných údajov na účel odpovede na dopyt.',
 	submit: 'Odoslať dopyt'
 } as const;
 
