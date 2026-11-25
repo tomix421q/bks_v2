@@ -109,6 +109,7 @@ describe('imageSources', () => {
 
 		expect(sources).toEqual({
 			src: 'https://img.test/hero/abc-1000.webp',
+			thumb: 'https://img.test/hero/abc-800.webp',
 			srcset: 'https://img.test/hero/abc-800.webp 800w, https://img.test/hero/abc-1000.webp 1000w'
 		});
 	});

@@ -8,6 +8,13 @@
       "when": 1795533929485,
       "tag": "0000_content",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1795606853571,
+      "tag": "0001_sweet_masque",
+      "breakpoints": true
     }
   ]
 }
