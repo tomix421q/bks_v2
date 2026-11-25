@@ -4,7 +4,13 @@ import type { Db } from '$lib/server/db/types';
 import { siteSettings } from '$lib/server/db/schema';
 import { ImageError } from '$lib/server/images/process';
 import { HERO_PRESET, LOGO_PRESET, type ImagePreset } from '$lib/server/images/presets';
-import { deleteImage, imageSources, imageUrl, storeImage } from '$lib/server/images/store';
+import {
+	deleteImage,
+	imageSources,
+	imageUrl,
+	storeImage,
+	type StoredImage
+} from '$lib/server/images/store';
 import type { Storage } from '$lib/server/storage/types';
 import type { SaveResult } from './write';
 import { SETTINGS_ID } from './settings';
@@ -14,10 +20,16 @@ const SAVE_FAILED = 'Fotku sa nepodarilo uložiť. Skúste to prosím znova.';
 /** Logo and hero photo as the pages show them; `null` means "not uploaded, use the default". */
 export async function getAppearance(db: Db, storage: Storage): Promise<Appearance> {
 	const row = await db.select().from(siteSettings).where(eq(siteSettings.id, SETTINGS_ID)).get();
-	const { logoKey, heroKey, heroWidth, heroHeight } = row ?? {};
+	const { logoKey, logoWidth, logoHeight, heroKey, heroWidth, heroHeight } = row ?? {};
 
 	return {
-		logo: logoKey ? { src: imageUrl(storage, LOGO_PRESET, logoKey) } : null,
+		logo: logoKey
+			? {
+					src: imageUrl(storage, LOGO_PRESET, logoKey),
+					width: logoWidth ?? null,
+					height: logoHeight ?? null
+				}
+			: null,
 		hero:
 			heroKey && heroWidth && heroHeight
 				? {
@@ -41,11 +53,7 @@ async function replaceImage(
 	preset: ImagePreset,
 	bytes: Uint8Array,
 	read: (row: typeof siteSettings.$inferSelect | undefined) => Current,
-	patch: (stored: {
-		baseKey: string;
-		width: number;
-		height: number;
-	}) => Partial<typeof siteSettings.$inferInsert>
+	patch: (stored: StoredImage) => Partial<typeof siteSettings.$inferInsert>
 ): Promise<SaveResult<'file'>> {
 	const fail = (message: string): SaveResult<'file'> => ({
 		ok: false,
@@ -92,7 +100,11 @@ export const saveLogo = (db: Db, storage: Storage, bytes: Uint8Array) =>
 		LOGO_PRESET,
 		bytes,
 		(row) => ({ baseKey: row?.logoKey ?? null }),
-		({ baseKey }) => ({ logoKey: baseKey })
+		({ baseKey, variants }) => ({
+			logoKey: baseKey,
+			logoWidth: variants[0].width,
+			logoHeight: variants[0].height
+		})
 	);
 
 /** The hero photo of the home page (800/1600/2000 px WebP variants). */

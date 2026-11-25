@@ -28,10 +28,14 @@ export type CompanyInfo = {
 export type HeroImage = { src: string; srcset: string; width: number; height: number };
 
 /** Uploaded logo and hero photo; `null` means the defaults from `static/` are used. */
-export type Appearance = { logo: { src: string } | null; hero: HeroImage | null };
+export type Appearance = { logo: Logo | null; hero: HeroImage | null };
 
-/** Logo used until the owner uploads one. */
+/** A logo with its file size; `null` for logos stored before the size was kept. */
+export type Logo = { src: string; width: number | null; height: number | null };
+
+/** Logo used until the owner uploads one (`static/logo/graphicTransparent.png`, 478 x 318 px). */
 export const DEFAULT_LOGO_SRC = '/logo/graphicTransparent.png';
+export const DEFAULT_LOGO: Logo = { src: DEFAULT_LOGO_SRC, width: 478, height: 318 };
 
 /** Owner-editable content of the public pages, as returned by the content module. */
 export type SiteContent = {

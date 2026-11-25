@@ -4,7 +4,13 @@ import { processImage } from './process';
 import { variantWidths } from './variants';
 
 /** What the DB keeps of a stored image: the base key (no size, no extension) and the size. */
-export type StoredImage = { baseKey: string; width: number; height: number };
+export type StoredImage = {
+	baseKey: string;
+	width: number;
+	height: number;
+	/** Size of every stored variant, ascending (a single-variant preset has one entry). */
+	variants: { width: number; height: number }[];
+};
 
 /** `hero/<uuid>-1600.webp` for sized presets, `logo/<uuid>.webp` for single-variant ones. */
 function variantKey(preset: ImagePreset, baseKey: string, width: number): string {
@@ -42,7 +48,12 @@ export async function storeImage(
 		await Promise.allSettled(written.map((key) => storage.delete(key)));
 		throw error;
 	}
-	return { baseKey, width: image.width, height: image.height };
+	return {
+		baseKey,
+		width: image.width,
+		height: image.height,
+		variants: image.variants.map(({ width, height }) => ({ width, height }))
+	};
 }
 
 /** Deletes all variants of an image. A failing storage is logged, never thrown. */

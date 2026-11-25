@@ -95,6 +95,14 @@ describe('saveLogo', () => {
 		expect(storage.keys()).toHaveLength(1);
 	});
 
+	it('stores the size of the stored logo (shrunk to 512 px) so the header can reserve its space', async () => {
+		await saveLogo(db, storage, await photo(900));
+		expect((await getAppearance(db, storage)).logo).toMatchObject({ width: 512, height: 256 });
+
+		await saveLogo(db, storage, await photo(300));
+		expect((await getAppearance(db, storage)).logo).toMatchObject({ width: 300, height: 150 });
+	});
+
 	it('deletes the old logo when it is replaced', async () => {
 		await saveLogo(db, storage, await photo(900));
 		const [old] = storage.keys();

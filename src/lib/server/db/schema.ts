@@ -8,6 +8,9 @@ export const siteSettings = sqliteTable('site_settings', {
 	introText: text('intro_text').notNull().default(''),
 	aboutHtml: text('about_html').notNull().default(''),
 	logoKey: text('logo_key'),
+	// Size of the stored logo file, so the header can reserve its space. Null for older logos.
+	logoWidth: integer('logo_width'),
+	logoHeight: integer('logo_height'),
 	heroKey: text('hero_key'),
 	heroWidth: integer('hero_width'),
 	heroHeight: integer('hero_height'),
