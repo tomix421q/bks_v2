@@ -17,7 +17,7 @@
 
 		<AdminPanel heading={P.listHeading} lead={P.pinnedHint}>
 			{#if gallery.photos.length}
-				<ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+				<ul class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
 					{#each gallery.photos as photo, i (photo.id)}
 						<AdminPhotoCard {photo} position={i + 1} answer={form} />
 					{/each}
