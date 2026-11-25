@@ -21,3 +21,7 @@
 - [x] Stránka „Vzhľad“: náhľad aktuálneho loga a hlavnej fotky, nahratie nových. Pri nahradení sa staré varianty zmažú z úložiska.
 - [x] Bez nahratého loga alebo hlavnej fotky web použije predvolené zo `static/`.
 - [x] Hlavná fotka na úvode: `<picture>`/`srcset`, `fetchpriority="high"`, rezervovaný pomer strán.
+
+## Comments
+
+- Úložisko sa zmenilo podľa [ADR 0002](../../../docs/adr/0002-fotky-na-vps.md): produkčne súborový systém v `UPLOADS_DIR` (`/data/uploads`), servíruje ho trasa `/uploads/<kľúč>`. R2 adaptér ostáva voliteľný (zapne sa, keď sú nastavené všetky `R2_*`). Odrážky o produkčnom R2 vyššie platili pôvodne podľa ADR 0001.
