@@ -25,31 +25,31 @@ export type AdminTile = {
 export const ADMIN_SECTIONS = {
 	gallery: {
 		title: 'Galéria',
-		description: 'Nahrať, opísať, pripnúť a zmazať fotky práce.',
+		description: 'Nahrať, opísať, pripnúť a zmazať fotky.',
 		href: ADMIN_ROUTES.gallery,
 		icon: Images
 	},
 	appearance: {
 		title: 'Vzhľad',
-		description: 'Logo a hlavná fotka úvodnej stránky.',
+		description: 'Logo a hlavná fotka.',
 		href: ADMIN_ROUTES.appearance,
 		icon: Palette
 	},
 	texts: {
 		title: 'Texty a služby',
-		description: 'Slogan, fakty, služby, doplnkové služby a text O nás.',
+		description: 'Slogan, fakty, služby a O nás.',
 		href: ADMIN_ROUTES.texts,
 		icon: FileText
 	},
 	company: {
 		title: 'Kontakt a firma',
-		description: 'Telefón, e-mail, IČO, pôsobnosť, sociálne siete a adresa pre dopyty.',
+		description: 'Telefón, e-mail, IČO, sociálne siete.',
 		href: ADMIN_ROUTES.company,
 		icon: Building2
 	},
 	backup: {
 		title: 'Záloha',
-		description: 'Stiahnuť zálohu textov, služieb, firemných údajov a zoznamu fotiek.',
+		description: 'Stiahnuť zálohu všetkých údajov.',
 		href: ADMIN_ROUTES.backup,
 		icon: Download
 	}
@@ -97,6 +97,8 @@ export type AdminFieldText = {
 	required?: boolean;
 	type?: 'text' | 'email' | 'tel' | 'url';
 	autocomplete?: 'tel' | 'email' | 'street-address' | 'off';
+	/** Spans the whole form width; other short fields sit two in a row from `sm`. */
+	wide?: boolean;
 };
 
 /** The ordered lists of „Texty a služby“: Fakty, Služby, Doplnkové služby. */
@@ -116,7 +118,9 @@ export const ADMIN_LIST_TEXT = {
 	moveUp: 'Posunúť vyššie',
 	moveDown: 'Posunúť nižšie',
 	delete: 'Zmazať',
-	confirmDelete: 'Naozaj zmazať túto položku? Zmizne aj z webu.',
+	confirmDelete: 'Naozaj zmazať? Položka zmizne aj z webu.',
+	confirmYes: 'Áno, zmazať',
+	cancel: 'Zrušiť',
 	empty: 'Zatiaľ tu nič nie je. Pridajte prvú položku nižšie.'
 };
 
@@ -134,21 +138,21 @@ export const ADMIN_TEXTS_TABS = {
 export const ADMIN_TEXTS_PAGE = {
 	intro: {
 		heading: 'Úvodná stránka',
-		lead: 'Prázdne pole použije predvolený text.',
+		lead: 'Prázdne pole = predvolený text.',
 		fields: [
-			{ name: 'tagline', label: 'Slogan', hint: 'Hlavný nadpis úvodnej stránky.' },
+			{ name: 'tagline', label: 'Slogan', hint: 'Hlavný nadpis úvodnej stránky.', wide: true },
 			{ name: 'introText', label: 'Úvodný text', multiline: true }
 		]
 	},
 	about: {
 		heading: 'O nás',
-		lead: 'Text stránky O nás. Odseky, tučné písmo, kurzíva, zoznamy a odkazy. Prázdny text použije predvolený.',
+		lead: 'Prázdny text = predvolený.',
 		label: 'Text stránky O nás'
 	},
 	lists: {
 		facts: {
 			heading: 'Fakty',
-			lead: 'Výrazné číslo a krátky popis na úvodnej stránke, napr. „25+“ a „rokov skúseností“.',
+			lead: 'Číslo a popis na úvode, napr. „25+“ a „rokov skúseností“.',
 			itemName: 'Fakt',
 			addHeading: 'Nový fakt',
 			fields: [
@@ -158,25 +162,25 @@ export const ADMIN_TEXTS_PAGE = {
 		},
 		services: {
 			heading: 'Služby',
-			lead: 'Názov a jedna až dve vety. Zobrazujú sa na úvode a na stránke Služby.',
+			lead: 'Názov a jedna až dve vety.',
 			itemName: 'Služba',
 			addHeading: 'Nová služba',
 			fields: [
 				{ name: 'name', label: 'Názov', required: true },
-				{ name: 'description', label: 'Popis', multiline: true, required: true },
 				{
 					name: 'spec',
 					label: 'Parameter (nepovinné)',
-					hint: 'Krátky údaj vpravo v zozname, napr. „do 160×320 cm“.'
-				}
+					hint: 'Napr. „do 160×320 cm“.'
+				},
+				{ name: 'description', label: 'Popis', multiline: true, required: true }
 			]
 		},
 		extras: {
 			heading: 'Doplnkové služby',
-			lead: 'Čo vybavíte popri práci. Jednoduchý zoznam na stránke Služby.',
+			lead: 'Čo vybavíte popri práci.',
 			itemName: 'Doplnková služba',
 			addHeading: 'Nová doplnková služba',
-			fields: [{ name: 'text', label: 'Text', required: true }]
+			fields: [{ name: 'text', label: 'Text', required: true, wide: true }]
 		}
 	}
 } satisfies {
@@ -188,17 +192,18 @@ export const ADMIN_TEXTS_PAGE = {
 /** Page „Vzhľad“. */
 export const ADMIN_APPEARANCE_PAGE = {
 	fileLabel: 'Vybrať súbor',
-	fileHint: 'JPEG, PNG alebo WebP, najviac 15 MB. Fotka sa sama otočí a zmenší.',
+	fileHint: 'JPEG, PNG alebo WebP, najviac 15 MB.',
+	replace: 'Vybrať nový súbor',
 	missingFile: 'Vyberte súbor s obrázkom.',
 	defaultNote: 'Zatiaľ sa používa predvolený obrázok.',
 	logo: {
 		heading: 'Logo',
-		lead: 'Zobrazuje sa v hlavičke webu. Priehľadné pozadie ostane zachované.',
+		lead: 'V hlavičke webu.',
 		previewAlt: 'Aktuálne logo'
 	},
 	hero: {
 		heading: 'Hlavná fotka',
-		lead: 'Veľká fotka na úvodnej stránke. Na webe sa zobrazuje orezaná na výšku, preto je najlepšia fotka s dôležitým motívom v strede.',
+		lead: 'Na úvode webu, orezaná na výšku. Motív dajte do stredu.',
 		previewAlt: 'Aktuálna hlavná fotka'
 	}
 };
@@ -206,10 +211,11 @@ export const ADMIN_APPEARANCE_PAGE = {
 /** Page „Galéria“ (upload and delete; caption and pinning come with ticket 08). */
 export const ADMIN_GALLERY_PAGE = {
 	uploadHeading: 'Pridať fotky',
-	uploadLead:
-		'Vyberte jednu alebo viac fotiek, aj priamo z mobilu. Nahrané fotky sa hneď zobrazia na webe.',
+	uploadLead: 'Aj priamo z mobilu. Nahrané fotky sú hneď na webe.',
 	fileLabel: 'Vybrať fotky',
-	fileHint: 'JPEG, PNG, WebP alebo HEIC, každá najviac 15 MB. Fotky sa samy otočia a zmenšia.',
+	fileHint: 'JPEG, PNG, WebP alebo HEIC, každá najviac 15 MB.',
+	selected: (n: number) =>
+		n === 1 ? 'Vybraná 1 fotka' : n < 5 ? `Vybrané ${n} fotky` : `Vybraných ${n} fotiek`,
 	submit: 'Nahrať fotky',
 	uploading: 'Nahrávam…',
 	missingFiles: 'Vyberte aspoň jednu fotku.',
@@ -235,7 +241,7 @@ export const ADMIN_GALLERY_PAGE = {
 	photoGone: 'Táto fotka už v galérii nie je. Obnovte stránku.',
 	caption: {
 		label: 'Popis fotky',
-		hint: 'Zobrazí sa pod fotkou na webe a číta ho aj čítačka obrazovky. Napr. „Kúpeľňa, Nitra“.',
+		hint: 'Napr. „Kúpeľňa, Nitra“. Číta ho aj čítačka obrazovky.',
 		placeholder: 'Bez popisu'
 	},
 	pin: 'Pripnúť',
@@ -247,7 +253,7 @@ export const ADMIN_GALLERY_PAGE = {
 
 /** Page „Kontakt a firma“. */
 export const ADMIN_COMPANY_PAGE = {
-	lead: 'Údaje, ktoré návštevník vidí v pätičke a na stránke Kontakt. Prázdne pole sa na webe nezobrazí.',
+	lead: 'Vidno v pätičke a na Kontakte. Prázdne pole sa nezobrazí.',
 	fields: [
 		{ name: 'phone', label: 'Telefón', type: 'tel', autocomplete: 'tel' },
 		{ name: 'email', label: 'Verejný e-mail', type: 'email', autocomplete: 'email' },
@@ -255,7 +261,7 @@ export const ADMIN_COMPANY_PAGE = {
 			name: 'inquiryEmail',
 			label: 'E-mail pre dopyty',
 			type: 'email',
-			hint: 'Sem chodia dopyty z kontaktného formulára. Na webe sa nezobrazuje.'
+			hint: 'Sem chodia dopyty z formulára.'
 		},
 		{ name: 'companyId', label: 'IČO', hint: 'Zatiaľ sa na webe nezobrazuje.' },
 		{
@@ -279,7 +285,7 @@ export const ADMIN_BACKUP_PAGE = {
 	fileHref: `${ADMIN_ROUTES.backup}/subor`,
 	download: {
 		heading: 'Stiahnuť zálohu',
-		lead: 'Jeden ZIP súbor so všetkým, čo ste na webe zadali, vrátane fotiek. Odporúčame ho stiahnuť pred väčšími zmenami a občas aj bez nich.',
+		lead: 'Jeden ZIP so všetkým vrátane fotiek. Stiahnite ho pred väčšími zmenami.',
 		button: 'Stiahnuť zálohu',
 		contentsHeading: 'Čo záloha obsahuje',
 		contents: [
@@ -288,12 +294,11 @@ export const ADMIN_BACKUP_PAGE = {
 			'firemné údaje a kontakty',
 			'galéria vrátane všetkých fotiek, loga a hlavnej fotky'
 		],
-		photosNote:
-			'Súbor môže mať niekoľko stoviek MB podľa počtu fotiek (300 až 500 fotiek je zhruba 150 až 350 MB), sťahovanie preto môže chvíľu trvať.'
+		photosNote: 'Môže mať stovky MB (500 fotiek je asi 350 MB), sťahovanie chvíľu trvá.'
 	},
 	restore: {
 		heading: 'Ako zálohu obnoviť',
-		lead: 'Obnovu robí správca servera, nerobí sa v administrácii. Nahradí sa tým všetko, čo je na webe teraz.',
+		lead: 'Robí správca servera, nie administrácia. Nahradí sa všetko, čo je na webe teraz.',
 		steps: [
 			'V Coolify zastavte aplikáciu.',
 			'Rozbaľte stiahnutý ZIP do volume /data: súbor bks.db a zložku uploads/ dajte na miesto pôvodných (tie si predtým odložte bokom).',

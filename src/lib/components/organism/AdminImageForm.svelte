@@ -1,23 +1,26 @@
 <!--
-	Upload form of one image on the Vzhľad page: preview of the current image (or a note that the
-	default is used), a file input, the error of the last upload and the save button. Without JS
-	it is a plain multipart form; with JS the file input is cleared after a successful upload.
+	Upload form of one image on the Vzhľad page, as one compact row: small preview of the current
+	image (with a note while the default is used) next to a file picker and the save button. Without
+	JS it is a plain multipart form; with JS the file input is cleared after a successful upload.
 -->
 <script lang="ts">
+	import type { Component } from 'svelte';
 	import { enhance } from '$app/forms';
+	import { ImagePlus } from '@lucide/svelte';
 	import { ADMIN_APPEARANCE_PAGE as P } from '$lib/content/admin';
 	import type { AdminFormAnswer } from '$lib/utils/adminForm';
 	import { saveStatus } from '$lib/utils/saveStatus.svelte';
 	import { cn } from '$lib/utils';
 	import AdminPanel from '$lib/components/atoms/AdminPanel.svelte';
+	import FilePicker from '$lib/components/atoms/FilePicker.svelte';
 	import SaveButton from '$lib/components/atoms/SaveButton.svelte';
-	import { FIELD_INPUT_CLASS } from '$lib/components/atoms/field';
 
 	type Props = {
 		/** Name of the form action (`?/<action>`) and key of the form in the page. */
 		action: string;
 		heading: string;
 		lead: string;
+		icon: Component<{ class?: string; 'aria-hidden'?: 'true' }>;
 		previewAlt: string;
 		/** Current image, `null` while the default is used. */
 		current: { src: string; srcset?: string } | null;
@@ -28,54 +31,61 @@
 		answer: AdminFormAnswer | null | undefined;
 	};
 
-	let { action, heading, lead, previewAlt, current, fallbackSrc, previewClass, answer }: Props =
-		$props();
+	let {
+		action,
+		heading,
+		lead,
+		icon,
+		previewAlt,
+		current,
+		fallbackSrc,
+		previewClass,
+		answer
+	}: Props = $props();
 
 	const save = saveStatus();
 	const error = $derived(answer?.form === action ? answer.errors?.file : undefined);
-	const inputId = $derived(`${action}-file`);
-	const errorId = $derived(`${action}-error`);
 </script>
 
-<AdminPanel {heading} {lead}>
-	<img
-		src={current?.src ?? fallbackSrc}
-		srcset={current?.srcset}
-		sizes="320px"
-		alt={previewAlt}
-		class={cn('max-w-full rounded-xl border border-border bg-card object-contain', previewClass)}
-	/>
-	{#if !current}
-		<p class="mt-2 text-sm text-muted-foreground">{P.defaultNote}</p>
-	{/if}
+<AdminPanel {heading} {lead} {icon}>
+	<div class="flex flex-col gap-4 sm:flex-row sm:items-center">
+		<figure class="m-0 shrink-0">
+			<img
+				src={current?.src ?? fallbackSrc}
+				srcset={current?.srcset}
+				sizes="160px"
+				alt={previewAlt}
+				class={cn(
+					'max-w-full rounded-lg border border-border bg-card object-contain',
+					previewClass
+				)}
+			/>
+			{#if !current}
+				<figcaption class="mt-1 text-xs text-muted-foreground">{P.defaultNote}</figcaption>
+			{/if}
+		</figure>
 
-	<form
-		method="POST"
-		action="?/{action}"
-		enctype="multipart/form-data"
-		data-save-key={action}
-		data-reset-on-save
-		use:enhance={save.submit}
-		class="mt-6"
-	>
-		<label class="block text-base font-medium" for={inputId}>{P.fileLabel}</label>
-		<p class="mt-1 text-sm text-muted-foreground">{P.fileHint}</p>
-		<input
-			id={inputId}
-			type="file"
-			name="file"
-			accept="image/jpeg,image/png,image/webp,image/avif,image/heic,image/heif"
-			required
-			aria-invalid={error ? 'true' : undefined}
-			aria-describedby={error ? errorId : undefined}
-			class={cn(
-				FIELD_INPUT_CLASS,
-				'cursor-pointer py-2.5 file:mr-4 file:cursor-pointer file:rounded-full file:border-0 file:bg-secondary file:px-4 file:py-1.5 file:text-sm file:font-medium file:text-secondary-foreground'
-			)}
-		/>
-		{#if error}
-			<p id={errorId} role="alert" class="mt-2 text-sm text-destructive">{error}</p>
-		{/if}
-		<SaveButton status={save.statusOf(action, answer)} class="mt-4" />
-	</form>
+		<form
+			method="POST"
+			action="?/{action}"
+			enctype="multipart/form-data"
+			data-save-key={action}
+			data-reset-on-save
+			use:enhance={save.submit}
+			class="flex min-w-0 flex-1 flex-col gap-3 sm:flex-row sm:items-start"
+		>
+			<FilePicker
+				id="{action}-file"
+				name="file"
+				label={P.replace}
+				hint={P.fileHint}
+				accept="image/jpeg,image/png,image/webp,image/avif,image/heic,image/heif"
+				icon={ImagePlus}
+				required
+				{error}
+				class="min-w-0 flex-1"
+			/>
+			<SaveButton status={save.statusOf(action, answer)} class="sm:min-h-[4.25rem]" />
+		</form>
+	</div>
 </AdminPanel>

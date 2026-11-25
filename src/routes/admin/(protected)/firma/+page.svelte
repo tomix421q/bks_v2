@@ -14,7 +14,7 @@
 	const company = $derived(formState(form, FORM_KEYS.company, data.company));
 </script>
 
-<AdminSection title={ADMIN_SECTIONS.company.title}>
+<AdminSection title={ADMIN_SECTIONS.company.title} icon={ADMIN_SECTIONS.company.icon}>
 	<AdminPanel heading={ADMIN_SECTIONS.company.title} lead={P.lead}>
 		<form
 			method="POST"
@@ -23,7 +23,7 @@
 			use:enhance={save.submit}
 		>
 			<AdminFields idPrefix="company" fields={P.fields} {...company} />
-			<SaveButton status={save.statusOf(FORM_KEYS.company, form)} class="mt-6" />
+			<SaveButton status={save.statusOf(FORM_KEYS.company, form)} class="mt-4" />
 		</form>
 	</AdminPanel>
 </AdminSection>
