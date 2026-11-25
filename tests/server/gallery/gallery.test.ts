@@ -3,14 +3,20 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Db } from '$lib/server/db/types';
 import { createTestDb } from '$lib/server/testing/test-db';
 import { createMemoryStorage, type MemoryStorage } from '$lib/server/storage/memory';
+import { photo as photoTable } from '$lib/server/db/schema';
 import {
+	CAPTION_MAX_LENGTH,
+	HOME_PHOTO_COUNT,
 	MAX_PAGE,
 	addPhoto,
 	addPhotos,
 	deletePhoto,
+	homePhotos,
 	listPhotos,
 	listPhotosThrough,
-	parsePage
+	parsePage,
+	setPinned,
+	updateCaption
 } from '$lib/server/gallery';
 
 const jpeg = async (width = 3000) =>
@@ -160,5 +166,141 @@ describe('listPhotos', () => {
 		expect(upTo.photos.map((p) => p.width)).toEqual([140, 130, 120, 110]);
 		expect(upTo.hasMore).toBe(true);
 		expect(upTo.page).toBe(2);
+	});
+});
+
+/** Inserts `count` photos, the first one oldest (`createdAt` is 1 s apart, so the order is exact). */
+async function seed(count: number) {
+	const ids: number[] = [];
+	for (let i = 0; i < count; i++) {
+		const row = await db
+			.insert(photoTable)
+			.values({
+				storageKey: `k${i}`,
+				width: 1000 + i,
+				height: 700,
+				createdAt: new Date(1_700_000_000_000 + i * 1000)
+			})
+			.returning({ id: photoTable.id })
+			.get();
+		ids.push(row.id);
+	}
+	return ids;
+}
+
+const idsOf = (photos: { id: number }[]) => photos.map((p) => p.id);
+
+describe('homePhotos', () => {
+	it('is empty for an empty gallery', async () => {
+		expect(await homePhotos(db, storage)).toEqual([]);
+	});
+
+	it('returns every photo when there are fewer than 8', async () => {
+		const ids = await seed(3);
+		expect(idsOf(await homePhotos(db, storage))).toEqual([...ids].reverse());
+	});
+
+	it('shows the 8 newest photos when nothing is pinned', async () => {
+		const ids = await seed(10);
+		expect(HOME_PHOTO_COUNT).toBe(8);
+		expect(idsOf(await homePhotos(db, storage))).toEqual(ids.slice(2).reverse());
+	});
+
+	it('returns at most 8 photos in the gallery order', async () => {
+		const ids = await seed(12);
+		await setPinned(db, ids[0], true);
+		const home = idsOf(await homePhotos(db, storage));
+		const wall = idsOf((await listPhotos(db, storage, 1, 50)).photos).slice(0, 8);
+		expect(home).toHaveLength(8);
+		expect(home).toEqual(wall);
+	});
+});
+
+describe('setPinned', () => {
+	it('puts a pinned photo first, even when it is the oldest', async () => {
+		const ids = await seed(10);
+		await setPinned(db, ids[0], true);
+		const { photos } = await listPhotos(db, storage, 1);
+		expect(photos[0].id).toBe(ids[0]);
+		expect(photos[0].pinned).toBe(true);
+		expect(idsOf(await homePhotos(db, storage))[0]).toBe(ids[0]);
+	});
+
+	it('orders several pinned photos newest first, before the others', async () => {
+		const ids = await seed(5);
+		await setPinned(db, ids[1], true);
+		await setPinned(db, ids[3], true);
+		expect(idsOf((await listPhotos(db, storage, 1)).photos)).toEqual([
+			ids[3],
+			ids[1],
+			ids[4],
+			ids[2],
+			ids[0]
+		]);
+	});
+
+	it('returns an unpinned photo to its place by upload time', async () => {
+		const ids = await seed(5);
+		const before = idsOf((await listPhotos(db, storage, 1)).photos);
+		await setPinned(db, ids[0], true);
+		await setPinned(db, ids[0], false);
+		expect(idsOf((await listPhotos(db, storage, 1)).photos)).toEqual(before);
+	});
+
+	it('reports an unknown id', async () => {
+		expect(await setPinned(db, 999, true)).toEqual({ ok: false, error: expect.any(String) });
+	});
+});
+
+describe('on home flag', () => {
+	it('marks exactly the first 8 photos of the gallery order', async () => {
+		const ids = await seed(10);
+		await setPinned(db, ids[0], true);
+		const { photos } = await listPhotos(db, storage, 1, 50);
+		expect(photos.filter((p) => p.onHome).map((p) => p.id)).toEqual(
+			idsOf(await homePhotos(db, storage))
+		);
+		expect(photos.filter((p) => p.onHome)).toHaveLength(8);
+	});
+
+	it('counts across batches', async () => {
+		await seed(10);
+		const second = await listPhotos(db, storage, 2, 6);
+		expect(second.photos.map((p) => p.onHome)).toEqual([true, true, false, false]);
+	});
+});
+
+describe('updateCaption', () => {
+	it('stores a trimmed caption that becomes the alt text', async () => {
+		const [id] = await seed(1);
+		expect(await updateCaption(db, id, '  Kúpeľňa v Nitre  ')).toEqual({
+			ok: true,
+			caption: 'Kúpeľňa v Nitre'
+		});
+		const [p] = (await listPhotos(db, storage, 1)).photos;
+		expect(p.caption).toBe('Kúpeľňa v Nitre');
+		expect(p.alt).toBe('Kúpeľňa v Nitre');
+	});
+
+	it('clears the caption on empty text and falls back to the generic alt', async () => {
+		const [id] = await seed(1);
+		await updateCaption(db, id, 'Niečo');
+		expect(await updateCaption(db, id, '   ')).toEqual({ ok: true, caption: null });
+		const [p] = (await listPhotos(db, storage, 1)).photos;
+		expect(p.caption).toBeNull();
+		expect(p.alt).toBe('Obkladačská práca BKS');
+	});
+
+	it('accepts the maximum length and rejects longer text without changing the caption', async () => {
+		const [id] = await seed(1);
+		expect((await updateCaption(db, id, 'a'.repeat(CAPTION_MAX_LENGTH))).ok).toBe(true);
+		const tooLong = await updateCaption(db, id, 'b'.repeat(CAPTION_MAX_LENGTH + 1));
+		expect(tooLong).toEqual({ ok: false, error: expect.any(String) });
+		const [p] = (await listPhotos(db, storage, 1)).photos;
+		expect(p.caption).toBe('a'.repeat(CAPTION_MAX_LENGTH));
+	});
+
+	it('reports an unknown id', async () => {
+		expect(await updateCaption(db, 999, 'x')).toEqual({ ok: false, error: expect.any(String) });
 	});
 });

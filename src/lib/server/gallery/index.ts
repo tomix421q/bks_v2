@@ -28,6 +28,12 @@ const SAVE_FAILED = 'Fotku sa nepodarilo uložiť. Skúste to prosím znova.';
  */
 export const galleryOrder = () => [desc(photo.pinned), desc(photo.createdAt), desc(photo.id)];
 
+/** How many photos of the gallery order the home page shows ("Ukážka práce"). */
+export const HOME_PHOTO_COUNT = 8;
+
+/** Longest caption (it is also the alt text), in characters. */
+export const CAPTION_MAX_LENGTH = 200;
+
 /** A photo as the pages show it: `Photo` for the grid plus what the admin needs. */
 export type GalleryPhoto = Photo & {
 	id: number;
@@ -35,6 +41,8 @@ export type GalleryPhoto = Photo & {
 	thumb: string;
 	caption: string | null;
 	pinned: boolean;
+	/** Among the first `HOME_PHOTO_COUNT` photos of the gallery order, so shown on the home page. */
+	onHome: boolean;
 	width: number;
 	height: number;
 	srcset: string;
@@ -45,7 +53,11 @@ export type GalleryPage = { photos: GalleryPhoto[]; hasMore: boolean; page: numb
 
 export type AddResult = { ok: true; id: number } | { ok: false; error: string };
 
-const toGalleryPhoto = (storage: Storage, row: typeof photo.$inferSelect): GalleryPhoto => {
+const toGalleryPhoto = (
+	storage: Storage,
+	row: typeof photo.$inferSelect,
+	position: number
+): GalleryPhoto => {
 	const caption = row.caption?.trim() || null;
 	return {
 		...imageSources(storage, GALLERY_PRESET, row.storageKey, row.width),
@@ -55,6 +67,7 @@ const toGalleryPhoto = (storage: Storage, row: typeof photo.$inferSelect): Galle
 		sizes: GALLERY_TEXT.sizes,
 		caption,
 		pinned: row.pinned,
+		onHome: position < HOME_PHOTO_COUNT,
 		title: caption ?? '',
 		alt: caption ?? GALLERY_TEXT.fallbackAlt
 	};
@@ -69,7 +82,7 @@ async function read(db: Db, storage: Storage, offset: number, limit: number, pag
 		.limit(limit + 1)
 		.offset(offset);
 	return {
-		photos: rows.slice(0, limit).map((row) => toGalleryPhoto(storage, row)),
+		photos: rows.slice(0, limit).map((row, i) => toGalleryPhoto(storage, row, offset + i)),
 		hasMore: rows.length > limit,
 		page
 	} satisfies GalleryPage;
@@ -78,6 +91,10 @@ async function read(db: Db, storage: Storage, offset: number, limit: number, pag
 /** One batch of the gallery (`page` starts at 1). */
 export const listPhotos = (db: Db, storage: Storage, page: number, pageSize = GALLERY_PAGE_SIZE) =>
 	read(db, storage, (page - 1) * pageSize, pageSize, page);
+
+/** The photos of the home page preview: the first `HOME_PHOTO_COUNT` of the gallery order. */
+export const homePhotos = async (db: Db, storage: Storage) =>
+	(await read(db, storage, 0, HOME_PHOTO_COUNT, 1)).photos;
 
 /** Everything from the first batch up to `page`, for the no-JS "show more" link. */
 export const listPhotosThrough = (
@@ -117,6 +134,35 @@ export async function addPhotos(db: Db, storage: Storage, files: Uint8Array[]) {
 	const results: AddResult[] = [];
 	for (const bytes of files) results.push(await addPhoto(db, storage, bytes));
 	return results;
+}
+
+export type CaptionResult = { ok: true; caption: string | null } | { ok: false; error: string };
+
+/** Saves the caption (trimmed; empty clears it). Too long text is rejected, never cut. */
+export async function updateCaption(db: Db, id: number, text: string): Promise<CaptionResult> {
+	const caption = text.trim() || null;
+	if (caption && caption.length > CAPTION_MAX_LENGTH)
+		return { ok: false, error: GALLERY_TEXT.captionTooLong(CAPTION_MAX_LENGTH) };
+	const row = await db
+		.update(photo)
+		.set({ caption })
+		.where(eq(photo.id, id))
+		.returning({ id: photo.id })
+		.get();
+	return row ? { ok: true, caption } : { ok: false, error: GALLERY_TEXT.photoNotFound };
+}
+
+export type PinResult = { ok: true } | { ok: false; error: string };
+
+/** Pins or unpins a photo; an unpinned photo goes back to its place by upload time. */
+export async function setPinned(db: Db, id: number, pinned: boolean): Promise<PinResult> {
+	const row = await db
+		.update(photo)
+		.set({ pinned })
+		.where(eq(photo.id, id))
+		.returning({ id: photo.id })
+		.get();
+	return row ? { ok: true } : { ok: false, error: GALLERY_TEXT.photoNotFound };
 }
 
 /**
