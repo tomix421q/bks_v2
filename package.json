@@ -13,6 +13,7 @@
 		"@tailwindcss/typography": "^0.5.19",
 		"@tailwindcss/vite": "^4.3.0",
 		"@types/node": "^22",
+		"@types/sanitize-html": "^2.16.2",
 		"bits-ui": "^2.18.0",
 		"cn": "^0.3.0",
 		"drizzle-kit": "^0.31.10",
@@ -54,7 +55,11 @@
 	},
 	"type": "module",
 	"dependencies": {
+		"@tiptap/core": "^3.35.0",
+		"@tiptap/pm": "^3.35.0",
+		"@tiptap/starter-kit": "^3.35.0",
 		"motion": "^14.14.0",
+		"sanitize-html": "^2.18.2",
 		"sharp": "^0.35.5"
 	}
 }
