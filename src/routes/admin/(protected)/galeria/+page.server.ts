@@ -2,7 +2,16 @@ import { fail } from '@sveltejs/kit';
 import { ADMIN_GALLERY_PAGE as P } from '$lib/content/admin';
 import { requireAdmin } from '$lib/server/auth';
 import { db } from '$lib/server/db';
-import { addPhotos, deletePhoto, listPhotosThrough, parsePage } from '$lib/server/gallery';
+import { formAnswer } from '$lib/server/admin-form';
+import {
+	addPhotos,
+	deletePhoto,
+	listPhotosThrough,
+	parsePage,
+	setPinned,
+	updateCaption
+} from '$lib/server/gallery';
+import { FORM_KEYS } from '$lib/utils/adminForm';
 import { getStorage } from '$lib/server/storage';
 import type { Actions, PageServerLoad } from './$types';
 
@@ -52,5 +61,32 @@ export const actions = {
 			return fail(400, { form: 'delete', error: P.uploadFailed });
 		await deletePhoto(db, getStorage(), id);
 		return { form: 'delete', deleted: true };
+	},
+
+	/** Saves the caption of one photo (it is also the photo's alt text). */
+	caption: async ({ locals, request }) => {
+		requireAdmin(locals);
+		const data = await request.formData();
+		const id = Number(data.get('id'));
+		if (!Number.isInteger(id) || id < 1) return fail(400, { form: 'caption', error: P.photoGone });
+		const text = String(data.get('caption') ?? '');
+		const result = await updateCaption(db, id, text);
+		return formAnswer(
+			FORM_KEYS.photo(id),
+			result.ok
+				? { ok: true }
+				: { ok: false, errors: { caption: result.error }, values: { caption: text } }
+		);
+	},
+
+	/** Pins (`pinned=true`) or unpins (`pinned=false`) one photo. */
+	pin: async ({ locals, request }) => {
+		requireAdmin(locals);
+		const data = await request.formData();
+		const id = Number(data.get('id'));
+		if (!Number.isInteger(id) || id < 1) return fail(400, { form: 'pin', error: P.photoGone });
+		const result = await setPinned(db, id, data.get('pinned') === 'true');
+		if (!result.ok) return fail(404, { form: 'pin', error: result.error });
+		return { form: 'pin', saved: true };
 	}
 } satisfies Actions;

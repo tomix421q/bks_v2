@@ -89,4 +89,65 @@ describe('Galéria admin page', () => {
 		expect((await listPhotos(holder.db, storage, 1)).photos).toEqual([]);
 		expect(storage.keys()).toEqual([]);
 	});
+
+	describe('caption and pin', () => {
+		const firstPhoto = async () => (await listPhotos(holder.db, storage, 1)).photos[0];
+
+		beforeEach(async () => {
+			await page.actions.upload(event(true, { files: await jpeg() }));
+		});
+
+		it('answers 404 without a session', async () => {
+			const { id } = await firstPhoto();
+			await expect(
+				page.actions.caption(event(false, { id: String(id), caption: 'x' }))
+			).rejects.toMatchObject({ status: 404 });
+			await expect(
+				page.actions.pin(event(false, { id: String(id), pinned: 'true' }))
+			).rejects.toMatchObject({ status: 404 });
+			expect((await firstPhoto()).caption).toBeNull();
+			expect((await firstPhoto()).pinned).toBe(false);
+		});
+
+		it('saves a caption and answers for its own form', async () => {
+			const { id } = await firstPhoto();
+			const answer = await page.actions.caption(
+				event(true, { id: String(id), caption: ' Kúpeľňa ' })
+			);
+			expect(answer).toMatchObject({ form: `photo:${id}`, saved: true });
+			expect((await firstPhoto()).caption).toBe('Kúpeľňa');
+		});
+
+		it('rejects a too long caption with the typed text kept', async () => {
+			const { id } = await firstPhoto();
+			const long = 'x'.repeat(201);
+			const answer = await page.actions.caption(event(true, { id: String(id), caption: long }));
+			expect(answer).toMatchObject({
+				status: 400,
+				data: {
+					form: `photo:${id}`,
+					errors: { caption: expect.any(String) },
+					values: { caption: long }
+				}
+			});
+			expect((await firstPhoto()).caption).toBeNull();
+		});
+
+		it('rejects a bad id', async () => {
+			await expect(
+				page.actions.caption(event(true, { id: 'x', caption: 'a' }))
+			).resolves.toMatchObject({ status: 400 });
+			await expect(
+				page.actions.pin(event(true, { id: '0', pinned: 'true' }))
+			).resolves.toMatchObject({ status: 400 });
+		});
+
+		it('pins and unpins', async () => {
+			const { id } = await firstPhoto();
+			await page.actions.pin(event(true, { id: String(id), pinned: 'true' }));
+			expect((await firstPhoto()).pinned).toBe(true);
+			await page.actions.pin(event(true, { id: String(id), pinned: 'false' }));
+			expect((await firstPhoto()).pinned).toBe(false);
+		});
+	});
 });

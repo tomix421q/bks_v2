@@ -229,7 +229,18 @@ export const ADMIN_GALLERY_PAGE = {
 	photoAlt: (n: number) => `Fotka ${n}`,
 	delete: 'Zmazať',
 	deleteConfirm: 'Naozaj zmazať? Fotka zmizne z webu aj z úložiska.',
-	deleteConfirmYes: 'Áno, zmazať'
+	deleteConfirmYes: 'Áno, zmazať',
+	photoGone: 'Táto fotka už v galérii nie je. Obnovte stránku.',
+	caption: {
+		label: 'Popis fotky',
+		hint: 'Zobrazí sa pod fotkou na webe a číta ho aj čítačka obrazovky. Napr. „Kúpeľňa, Nitra“.',
+		placeholder: 'Bez popisu'
+	},
+	pin: 'Pripnúť',
+	unpin: 'Odopnúť',
+	badgePinned: 'Pripnutá',
+	badgeOnHome: 'Na úvode',
+	pinnedHint: 'Pripnuté fotky sú v galérii prvé, ostatné idú od najnovšej. Na úvode je prvých 8.'
 };
 
 /** Page „Kontakt a firma“. */

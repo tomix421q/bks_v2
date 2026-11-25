@@ -7,6 +7,8 @@ export const FORM_KEYS = {
 	company: 'company',
 	logo: 'logo',
 	hero: 'hero',
+	/** Caption form of one gallery photo. */
+	photo: (id: number) => `photo:${id}`,
 	add: (kind: AdminListKind) => `${kind}:new`,
 	item: (kind: AdminListKind, id: number) => `${kind}:${id}`,
 	/** Move and delete: they change the whole list, not one form. */

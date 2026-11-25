@@ -117,7 +117,9 @@ export const GALLERY_TEXT = {
 	more: 'Zobraziť ďalšie',
 	moreLabel: 'Ďalšie fotky',
 	empty: 'Fotky práve dopĺňame.',
-	emptyContact: 'Napíšte nám'
+	emptyContact: 'Napíšte nám',
+	captionTooLong: (max: number) => `Popis môže mať najviac ${max} znakov.`,
+	photoNotFound: 'Táto fotka už v galérii nie je. Obnovte stránku.'
 };
 
 export const PHOTOS: Photo[] = [

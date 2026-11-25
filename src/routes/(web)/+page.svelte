@@ -27,7 +27,6 @@
 			: PHOTOS[0]
 	);
 	const collage = $derived([heroPhoto, PHOTOS[2], PHOTOS[1], PHOTOS[3]]);
-	const workPreview = PHOTOS.slice(0, 6);
 </script>
 
 <svelte:head>
@@ -58,14 +57,16 @@
 	<ServiceList services={data.content.services} />
 </section>
 
-<section class="page-container mt-section-lg">
-	<SectionHeader title={P.workHeading} lead={P.workLead} class="mb-stack">
-		{#snippet actions()}
-			<Button href={ROUTES.gallery} variant="glass" arrow>{UI_TEXT.cta.galleryAll}</Button>
-		{/snippet}
-	</SectionHeader>
-	<WorkGrid photos={workPreview} href={ROUTES.gallery} />
-</section>
+{#if data.workPreview.length}
+	<section class="page-container mt-section-lg">
+		<SectionHeader title={P.workHeading} lead={P.workLead} class="mb-stack">
+			{#snippet actions()}
+				<Button href={ROUTES.gallery} variant="glass" arrow>{UI_TEXT.cta.galleryAll}</Button>
+			{/snippet}
+		</SectionHeader>
+		<WorkGrid photos={data.workPreview} href={ROUTES.gallery} />
+	</section>
+{/if}
 
 <section class="page-container mt-section-lg pb-section-lg">
 	<SectionHeader eyebrow={P.whyLabel} title={PAGES.about.heading} size="statement" />
