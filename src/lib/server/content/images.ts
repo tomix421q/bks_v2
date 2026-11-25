@@ -1,4 +1,5 @@
 import { eq } from 'drizzle-orm';
+import { SAVE_FAILED } from '$lib/content/errors';
 import type { Appearance } from '$lib/content/site';
 import type { Db } from '$lib/server/db/types';
 import { siteSettings } from '$lib/server/db/schema';
@@ -14,8 +15,6 @@ import {
 import type { Storage } from '$lib/server/storage/types';
 import type { SaveResult } from './write';
 import { SETTINGS_ID } from './settings';
-
-const SAVE_FAILED = 'Fotku sa nepodarilo uložiť. Skúste to prosím znova.';
 
 /** Logo and hero photo as the pages show them; `null` means "not uploaded, use the default". */
 export async function getAppearance(db: Db, storage: Storage): Promise<Appearance> {

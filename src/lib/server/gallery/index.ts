@@ -1,4 +1,5 @@
 import { desc, eq } from 'drizzle-orm';
+import { SAVE_FAILED } from '$lib/content/errors';
 import { GALLERY_TEXT, type Photo } from '$lib/content/site';
 import type { Db } from '$lib/server/db/types';
 import { photo } from '$lib/server/db/schema';
@@ -22,8 +23,6 @@ export function parsePage(value: string | null): number {
 	if (!value || !/^\d+$/.test(value)) return 1;
 	return Math.min(Math.max(Number(value), 1), MAX_PAGE);
 }
-
-const SAVE_FAILED = 'Fotku sa nepodarilo uložiť. Skúste to prosím znova.';
 
 /**
  * The gallery order, defined once: pinned photos first, then newest first. Ties (same

@@ -23,7 +23,7 @@ export function getStorage(): Storage {
 /** The file storage, or `null` when R2 runs (the `/uploads` route then answers 404). */
 export function getFsStorage(): FsStorage | null {
 	const storage = getStorage();
-	return 'read' in storage ? (storage as FsStorage) : null;
+	return 'open' in storage ? (storage as FsStorage) : null;
 }
 
 function createStorage(): Storage {
