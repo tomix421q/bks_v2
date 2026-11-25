@@ -16,6 +16,14 @@ export const HERO_PRESET = {
 	webp: { quality: 82 }
 } as const satisfies ImagePreset;
 
+/** Gallery wall: 400 px thumbnails (also the admin grid), 1200 px cards, 2000 px for the lightbox. */
+export const GALLERY_PRESET = {
+	folder: 'gallery',
+	widths: [400, 1200, 2000],
+	sizedKeys: true,
+	webp: { quality: 80 }
+} as const satisfies ImagePreset;
+
 /** Logos keep their transparency and sharp edges, so they are stored lossless. */
 export const LOGO_PRESET = {
 	folder: 'logo',

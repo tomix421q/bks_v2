@@ -12,7 +12,12 @@
 	import { reveal } from '$lib/attachments/reveal';
 	import WorkCard from '$lib/components/atoms/WorkCard.svelte';
 
-	let { photos, href }: { photos: Photo[]; href?: string } = $props();
+	/** `eagerCount`: how many of the first photos load at once (the rest is lazy). */
+	let {
+		photos,
+		href,
+		eagerCount = 0
+	}: { photos: Photo[]; href?: string; eagerCount?: number } = $props();
 
 	let compact = $state(false);
 	// The toggle only works with JS, so it is rendered after hydration.
@@ -86,6 +91,8 @@
 >
 	{#each photos as photo, i (photo.src)}
 		<!-- Stagger by column so each row comes in left to right. -->
-		<li {@attach reveal((i % 3) * 80)}><WorkCard {photo} {href} {compact} /></li>
+		<li {@attach reveal((i % 3) * 80)}>
+			<WorkCard {photo} {href} {compact} eager={i < eagerCount} />
+		</li>
 	{/each}
 </ul>

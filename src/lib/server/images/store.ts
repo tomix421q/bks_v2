@@ -68,19 +68,23 @@ export function imageUrl(storage: Storage, preset: ImagePreset, baseKey: string)
 	return storage.publicUrl(variantKey(preset, baseKey, preset.widths[0]));
 }
 
-/** `src` (the largest variant) and `srcset` of a sized image, derived like the upload did. */
+/**
+ * `src` (the largest variant), `thumb` (the smallest one) and `srcset` of a sized image,
+ * derived like the upload did.
+ */
 export function imageSources(
 	storage: Storage,
 	preset: ImagePreset,
 	baseKey: string,
 	originalWidth: number
-): { src: string; srcset: string } {
+): { src: string; thumb: string; srcset: string } {
 	const variants = variantKeys(preset, baseKey, originalWidth).map(({ width, key }) => ({
 		width,
 		url: storage.publicUrl(key)
 	}));
 	return {
 		src: variants.at(-1)!.url,
+		thumb: variants[0].url,
 		srcset: variants.map((v) => `${v.url} ${v.width}w`).join(', ')
 	};
 }

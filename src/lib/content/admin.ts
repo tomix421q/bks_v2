@@ -203,6 +203,35 @@ export const ADMIN_APPEARANCE_PAGE = {
 	}
 };
 
+/** Page „Galéria“ (upload and delete; caption and pinning come with ticket 08). */
+export const ADMIN_GALLERY_PAGE = {
+	uploadHeading: 'Pridať fotky',
+	uploadLead:
+		'Vyberte jednu alebo viac fotiek, aj priamo z mobilu. Nahrané fotky sa hneď zobrazia na webe.',
+	fileLabel: 'Vybrať fotky',
+	fileHint: 'JPEG, PNG, WebP alebo HEIC, každá najviac 15 MB. Fotky sa samy otočia a zmenšia.',
+	submit: 'Nahrať fotky',
+	uploading: 'Nahrávam…',
+	missingFiles: 'Vyberte aspoň jednu fotku.',
+	uploadFailed: 'Nahratie sa nepodarilo. Skúste to prosím znova.',
+	progressLabel: 'Priebeh nahrávania',
+	status: {
+		waiting: 'Čaká',
+		uploading: 'Nahráva sa',
+		done: 'Hotovo',
+		error: 'Chyba'
+	},
+	summary: (done: number, failed: number) =>
+		failed ? `Nahrané: ${done}. Nepodarilo sa: ${failed}.` : `Nahrané: ${done}. Fotky sú na webe.`,
+	listHeading: 'Fotky v galérii',
+	empty: 'Galéria je zatiaľ prázdna. Nahrajte prvé fotky vyššie.',
+	more: 'Zobraziť ďalšie',
+	photoAlt: (n: number) => `Fotka ${n}`,
+	delete: 'Zmazať',
+	deleteConfirm: 'Naozaj zmazať? Fotka zmizne z webu aj z úložiska.',
+	deleteConfirmYes: 'Áno, zmazať'
+};
+
 /** Page „Kontakt a firma“. */
 export const ADMIN_COMPANY_PAGE = {
 	lead: 'Údaje, ktoré návštevník vidí v pätičke a na stránke Kontakt. Prázdne pole sa na webe nezobrazí.',

@@ -108,6 +108,18 @@ export const UI_TEXT = {
 	siteTitleSuffix: 'BKS Obkladačské práce'
 };
 
+/** Texts of the public gallery wall (photos from the DB). */
+export const GALLERY_TEXT = {
+	/** Alt of a photo the owner did not describe. */
+	fallbackAlt: 'Obkladačská práca BKS',
+	/** `sizes` of the wall: 3 columns from `md`, 2 from `sm`, 1 (or 2 compact) on a phone. */
+	sizes: '(min-width: 768px) 33vw, (min-width: 640px) 50vw, 100vw',
+	more: 'Zobraziť ďalšie',
+	moreLabel: 'Ďalšie fotky',
+	empty: 'Fotky práve dopĺňame.',
+	emptyContact: 'Napíšte nám'
+};
+
 export const PHOTOS: Photo[] = [
 	{
 		src: '/koncept/17.jpg',

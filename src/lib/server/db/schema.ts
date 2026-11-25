@@ -1,4 +1,4 @@
-import { integer, sqliteTable, text } from 'drizzle-orm/sqlite-core';
+import { index, integer, sqliteTable, text } from 'drizzle-orm/sqlite-core';
 
 // Single row (id = 1) with everything the owner edits except the gallery and the ordered lists.
 // Empty or null text means "not filled in": the content module falls back to defaults.
@@ -36,6 +36,25 @@ export const service = sqliteTable('service', {
 	spec: text('spec').notNull().default(''),
 	order: integer('order').notNull()
 });
+
+// One gallery photo. `storageKey` is the base key of the stored variants (see images/store.ts),
+// `width`/`height` the size of the original after the EXIF rotation. The index serves the
+// gallery order (pinned first, then newest).
+export const photo = sqliteTable(
+	'photo',
+	{
+		id: integer('id').primaryKey({ autoIncrement: true }),
+		storageKey: text('storage_key').notNull(),
+		width: integer('width').notNull(),
+		height: integer('height').notNull(),
+		caption: text('caption'),
+		pinned: integer('pinned', { mode: 'boolean' }).notNull().default(false),
+		createdAt: integer('created_at', { mode: 'timestamp_ms' })
+			.notNull()
+			.$defaultFn(() => new Date())
+	},
+	(t) => [index('photo_pinned_created_at_idx').on(t.pinned, t.createdAt)]
+);
 
 export const extraService = sqliteTable('extra_service', {
 	id: integer('id').primaryKey({ autoIncrement: true }),
