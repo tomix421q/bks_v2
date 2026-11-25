@@ -8,18 +8,24 @@
 		lead,
 		icon: Icon,
 		class: className,
+		actions,
 		children
 	}: {
 		heading: string;
 		lead?: string;
 		icon?: Component<{ class?: string; 'aria-hidden'?: 'true' }>;
 		class?: string;
+		/** Small controls on the right of the heading (e.g. a mode toggle). */
+		actions?: Snippet;
 		children: Snippet;
 	} = $props();
 </script>
 
 <section class={cn('rounded-md border border-border bg-surface p-4 sm:p-5', className)}>
 	<div class="flex items-start gap-3">
+		{#if actions}
+			<div class="order-last ml-auto shrink-0">{@render actions()}</div>
+		{/if}
 		{#if Icon}
 			<span
 				class="flex size-9 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary"

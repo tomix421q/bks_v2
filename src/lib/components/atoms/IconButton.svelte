@@ -44,15 +44,17 @@
 					!overlay && 'border border-primary'
 				)
 			: overlay
-				? // Over a photo: a light, half-transparent white blur, no border, sheen or shadow.
-					'bg-background/60 text-foreground backdrop-blur-sm hover:bg-background/80'
+				? // Over a photo: a light, half-transparent blur, no border, sheen or shadow;
+					// the destructive one is faintly red so it is never mistaken for the others.
+					tone === 'danger'
+					? 'bg-destructive/35 text-primary-foreground backdrop-blur-sm hover:bg-destructive/70'
+					: 'bg-background/60 text-foreground backdrop-blur-sm hover:bg-background/80'
 				: // Shared glass recipe on light surfaces.
-					'glass text-foreground hover:[--glass-current:var(--glass-fill-hover)] hover:glass-lifted',
-		tone === 'danger' &&
-			!active &&
-			(overlay
-				? 'hover:bg-destructive hover:text-primary-foreground'
-				: 'hover:border-destructive hover:text-primary-foreground hover:[--glass-current:var(--destructive)]'),
+					cn(
+						'glass text-foreground hover:[--glass-current:var(--glass-fill-hover)] hover:glass-lifted',
+						tone === 'danger' &&
+							'hover:text-primary-foreground hover:[--glass-current:var(--destructive)]'
+					),
 		className
 	)}
 >

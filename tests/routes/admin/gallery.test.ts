@@ -92,6 +92,25 @@ describe('Galéria admin page', () => {
 		expect(storage.keys()).toEqual([]);
 	});
 
+	it('deletes several selected photos at once and keeps the rest', async () => {
+		await page.actions.upload(event(true, { files: [await jpeg('a.jpg'), await jpeg('b.jpg')] }));
+		await page.actions.upload(event(true, { files: await jpeg('c.jpg') }));
+		const [keep, ...remove] = (await listPhotos(holder.db, storage, 1)).photos;
+
+		const answer = await page.actions.delete(event(true, { id: remove.map((p) => String(p.id)) }));
+
+		expect(answer).toMatchObject({ form: 'delete', deleted: 2 });
+		const left = (await listPhotos(holder.db, storage, 1)).photos;
+		expect(left.map((p) => p.id)).toEqual([keep.id]);
+	});
+
+	it('rejects a selection with no valid id', async () => {
+		await expect(page.actions.delete(event(true))).resolves.toMatchObject({ status: 400 });
+		await expect(page.actions.delete(event(true, { id: ['x', '0'] }))).resolves.toMatchObject({
+			status: 400
+		});
+	});
+
 	describe('caption and pin', () => {
 		const firstPhoto = async () => (await listPhotos(holder.db, storage, 1)).photos[0];
 

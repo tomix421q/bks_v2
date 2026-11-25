@@ -54,12 +54,17 @@ export const actions = {
 		return { form: 'upload', results };
 	},
 
+	/** Deletes one photo or every selected one (the `id` field repeated); invalid ids are skipped. */
 	delete: async ({ locals, request }) => {
 		requireAdmin(locals);
-		const id = parseId((await request.formData()).get('id'));
-		if (id === null) return fail(400, { form: 'delete', error: P.photoGone });
-		await deletePhoto(db, getStorage(), id);
-		return { form: 'delete', deleted: true };
+		const ids = (await request.formData())
+			.getAll('id')
+			.map(parseId)
+			.filter((id): id is number => id !== null);
+		if (!ids.length) return fail(400, { form: 'delete', error: P.photoGone });
+		const storage = getStorage();
+		for (const id of ids) await deletePhoto(db, storage, id);
+		return { form: 'delete', deleted: ids.length };
 	},
 
 	/** Saves the caption of one photo (it is also the photo's alt text). */
