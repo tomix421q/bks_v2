@@ -1,7 +1,8 @@
 <!--
 	Small round icon-only button for compact admin controls (e.g. on a photo). `label` is required:
 	it is the accessible name and the hover tooltip. `active` shows a pressed state (e.g. pinned),
-	`tone="danger"` a destructive action. Accepts native button attributes such as `popovertarget`.
+	`tone="danger"` a destructive action, `overlay` a smaller, quiet smoked-glass look for buttons
+	placed on a photo. Accepts native button attributes such as `popovertarget`.
 -->
 <script lang="ts">
 	import type { Snippet } from 'svelte';
@@ -12,6 +13,7 @@
 		label: string;
 		active?: boolean;
 		tone?: 'default' | 'danger';
+		overlay?: boolean;
 		children: Snippet;
 	};
 
@@ -19,6 +21,7 @@
 		label,
 		active = false,
 		tone = 'default',
+		overlay = false,
 		type = 'button',
 		class: className,
 		children,
@@ -32,15 +35,24 @@
 	title={label}
 	{...rest}
 	class={cn(
-		'inline-flex size-10 shrink-0 items-center justify-center rounded-full focus-ring',
-		'transition-[background-color,box-shadow,color,scale] duration-200 disabled:pointer-events-none disabled:opacity-60 motion-safe:active:scale-95 [&_svg]:size-[1.125rem]',
-		// Shared glass recipe with the light fill, so the blurred photo shows through the button.
+		'inline-flex shrink-0 items-center justify-center rounded-full focus-ring',
+		'transition-[background-color,border-color,box-shadow,color,scale] duration-200 disabled:pointer-events-none disabled:opacity-60 motion-safe:active:scale-95',
+		overlay ? 'size-8 [&_svg]:size-4' : 'size-10 [&_svg]:size-[1.125rem]',
 		active
-			? 'border border-primary bg-(image:--button-primary) text-primary-foreground shadow-(--button-primary-shadow)'
-			: 'glass text-foreground hover:[--glass-current:var(--glass-fill-hover)] hover:glass-lifted',
+			? cn(
+					'bg-(image:--button-primary) text-primary-foreground',
+					!overlay && 'border border-primary'
+				)
+			: overlay
+				? // Over a photo: just a light blur behind the icon, no border, sheen or shadow.
+					'bg-foreground/10 text-background backdrop-blur-sm hover:bg-foreground/30'
+				: // Shared glass recipe on light surfaces.
+					'glass text-foreground hover:[--glass-current:var(--glass-fill-hover)] hover:glass-lifted',
 		tone === 'danger' &&
 			!active &&
-			'hover:border-destructive hover:text-primary-foreground hover:[--glass-current:var(--destructive)]',
+			(overlay
+				? 'hover:bg-destructive'
+				: 'hover:border-destructive hover:text-primary-foreground hover:[--glass-current:var(--destructive)]'),
 		className
 	)}
 >

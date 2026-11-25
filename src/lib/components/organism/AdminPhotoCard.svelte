@@ -76,8 +76,8 @@
 		</ul>
 	{/if}
 
-	<div class="absolute top-2 right-2 flex flex-col gap-1.5">
-		<IconButton label="{P.editCaption} – {name}" popovertarget={captionId}>
+	<div class="absolute top-2 right-2 flex flex-col gap-1">
+		<IconButton overlay label="{P.editCaption} – {name}" popovertarget={captionId}>
 			<Pencil aria-hidden="true" />
 		</IconButton>
 
@@ -85,6 +85,7 @@
 			<input type="hidden" name="id" value={photo.id} />
 			<input type="hidden" name="pinned" value={photo.pinned ? 'false' : 'true'} />
 			<IconButton
+				overlay
 				type="submit"
 				label="{photo.pinned ? P.unpin : P.pin} – {name}"
 				active={photo.pinned}
@@ -94,7 +95,7 @@
 			</IconButton>
 		</form>
 
-		<IconButton label="{P.delete} – {name}" tone="danger" popovertarget={deleteId}>
+		<IconButton overlay label="{P.delete} – {name}" tone="danger" popovertarget={deleteId}>
 			<Trash2 aria-hidden="true" />
 		</IconButton>
 	</div>
