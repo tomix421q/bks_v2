@@ -4,7 +4,9 @@
 
 **Blocked by:** —
 
-**Status:** ready-for-agent
+**Status:** wontfix
+
+> **2026-12-14:** nahradené smerom Lesk ([špecifikácia](../../dizajn-lesk/spec.md)). Body, ktoré ostávajú v platnosti (Lighthouse, kontrast, steny bez dier), sú v novej špecifikácii.
 
 ### Dávka 1 (hotová 2026-11-24)
 

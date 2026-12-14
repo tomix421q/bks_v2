@@ -1,5 +1,7 @@
 # Dizajnový smer webu BKS · Špecifikácia
 
+> **Nahradené 2026-12-14** pre verejný web smerom **Lesk**: [`.scratch/dizajn-lesk/spec.md`](../dizajn-lesk/spec.md). Tento dokument je história. Pre administráciu platí § M (Mramor), kým sa nerozhodne inak.
+
 > Stav: **schválený smer: Mramor** · 2026-11-24 (§ M má prednosť pred § 0, § 0 pred § 3–6 všade, kde sa líšia)
 > Zjemňuje [hlavnú špecifikáciu](../bks-web/spec.md) v časti dizajn. Nič v nej nerozporuje, iba ju dopĺňa.
 > Pojmy podľa [`GLOSSARY.md`](../../GLOSSARY.md) (galéria, fotka, popis fotky, pripnutá fotka, hlavná fotka, fakt, služba, doplnková služba, dopyt, cenová ponuka, pôsobnosť).
