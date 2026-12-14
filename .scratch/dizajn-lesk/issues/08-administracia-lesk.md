@@ -23,7 +23,7 @@
 - [x] Polia a dialógy (`Popover`, `FormField`, `FilePicker`, `SaveButton`): rovnaký štýl ako verejný formulár, modrý focus, kontrast ≥ 4.5:1, ciele ≥ 44 px.
 - [x] Nadpis stránky administrácie v Bodoni Moda (`h1`), všetko pod ním Manrope. Prihlasovací dialóg a `AdminCorner` bez skla.
 - [ ] `glass` a `Button` varianty `primary` / `glass` ostanú iba tam, kde ich používa verejný web (hlavička a lightbox). Ak ich nikto nepoužíva, navrhnúť na zmazanie (zmaže sa až po súhlase Tomáša).
-- [ ] Kontrast textu a stavov (uložené, chyba, zámok, pripnuté) nameraný v prehliadači.
+- [x] Kontrast textu a stavov (uložené, chyba, zámok, pripnuté) nameraný v prehliadači.
 
 **Kontroly:**
 
@@ -32,5 +32,7 @@
 - Funkčnosť sa nemení: uloženie textu, nahratie fotky, pripnutie, zmazanie, prihlásenie.
 
 ## Comments
+
+**2026-12-14 (agent): kontrast.** Zmeraný v prehliadači na všetkých 8 stránkach administrácie (každý textový prvok proti skutočnému pozadiu). Všetko ≥ 4.5:1 okrem dvoch tokenov: chybový text `--destructive` mal na paneli 4.06:1 a text „uložené“ `--success` 3.9:1. Opravené v `layout.css` (`--destructive` `oklch(0.52 0.2 27)` → 4.6:1, `--success` `oklch(0.46 0.13 150)` → 5.0:1). Tlačidlo `solid` s bielym textom: 5.1 až 6.0:1, červené `danger` 5.25:1, `--muted-foreground` na paneli 5.85:1, modrá na paneli 4.63:1. Ikona zámku `--success` na kameni je ikona (stačí 3:1).
 
 **2026-12-14:** tiket vznikol z rozhodnutia Tomáša zjednotiť vzhľad. Tikety 01, 05 a 06 majú v texte starý scope „administrácia sa nezmení“. Platí tento tiket a § 7a.
