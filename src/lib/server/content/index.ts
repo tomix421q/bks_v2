@@ -81,6 +81,7 @@ export async function getSiteContent(db: Db): Promise<SiteContent> {
 			phone: toPhone(settings?.phone),
 			email: orNull(settings?.email),
 			serviceArea: orDefault(settings?.serviceArea, DEFAULT_TEXTS.serviceArea),
+			address: orNull(settings?.address),
 			facebookUrl: orNull(settings?.facebookUrl),
 			instagramUrl: orNull(settings?.instagramUrl)
 		},

@@ -275,7 +275,7 @@ export const ADMIN_COMPANY_PAGE = {
 			name: 'address',
 			label: 'Adresa',
 			autocomplete: 'street-address',
-			hint: 'Zatiaľ sa na webe nezobrazuje.'
+			hint: 'Ulica, PSČ a mesto. Na webe sa nezobrazuje, vidia ju len vyhľadávače (Google).'
 		},
 		{
 			name: 'serviceArea',

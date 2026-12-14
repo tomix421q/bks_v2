@@ -98,6 +98,7 @@ describe('saveCompany', () => {
 			phone: { display: '+421 905 123 456', href: 'tel:+421905123456' },
 			email: 'info@bks.sk',
 			serviceArea: 'Bratislava, Senec, Pezinok',
+			address: 'Hlavná 1, 900 01 Senec',
 			facebookUrl: 'https://www.facebook.com/bks',
 			instagramUrl: 'https://www.instagram.com/bks'
 		});

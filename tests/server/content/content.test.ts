@@ -29,6 +29,7 @@ describe('getSiteContent', () => {
 			phone: null,
 			email: null,
 			serviceArea: 'Bratislava a okolie',
+			address: null,
 			facebookUrl: null,
 			instagramUrl: null
 		});
@@ -42,6 +43,7 @@ describe('getSiteContent', () => {
 			phone: '+421 905 123 456',
 			email: 'majster@example.sk',
 			serviceArea: 'Bratislava, Senec, Pezinok',
+			address: 'Hlavná 1, 811 01 Bratislava',
 			facebookUrl: 'https://www.facebook.com/bks',
 			instagramUrl: 'https://www.instagram.com/bks'
 		});
@@ -53,6 +55,7 @@ describe('getSiteContent', () => {
 			phone: { display: '+421 905 123 456', href: 'tel:+421905123456' },
 			email: 'majster@example.sk',
 			serviceArea: 'Bratislava, Senec, Pezinok',
+			address: 'Hlavná 1, 811 01 Bratislava',
 			facebookUrl: 'https://www.facebook.com/bks',
 			instagramUrl: 'https://www.instagram.com/bks'
 		});

@@ -75,6 +75,12 @@ export function localBusinessJsonLd(input: {
 		telephone: company.phone?.href.replace(/^tel:/, ''),
 		email: company.email,
 		areaServed: company.serviceArea.trim(),
+		// Google requires an address; without the owner's one the city is the best honest value.
+		address: {
+			'@type': 'PostalAddress',
+			...(company.address ? { streetAddress: company.address } : { addressLocality: 'Bratislava' }),
+			addressCountry: 'SK'
+		},
 		sameAs: sameAs.length ? sameAs : undefined
 	};
 	return Object.fromEntries(

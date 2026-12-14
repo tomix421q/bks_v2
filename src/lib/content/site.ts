@@ -20,6 +20,8 @@ export type CompanyInfo = {
 	phone: { display: string; href: string } | null;
 	email: string | null;
 	serviceArea: string;
+	/** Street and city as the owner typed it; used only in the structured data for search engines. */
+	address: string | null;
 	facebookUrl: string | null;
 	instagramUrl: string | null;
 };

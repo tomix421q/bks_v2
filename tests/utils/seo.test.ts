@@ -8,6 +8,7 @@ const FULL_COMPANY: CompanyInfo = {
 	phone: { display: '0905 123 456', href: 'tel:0905123456' },
 	email: 'info@bks.sk',
 	serviceArea: 'Bratislava a okolie',
+	address: 'Hlavná 1, 811 01 Bratislava',
 	facebookUrl: 'https://facebook.com/bks',
 	instagramUrl: 'https://instagram.com/bks'
 };
@@ -16,6 +17,7 @@ const EMPTY_COMPANY: CompanyInfo = {
 	phone: null,
 	email: null,
 	serviceArea: 'Bratislava a okolie',
+	address: null,
 	facebookUrl: null,
 	instagramUrl: null
 };
@@ -39,6 +41,11 @@ describe('localBusinessJsonLd', () => {
 			telephone: '0905123456',
 			email: 'info@bks.sk',
 			areaServed: 'Bratislava a okolie',
+			address: {
+				'@type': 'PostalAddress',
+				streetAddress: 'Hlavná 1, 811 01 Bratislava',
+				addressCountry: 'SK'
+			},
 			sameAs: ['https://facebook.com/bks', 'https://instagram.com/bks']
 		});
 	});
@@ -55,6 +62,21 @@ describe('localBusinessJsonLd', () => {
 		expect(data).not.toHaveProperty('email');
 		expect(data).not.toHaveProperty('sameAs');
 		expect(data.areaServed).toBe('Bratislava a okolie');
+	});
+
+	it('falls back to the city when the owner did not fill in the address', () => {
+		const data = localBusinessJsonLd({
+			origin: ORIGIN,
+			company: EMPTY_COMPANY,
+			logo: '/logo.png',
+			image: '/a.jpg'
+		});
+
+		expect(data.address).toEqual({
+			'@type': 'PostalAddress',
+			addressLocality: 'Bratislava',
+			addressCountry: 'SK'
+		});
 	});
 
 	it('keeps only the social links that are set', () => {
