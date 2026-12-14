@@ -4,7 +4,7 @@
 
 **Blocked by:** 02, 03, 04, 05
 
-**Status:** needs-info (2026-12-14: overené všetko; otvorený je iba modrý akcent v nadpisoch podstránok, viď Comments)
+**Status:** done (2026-12-14; neoverený zostáva iba swipe v lightboxe na dotykovom displeji)
 
 **Súbory:** komponenty a atribúty, ktoré verejný web už nepoužíva; `src/routes/prototyp-lesk/`.
 
@@ -22,7 +22,7 @@
   - labely formulára.
 - [x] Prehliadače: Chromium, Safari (iOS alebo WebKit v Playwright) a Firefox bez `animation-timeline`. V každom úplný stav a bez chýb v konzole.
 - [x] Reduced motion (emulácia) a vypnutý JS na všetkých stránkach.
-- [ ] Ban list: na verejnom webe nie je eyebrow, farebné posledné slovo, gradientová pill ani sklenená karta.
+- [x] Ban list (s výnimkou pre `h1` podľa spec § 3.2): na verejnom webe nie je eyebrow, farebné posledné slovo, gradientová pill ani sklenená karta.
 - [x] ~~Administrácia: screenshoty hlavných obrazoviek bez zmeny oproti stavu pred tiketom 01.~~ Neplatí: administrácia prešla na Lesk (tiket 08), screenshoty pred a po sú overené tam.
 
 **Kontroly:** `bun run check`, `bun run lint`, `bun run test`; akceptačné kritériá § 11 odškrtnuté v špecifikácii.
@@ -41,4 +41,4 @@
 - **Ciele ≥ 44 px:** žiadne menšie klikateľné prvky v hlavičke, obsahu a pätičke.
 - **Priame farby:** žiadne v `src/routes` a `src/lib/components` mimo `ui/`.
 - **Firefox a Safari:** overil Tomáš ručne (2026-12-14).
-- **Ban list:** modré posledné slovo a štítok nad `h1` na úvode Tomáš schválil ako výnimku (spec `1e0f0ba`). Otvorené: `PageIntro` má predvolené `accent = 1`, takže modré posledné slovo majú aj nadpisy podstránok s viacerými slovami (napr. „Ochrana osobných údajov“). Spec ho tam zakazuje; rozhodnutie je u dizajnového agenta a Tomáša.
+- **Ban list:** modré posledné slovo a štítok nad `h1` na úvode Tomáš schválil ako výnimku (spec `1e0f0ba`). Modré posledné slovo v `h1` podstránok (`PageIntro`) je zámerné a spec ho od `e90dbcf` povoľuje pre `h1` všetkých stránok. Nadpisy sekcií (`h2`) akcent nemajú (overené).
