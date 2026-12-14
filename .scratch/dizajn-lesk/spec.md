@@ -27,7 +27,7 @@ Tomáš chce progresívny dizajn s wow efektom na vysokej úrovni. **Technická 
 | --- | ----------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Q1  | Písmo nadpisov    | **Bodoni Moda** (variabilná, optický rez). Porovnané v prototype s Brygada 1918 a Libre Bodoni. Laditeľné tak, aby „nebolelo oči“, viď § 3.2. Telo ostáva **Manrope**.                                                                          |
 | Q2  | Sklo              | Na verejnom webe **iba** v hlavičke po scrolle a v lightboxe. Karty, formulár ani pätička nie sú sklenené. **Rovnako administrácia**: Lesk je jednotný vzhľad webu aj administrácie (§ 7a).                                                     |
-| Q3  | Farba             | Jediný akcent je **modrá BKS z loga**. Žiadne farebné posledné slovo nadpisu. Bronz z prvého návrhu je zrušený: odkláňal sa od značky.                                                                                                          |
+| Q3  | Farba             | Jediný akcent je **modrá BKS z loga**. Farebné posledné slovo má iba `h1` v hero (výnimka, § 3.2), inde nie. Bronz z prvého návrhu je zrušený: odkláňal sa od značky.                                                                           |
 | Q4  | Fotky             | Bez rámikov (passepartout) a bez tieňov, rohy 0–2 px.                                                                                                                                                                                           |
 | Q5  | Podklad           | Plochý chladný kameň (perla) a nad ním vrstva svetla, **šikmý svetlík** (§ 4.1). Mramor so žilkami a farebné škvrny (`MarbleBackdrop`, `--glow-*`) z verejného webu odchádzajú.                                                                 |
 | Q6  | Postup            | Najprv prototyp na dočasnej route, necommitnutý. Hotové 2026-12-14.                                                                                                                                                                             |
@@ -85,6 +85,10 @@ Pre kontrast platí:
 - Bodoni sa nikdy nepoužíva na telo, menu ani tlačidlá. Výnimkou sú veľké odkazy v mobilnom menu.
 - Žiadny akcent posledného slova, žiadny `SplitHeading` lesk ani rozpad na slová.
 - Bez eyebrow štítkov, bez číslovania sekcií, bez UPPERCASE.
+- **Výnimka pre hero na úvodnej stránke (rozhodol Tomáš 2026-12-14):**
+  - `h1` prichádza po slovách cez `SplitHeading` (rozostrenie, bez lesku) a posledné slovo je modré,
+  - nad `h1` je jeden riadok UPPERCASE „BKS · Obkladačské práce · {oblasť pôsobenia}“ (Manrope 13 px, 600, `muted-foreground`), aby bolo hneď jasné, čia je stránka a čo robí.
+  - Na podstránkach a v sekciách výnimka neplatí.
 
 ### 3.3 Tvar, rozostupy a pohyb
 
@@ -185,7 +189,7 @@ Na verejnom webe sa už nepoužíva `magnetic` (ťahanie ku kurzoru) ani gradien
 | Nové: `Skylight`                    | Atóm so svetlíkom podľa § 4.1, iba vo `(web)/+layout.svelte`.                                                                                                                                                                                                                                                                                                   |
 | Nové: `CtaDock`                     | Atóm docku na mobile: objaví sa, keď hero opustí obrazovku (IntersectionObserver, `rootMargin` −40 % dole). Na podstránkach bez hero sa objaví po prvej obrazovke scrollu. Ak je vyplnený telefón, má vedľa `tile` dlaždicu „Zavolať“ (ikona + skrytý text). Skryje sa pri otvorenom menu a lightboxe a na šírke ≥ 900 px. Rešpektuje `safe-area-inset-bottom`. |
 
-**Z verejného webu odchádzajú:** `MarbleBackdrop`, `GlassCard`, `GlassPanel` (okrem hlavičky a lightboxu), `Eyebrow`, `SplitHeading` (akcent a lesk), `magnetic`, `spotlight`, `tilt`, passepartout `--photo-mat` a `--photo-shadow`. Ak ich administrácia nepoužíva, zmažú sa. Inak ostávajú iba pre ňu. `Grain` ostáva, ak neškodí kameňu: overí sa screenshotom.
+**Z verejného webu odchádzajú:** `MarbleBackdrop`, `GlassCard`, `GlassPanel` (okrem hlavičky a lightboxu), `Eyebrow`, `SplitHeading` (okrem `h1` v hero, § 3.2), `magnetic`, `spotlight`, `tilt`, passepartout `--photo-mat` a `--photo-shadow`. Ak ich administrácia nepoužíva, zmažú sa. Inak ostávajú iba pre ňu. `Grain` ostáva, ak neškodí kameňu: overí sa screenshotom.
 
 ## 6. Stránky
 
@@ -273,7 +277,7 @@ Ciele (Q8). Ak sa nedajú splniť, rozhoduje Tomáš.
 
 - [x] Verejný web aj administrácia používajú tokeny z § 3 a § 7a. Administrácia nemá sklo ani zafírové prechody a nič nepreteká (screenshot pred a po).
 - [x] Žiadna priama farba v `src/routes` a `src/lib/components` mimo `ui/`.
-- [ ] Na verejnom webe nie je eyebrow, farebné posledné slovo, gradientová pill ani sklenená karta.
+- [x] Na verejnom webe nie je eyebrow, farebné posledné slovo, gradientová pill ani sklenená karta. Výnimkou je iba hero na úvodnej stránke podľa § 3.2.
 - [ ] Štyri wow momenty z § 4 fungujú v Chromium. V prehliadači bez podpory (Firefox) je statický, úplný stav bez chýb v konzole.
 - [x] `prefers-reduced-motion: reduce` vypne všetok pohyb (overené emuláciou).
 - [x] Bez JS je celý obsah viditeľný a odkazy fungujú.
