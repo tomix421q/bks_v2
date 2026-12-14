@@ -37,14 +37,14 @@
 				data-sveltekit-noscroll
 				data-sveltekit-keepfocus
 			>
-				<Button variant="glass" href="?strana={gallery.page + 1}">{GALLERY_TEXT.more}</Button>
+				<Button variant="line" href="?strana={gallery.page + 1}">{GALLERY_TEXT.more}</Button>
 			</nav>
 		{/if}
 	{:else}
 		<div class="py-section text-center">
 			<p class="text-lg text-muted-foreground">{GALLERY_TEXT.empty}</p>
 			<div class="mt-6">
-				<Button href={ROUTES.contact} arrow>{GALLERY_TEXT.emptyContact}</Button>
+				<Button href={ROUTES.contact}>{GALLERY_TEXT.emptyContact}</Button>
 			</div>
 		</div>
 	{/if}

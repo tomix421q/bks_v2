@@ -99,7 +99,7 @@
 		<div
 			class="absolute right-[calc(6.25%+0.75rem)] bottom-3 motion-safe:animate-fade motion-safe:[animation-delay:800ms] md:right-auto md:bottom-4 md:left-4"
 		>
-			<Button href={cta.href} variant="glass" size="sm" class="glass-strong">{cta.label}</Button>
+			<Button href={cta.href} variant="line">{cta.label}</Button>
 		</div>
 	{/if}
 {/snippet}
