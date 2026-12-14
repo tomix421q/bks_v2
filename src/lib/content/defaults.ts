@@ -2,7 +2,7 @@
 // public pages and are the seed for the first start, so the website is never empty.
 
 export const DEFAULT_TEXTS = {
-	tagline: 'Obkladáme a dlažíme už 25 rokov.',
+	tagline: 'Obkladáme a dláždime už 25 rokov.',
 	introText:
 		'Kúpeľne, WC a celé byty v Bratislave a okolí. Obklady a dlažby aj vo veľkoformáte do 160×320 cm.',
 	aboutHtml:
