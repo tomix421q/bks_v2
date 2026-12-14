@@ -33,8 +33,9 @@
 <section data-hero class="hero web-container" class:has-photo={photo}>
 	<div class="copy">
 		{#if eyebrow}<p class="eyebrow">{eyebrow}</p>{/if}
-		<!-- Same word-by-word blur-in and blue accent on the last word as the page headings. -->
-		<SplitHeading text={title} accent={1} class="type-display text-hero" />
+		<!-- Same word-by-word blur-in as the page headings; the blue accent spans the last three
+		     words so the default slogan highlights "už 25 rokov." -->
+		<SplitHeading text={title} accent={3} class="type-display text-hero" />
 		<p class="lede">{lead}</p>
 		<div class="actions">
 			<Button variant="tile" href={ROUTES.contact}>{UI_TEXT.cta.primary}</Button>
