@@ -81,7 +81,7 @@
 			autofocus
 			aria-invalid={error ? 'true' : undefined}
 			aria-describedby={error ? `${id}-error` : undefined}
-			class={FIELD_INPUT_CLASS}
+			class="{FIELD_INPUT_CLASS} rounded-xs! bg-background!"
 		/>
 	</label>
 

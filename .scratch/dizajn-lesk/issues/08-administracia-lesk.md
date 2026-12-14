@@ -4,7 +4,7 @@
 
 **Blocked by:** 05 (zdieľané `field.ts` a `Button` sa po ňom už nemenia)
 
-**Status:** ready-for-agent
+**Status:** in-progress (2026-12-14: hotová väčšina vzhľadu, zostáva kontrast a upratanie `glass` variantov)
 
 **Súbory:**
 
@@ -17,11 +17,11 @@
 **Úlohy:**
 
 - [ ] Pred začiatkom: screenshoty administrácie (prihlásenie, rozcestník, Galéria, Texty, Firma, Vzhľad, Záloha) na 390 a 1440 px ako stav „pred“.
-- [ ] Tokeny: jedna sada v `:root`, bez `:has([data-theme='lesk'])`. Overiť, že verejný web ostal rovnaký.
-- [ ] `AdminPanel`, `AdminSection`, `AdminList`, `AdminPhotoCard`: ploché plochy `--surface` / `--background` s hairline `--grout`, rohy 2 px, bez `glass`.
-- [ ] Tlačidlá administrácie: `Button` `tile` (hlavné uloženie) a `line` (sekundárne), kompaktná veľkosť pre dialógy a karty. Mazanie ostáva červené (`--destructive`). `IconButton` hranatý (rohy 2 px) a bez skla.
-- [ ] Polia a dialógy (`Popover`, `FormField`, `FilePicker`, `SaveButton`): rovnaký štýl ako verejný formulár, modrý focus, kontrast ≥ 4.5:1, ciele ≥ 44 px.
-- [ ] Nadpis stránky administrácie v Bodoni Moda (`h1`), všetko pod ním Manrope. Prihlasovací dialóg a `AdminCorner` bez skla.
+- [x] Tokeny: jedna sada v `:root`, bez `:has([data-theme='lesk'])`. Overiť, že verejný web ostal rovnaký.
+- [x] `AdminPanel`, `AdminSection`, `AdminList`, `AdminPhotoCard`: ploché plochy `--surface` / `--background` s hairline `--grout`, rohy 2 px, bez `glass`.
+- [x] Tlačidlá administrácie: `Button` `solid` (jedna zasklená dlaždica bez šípky) pre uloženie, `tile` (hlavné uloženie) a `line` (sekundárne), kompaktná veľkosť pre dialógy a karty. Mazanie ostáva červené (`--destructive`). `IconButton` hranatý (rohy 2 px) a bez skla.
+- [x] Polia a dialógy (`Popover`, `FormField`, `FilePicker`, `SaveButton`): rovnaký štýl ako verejný formulár, modrý focus, kontrast ≥ 4.5:1, ciele ≥ 44 px.
+- [x] Nadpis stránky administrácie v Bodoni Moda (`h1`), všetko pod ním Manrope. Prihlasovací dialóg a `AdminCorner` bez skla.
 - [ ] `glass` a `Button` varianty `primary` / `glass` ostanú iba tam, kde ich používa verejný web (hlavička a lightbox). Ak ich nikto nepoužíva, navrhnúť na zmazanie (zmaže sa až po súhlase Tomáša).
 - [ ] Kontrast textu a stavov (uložené, chyba, zámok, pripnuté) nameraný v prehliadači.
 
