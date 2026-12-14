@@ -55,8 +55,16 @@
 <style>
 	.hero {
 		display: grid;
+		grid-template-columns: minmax(0, 1fr);
 		gap: 1.75rem;
 		padding-bottom: clamp(3.5rem, 10vw, 8rem);
+	}
+	/* On a 320 px screen the longest word of a slogan must still fit on one line. */
+	@media (max-width: 359px) {
+		.copy :global(h1) {
+			font-size: 2.1rem;
+			overflow-wrap: anywhere;
+		}
 	}
 	.lede {
 		max-width: 34rem;

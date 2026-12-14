@@ -37,7 +37,7 @@
 <section class="web-container pt-after-intro pb-24 md:pb-40">
 	<div class="grid gap-12 md:grid-cols-12 md:gap-8">
 		<!-- aboutHtml comes from the seed or from the admin, which sanitizes it on save (saveAbout). -->
-		<div class="{RICH_TEXT_CLASS} md:col-span-6">
+		<div class="{RICH_TEXT_CLASS} max-w-[65ch] md:col-span-6">
 			<!-- eslint-disable-next-line svelte/no-at-html-tags -->
 			{@html data.content.aboutHtml}
 		</div>

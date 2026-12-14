@@ -1,5 +1,5 @@
 <!--
-	Company contact block shared by the footer card and the contact page: the phone number as a
+	Company contact block shared by the footer and the contact page: the phone number as a
 	large light figure, e-mail, service area and social links. Anything missing in the company
 	details is left out, so the block never shows an empty label.
 -->
@@ -22,7 +22,7 @@
 	{#if company.phone}
 		<a
 			href={company.phone.href}
-			class="self-start link-underline text-phone tabular-nums focus-ring"
+			class="self-start link-underline text-phone font-semibold! tabular-nums focus-ring"
 			>{company.phone.display}</a
 		>
 	{/if}
@@ -38,11 +38,9 @@
 		<span class="text-foreground">{company.serviceArea}</span>
 	</p>
 	{#if social.length}
-		<div class="mt-6 flex flex-wrap gap-3">
+		<div class="mt-6 flex flex-wrap gap-x-7 gap-y-2">
 			{#each social as s (s.label)}
-				<Button href={s.href} variant="glass" size="sm" target="_blank" rel="noopener"
-					>{s.label}</Button
-				>
+				<Button href={s.href} variant="line" target="_blank" rel="noopener">{s.label}</Button>
 			{/each}
 		</div>
 	{/if}

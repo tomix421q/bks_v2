@@ -16,7 +16,8 @@
 	import { CONTACT_FORM as F, ROUTES, type CompanyInfo } from '$lib/content/site';
 	import Button from '$lib/components/atoms/Button.svelte';
 	import FormField from '$lib/components/atoms/FormField.svelte';
-	import GlassCard from '$lib/components/atoms/GlassCard.svelte';
+	import CircleCheck from '@lucide/svelte/icons/circle-check';
+	import LoaderCircle from '@lucide/svelte/icons/loader-circle';
 
 	type Props = {
 		/** The page's `form`: result of the last submit, undefined before the first one. */
@@ -58,11 +59,14 @@
 	});
 </script>
 
-<GlassCard class="p-6 md:p-8 {className}">
+<div class={className}>
 	{#if form?.status === 'ok'}
-		<div role="status" tabindex="-1" class="py-6">
-			<h2 class="text-2xl font-semibold">{T.success.title}</h2>
-			<p class="mt-3 max-w-[48ch] text-lg text-muted-foreground">{T.success.text}</p>
+		<div role="status" tabindex="-1" class="flex items-start gap-4 py-6">
+			<CircleCheck class="mt-1 size-6 shrink-0 text-success" aria-hidden="true" />
+			<div>
+				<h2 class="type-display text-[clamp(1.75rem,3vw,2.5rem)]">{T.success.title}</h2>
+				<p class="mt-3 max-w-[48ch] text-lg text-muted-foreground">{T.success.text}</p>
+			</div>
 		</div>
 	{:else}
 		<form method="POST" novalidate use:enhance={submit} bind:this={formElement}>
@@ -142,9 +146,12 @@
 				</p>
 			{/if}
 
-			<Button type="submit" size="lg" arrow={!submitting} class="mt-8" disabled={submitting}>
+			<Button type="submit" variant="tile" class="mt-8" disabled={submitting}>
+				{#if submitting}
+					<LoaderCircle class="mr-2 inline size-4 animate-spin" aria-hidden="true" />
+				{/if}
 				{submitting ? T.submitting : F.submit}
 			</Button>
 		</form>
 	{/if}
-</GlassCard>
+</div>

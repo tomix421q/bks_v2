@@ -106,8 +106,14 @@ export const UI_TEXT = {
 	},
 	footer: {
 		heading: 'Ozvite sa',
-		/** Large line in the footer card; the last word gets the light sapphire accent. */
+		/** Large closing sentence of the footer where a page has no sentence of its own (home). */
 		title: 'Povedzte nám, čo plánujete',
+		/** One closing sentence per page, by path. */
+		closing: {
+			[ROUTES.services]: 'Nie ste si istí, čo vaša kúpeľňa potrebuje? Poradíme vám.',
+			[ROUTES.gallery]: 'Páči sa vám niektorá? Spravíme podobnú.',
+			[ROUTES.about]: 'Radi sa s vami zoznámime na obhliadke.'
+		} as Record<string, string>,
 		areaPrefix: 'Pôsobíme:',
 		privacy: 'Ochrana osobných údajov'
 	},
