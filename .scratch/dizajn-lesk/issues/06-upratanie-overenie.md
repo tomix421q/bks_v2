@@ -4,7 +4,7 @@
 
 **Blocked by:** 02, 03, 04, 05
 
-**Status:** done (2026-12-14; neoverený zostáva iba swipe v lightboxe na dotykovom displeji)
+**Status:** done (2026-12-14; swipe v lightboxe overil Tomáš na telefóne)
 
 **Súbory:** komponenty a atribúty, ktoré verejný web už nepoužíva; `src/routes/prototyp-lesk/`.
 

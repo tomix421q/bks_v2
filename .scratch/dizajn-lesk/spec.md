@@ -86,7 +86,7 @@ Pre kontrast platí:
 - Žiadny akcent posledného slova, žiadny `SplitHeading` lesk ani rozpad na slová.
 - Bez eyebrow štítkov, bez číslovania sekcií, bez UPPERCASE.
 - **Výnimka pre `h1` stránok (rozhodol Tomáš 2026-12-14):**
-  - `h1` každej stránky (hero aj `PageIntro`) prichádza po slovách cez `SplitHeading` (rozostrenie, bez lesku) a posledné slovo je modré. Jednoslovný nadpis ostáva bez akcentu.
+  - `h1` každej stránky (hero aj `PageIntro`) prichádza po slovách cez `SplitHeading` (rozostrenie, bez lesku) a posledné slovo je modré (v hero posledné tri slová, pri predvolenom slogane „už 25 rokov.“). Jednoslovný nadpis ostáva bez akcentu.
   - Iba na úvodnej stránke je nad `h1` jeden riadok UPPERCASE „BKS · Obkladačské práce · {oblasť pôsobenia}“ (Manrope 13 px, 600, `muted-foreground`), aby bolo hneď jasné, čia je stránka a čo robí.
   - Nadpisy sekcií (`h2`) výnimku nemajú.
 
@@ -284,4 +284,4 @@ Ciele (Q8). Ak sa nedajú splniť, rozhoduje Tomáš.
 - [x] Na 320–430 px nič nepreteká (`scrollWidth` = šírka okna) na všetkých stránkach vrátane `/o-nas`.
 - [x] Kontrast textu ≥ 4.5:1 (aj modrá na kameni a text na dlaždici fotky), klikateľné plochy ≥ 44 px, viditeľný focus.
 - [x] Lighthouse podľa § 8 je zapísaný v tikete.
-- [ ] Lightbox: focus trap, Esc, návrat focusu na dlaždicu, swipe a šípky.
+- [x] Lightbox: focus trap, Esc, návrat focusu na dlaždicu, swipe a šípky.
