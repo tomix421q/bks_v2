@@ -2,7 +2,7 @@
 	Home hero (direction Lesk, spec § 4.2): the h1, the lead, the main actions and one dominant main
 	photo. On a phone the photo is on top (50svh, full width), from 900 px it sits right of the text.
 	"Laying": a 6 × 8 grid of stone-coloured cells over the photo fades away in a diagonal wave from
-	the top-left corner, the joints fade, then a band of light passes. Pure CSS, opacity and
+	the top-left corner and the joints fade (no shine over the photo: it read as a glare). Pure CSS, opacity and
 	translate only; the h1 only slides (it is the LCP candidate). Without a photo the hero is text.
 	`data-hero` tells the dock when the hero has left the screen.
 -->
@@ -45,7 +45,6 @@
 				{#each cells as d, i (i)}<span style:--d={d}></span>{/each}
 			</div>
 			<div class="joints" aria-hidden="true" style:--cols={COLS} style:--rows={ROWS}></div>
-			<div class="sweep" aria-hidden="true"></div>
 			<figcaption>{photo.title}</figcaption>
 		</figure>
 	{/if}
@@ -125,7 +124,7 @@
 		}
 	}
 
-	/* Laying: cells in the stone colour fade away corner to corner, then the joints, then a sweep. */
+	/* Laying: cells in the stone colour fade away corner to corner, then the joints. */
 	.cells {
 		position: absolute;
 		inset: 0;
@@ -154,13 +153,6 @@
 				var(--background) calc(100% / var(--rows) - 1.5px) calc(100% / var(--rows))
 			);
 	}
-	.sweep {
-		position: absolute;
-		inset: 0;
-		pointer-events: none;
-		background: linear-gradient(110deg, transparent 38%, oklch(1 0 0 / 0.4) 50%, transparent 62%);
-		translate: -120% 0;
-	}
 	@media (prefers-reduced-motion: no-preference) {
 		.cells span {
 			opacity: 1;
@@ -169,9 +161,6 @@
 		}
 		.joints {
 			animation: joints 1.4s ease-out 0.2s both;
-		}
-		.sweep {
-			animation: sweep 1.6s var(--ease-out-expo) 1.25s both;
 		}
 		/* Translate only: the h1 is an LCP candidate and its diacritics must never be clipped. */
 		.copy > * {
@@ -196,11 +185,6 @@
 		}
 		to {
 			opacity: 0;
-		}
-	}
-	@keyframes sweep {
-		to {
-			translate: 120% 0;
 		}
 	}
 	@keyframes rise {

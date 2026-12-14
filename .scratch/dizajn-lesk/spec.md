@@ -120,7 +120,7 @@ Nad hlavnou fotkou je mriežka 6 × 8 buniek vo farbe kameňa. Bunky zmiznú dia
 
 - **Bunky:** iba `opacity`, 0.32 s, oneskorenie 200 ms + (stĺpec + riadok) · 70 ms. `scale` vytváral biele obdĺžniky a je zakázaný.
 - **Škáry:** prekryv so škárami 1.5 px vo farbe kameňa vybledne za 1.4 s.
-- **Lesk:** cez fotku prejde pás svetla (1.6 s, štart 1.25 s).
+- **Bez lesku:** pás svetla cez fotku bol v prvom návrhu, ale pôsobil ako odlesk na displeji. Zrušený 2026-12-14, ostáva len kladenie a škáry.
 - **Nadpis:** `h1` a úvod sa iba vysunú o 0.9 rem (`translate`), bez `clip-path` a bez `opacity`. Je to kandidát na LCP a diakritika sa nesmie orezať.
 - **Bez JS a pri reduced motion:** bunky sú od začiatku priehľadné a fotka je viditeľná hneď.
 - **Popis fotky** (názov · miesto) je vľavo dole na fotke, biely s jemným tieňom textu.
