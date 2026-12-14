@@ -9,6 +9,7 @@
 	import ServiceList from '$lib/components/atoms/ServiceList.svelte';
 	import PhotoCollage from '$lib/components/organism/PhotoCollage.svelte';
 	import WorkGrid from '$lib/components/organism/WorkGrid.svelte';
+	import { fillPhotos } from '$lib/utils/photos';
 
 	let { data } = $props();
 
@@ -27,7 +28,19 @@
 				}
 			: PHOTOS[0]
 	);
-	const collage = $derived([heroPhoto, PHOTOS[2], PHOTOS[1], PHOTOS[3]]);
+	// Slots 2–4: the first photos of the gallery (pinned ones first), so the owner changes them by
+	// pinning photos. Empty slots keep the placeholders. `sizes` is the width of each slot.
+	const SLOT_SIZES = [
+		'(min-width: 768px) 30vw, 64vw',
+		'(min-width: 768px) 22vw, 34vw',
+		'(min-width: 768px) 36vw, 48vw'
+	];
+	const otherPhotos = $derived(
+		fillPhotos(data.workPreview.slice(0, 3), [PHOTOS[2], PHOTOS[1], PHOTOS[3]], 3).map((p, i) =>
+			p.srcset ? { ...p, sizes: SLOT_SIZES[i] } : p
+		)
+	);
+	const collage = $derived([heroPhoto, ...otherPhotos]);
 </script>
 
 <SeoHead seo={data.seo} title={P.seoTitle} description={P.description} />

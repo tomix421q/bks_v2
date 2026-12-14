@@ -5,11 +5,18 @@
 	import PageIntro from '$lib/components/atoms/PageIntro.svelte';
 	import PhotoTile from '$lib/components/atoms/PhotoTile.svelte';
 	import { RICH_TEXT_CLASS } from '$lib/components/atoms/prose';
+	import { fillPhotos } from '$lib/utils/photos';
 
 	let { data } = $props();
 
 	const P = PAGES.about;
-	const [first, second] = [PHOTOS[1], PHOTOS[4]];
+	// Gallery photos 4 and 5, so they differ from the ones in the home page collage.
+	const ABOUT_SIZES = '(min-width: 768px) 20vw, 45vw';
+	const [first, second] = $derived(
+		fillPhotos(data.photos.slice(3, 5), [PHOTOS[1], PHOTOS[4]], 2).map((p) =>
+			p.srcset ? { ...p, sizes: ABOUT_SIZES } : p
+		)
+	);
 </script>
 
 <SeoHead seo={data.seo} title={P.seoTitle} description={P.description} />
