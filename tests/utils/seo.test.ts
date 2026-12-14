@@ -98,9 +98,11 @@ describe('sitemapXml', () => {
 });
 
 describe('pageMeta', () => {
+	const image = (src: string) => ({ src, width: 1600, height: 1200, alt: 'Kúpeľňa' });
+
 	it('adds the site name to the title and makes canonical and share image absolute', () => {
 		const meta = pageMeta(
-			{ origin: ORIGIN, image: '/uploads/gallery/x-1600.webp' },
+			{ origin: ORIGIN, image: image('/uploads/gallery/x-1600.webp') },
 			{ path: '/galeria', title: 'Galéria', description: 'Fotky' }
 		);
 
@@ -108,16 +110,16 @@ describe('pageMeta', () => {
 			title: 'Galéria · BKS Obkladačské práce',
 			description: 'Fotky',
 			canonical: `${ORIGIN}/galeria`,
-			image: `${ORIGIN}/uploads/gallery/x-1600.webp`
+			image: image(`${ORIGIN}/uploads/gallery/x-1600.webp`)
 		});
 	});
 
 	it('keeps an image that is already an absolute URL (R2 storage)', () => {
 		const meta = pageMeta(
-			{ origin: ORIGIN, image: 'https://img.bks.sk/hero.webp' },
+			{ origin: ORIGIN, image: image('https://img.bks.sk/hero.webp') },
 			{ path: '/', title: 'Domov', description: '' }
 		);
 
-		expect(meta.image).toBe('https://img.bks.sk/hero.webp');
+		expect(meta.image.src).toBe('https://img.bks.sk/hero.webp');
 	});
 });

@@ -181,6 +181,14 @@ export const PHOTOS: Photo[] = [
 
 // `seoTitle` and `description` are for search results and shared links (see `SeoHead`),
 // with a local focus on Bratislava; `title` is the visible page heading.
+/** Image of shared links until the owner uploads a hero or gallery photo (`static/koncept/17.jpg`). */
+export const DEFAULT_SHARE_IMAGE = {
+	src: PHOTOS[0].src,
+	width: 1050,
+	height: 1400,
+	alt: PHOTOS[0].alt
+};
+
 export const PAGES = {
 	home: {
 		title: 'Obkladačské práce Bratislava a okolie',

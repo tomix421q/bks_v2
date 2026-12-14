@@ -3,19 +3,23 @@
 
 import { COMPANY, ROUTES, pageTitle, type CompanyInfo } from '$lib/content/site';
 
+/** Image of a shared link; with its size the first share already shows the preview. */
+export type SeoImage = { src: string; width: number; height: number; alt: string };
+
 /** What the public layout passes to every page for its head (see `SeoHead`). */
 export type SeoContext = {
 	/** Public origin of the website, e.g. `https://bks-obkladacskeprace.sk`. */
 	origin: string;
-	/** Share image (hero photo, first gallery photo or the default), as a site path or URL. */
-	image: string;
+	/** Hero photo, first gallery photo or the default; `src` is a site path or URL. */
+	image: SeoImage;
 };
 
 export type PageMeta = {
 	title: string;
 	description: string;
 	canonical: string;
-	image: string;
+	/** `src` is absolute. */
+	image: SeoImage;
 };
 
 /** Absolute URL of a site path; uploaded photos are served from `/uploads/…` (ADR 0002). */
@@ -31,7 +35,7 @@ export function pageMeta(
 		description: page.description,
 		// Without the query: `?strana=N` of the gallery only adds photos to the same wall.
 		canonical: absoluteUrl(seo.origin, page.path),
-		image: absoluteUrl(seo.origin, seo.image)
+		image: { ...seo.image, src: absoluteUrl(seo.origin, seo.image.src) }
 	};
 }
 

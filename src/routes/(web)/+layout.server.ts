@@ -3,8 +3,8 @@ import { db } from '$lib/server/db';
 import { getAppearance, getSiteContent } from '$lib/server/content';
 import { listPhotos } from '$lib/server/gallery';
 import { getStorage } from '$lib/server/storage';
-import { DEFAULT_LOGO_SRC, PHOTOS } from '$lib/content/site';
-import { localBusinessJsonLd, type SeoContext } from '$lib/utils/seo';
+import { DEFAULT_LOGO_SRC, DEFAULT_SHARE_IMAGE, UI_TEXT } from '$lib/content/site';
+import { localBusinessJsonLd, type SeoContext, type SeoImage } from '$lib/utils/seo';
 import type { LayoutServerLoad } from './$types';
 
 /** Umami script, only when both variables are set (see `.env.example`). */
@@ -25,8 +25,13 @@ export const load: LayoutServerLoad = async ({ locals, url }) => {
 	]);
 
 	// Share image: the hero photo, else the first gallery photo, else the default photo.
-	const image =
-		appearance.hero?.src ?? (await listPhotos(db, storage, 1, 1)).photos[0]?.src ?? PHOTOS[0].src;
+	const hero = appearance.hero;
+	const first = hero ? undefined : (await listPhotos(db, storage, 1, 1)).photos[0];
+	const image: SeoImage = hero
+		? { src: hero.src, width: hero.width, height: hero.height, alt: UI_TEXT.hero.uploadedAlt }
+		: first
+			? { src: first.src, width: first.width, height: first.height, alt: first.alt }
+			: DEFAULT_SHARE_IMAGE;
 	// `url.origin` is the public address: adapter-node takes it from ORIGIN behind the proxy.
 	const seo: SeoContext = { origin: url.origin, image };
 
@@ -39,7 +44,7 @@ export const load: LayoutServerLoad = async ({ locals, url }) => {
 			origin: url.origin,
 			company: content.company,
 			logo: appearance.logo?.src ?? DEFAULT_LOGO_SRC,
-			image
+			image: image.src
 		}),
 		analytics: analytics()
 	};

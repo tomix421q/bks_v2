@@ -33,6 +33,12 @@
 		submitting = true;
 		enhancedMessage = undefined;
 		return async ({ result, update }) => {
+			// Enter the admin with a full page load: the analytics script of the public pages
+			// tracks client-side navigations, so it must not stay loaded inside the admin.
+			if (result.type === 'redirect') {
+				location.assign(result.location);
+				return;
+			}
 			if (result.type === 'failure') enhancedMessage = String(result.data?.message ?? '');
 			await update();
 			submitting = false;

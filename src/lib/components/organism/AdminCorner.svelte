@@ -33,6 +33,7 @@
 	<GlassPanel
 		as="a"
 		href={ADMIN_ROUTES.home}
+		data-sveltekit-reload
 		aria-label={ADMIN_TEXT.title}
 		class="fixed top-0 left-0 z-60 inline-flex size-9 items-center justify-center rounded-none rounded-br-2xl text-success focus-ring"
 	>
@@ -41,6 +42,7 @@
 {:else}
 	<a
 		href={ADMIN_ROUTES.login}
+		data-sveltekit-reload
 		rel="nofollow"
 		onclick={open}
 		class="fixed top-0 left-0 z-60 size-4 bg-foreground opacity-0 outline-none hover:opacity-20 focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-ring"
