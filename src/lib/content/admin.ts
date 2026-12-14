@@ -268,7 +268,7 @@ export const ADMIN_GALLERY_PAGE = {
 	badgePinned: 'Pripnutá',
 	badgeOnHome: 'Na úvode',
 	pinnedHint:
-		'Pripnuté fotky sú v galérii prvé, ostatné idú od najnovšej. Na úvode je prvých 8, prvé tri sú aj v hornej koláži a ďalšie dve na stránke O nás.'
+		'Pripnuté fotky sú v galérii prvé, ostatné idú od najnovšej. Na úvode je prvých 8, štvrtá a piata fotka je aj na stránke O nás.'
 };
 
 /** Page „Kontakt a firma“. */
