@@ -6,6 +6,7 @@
       "name": "bksweb-v2",
       "dependencies": {
         "@aws-sdk/client-s3": "^3.1177.0",
+        "@fontsource-variable/bodoni-moda": "^5.3.1",
         "@libsql/client": "^0.17.3",
         "@tiptap/core": "^3.35.0",
         "@tiptap/pm": "^3.35.0",
@@ -173,6 +174,8 @@
     "@floating-ui/dom": ["@floating-ui/dom@1.8.0", "", { "dependencies": { "@floating-ui/core": "^1.8.0", "@floating-ui/utils": "^0.2.12" } }, "sha512-yXSrzeHZBTZadLOlfyhCkJHNeLJnHRnRInwdZ40L7ZiaAtrBwoYlsDrX3v5zB1Utk7CLfzcOVnVVWoXEky7Ceg=="],
 
     "@floating-ui/utils": ["@floating-ui/utils@0.2.12", "", {}, "sha512-HpCo8tmWzLVad5s2d19EhAz5zqrrQ6s69qd6moPMQvkOuSwDT1YgRfWSVuc4ennqrgv3OHppiOGMQ7oC13yIww=="],
+
+    "@fontsource-variable/bodoni-moda": ["@fontsource-variable/bodoni-moda@5.3.1", "", {}, "sha512-EqTx5JD+f4foczINhaKWY4JyuPsrQh6O4cpnDXcIoWR65OI/R0ApYGBOBZsx5eAe0fdg6rnlk3OKvRR76aSdPg=="],
 
     "@fontsource-variable/manrope": ["@fontsource-variable/manrope@5.3.0", "", {}, "sha512-6D5dgokHsWDDMtmXHznKa0hK229NN+1a4BLPmUCLqcO1Pw5EEhWY5RFt0AcXnVRAljFFPfRtLkJePQj6LSsV6g=="],
 

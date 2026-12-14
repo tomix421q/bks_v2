@@ -102,13 +102,68 @@
 	color-scheme: light;
 }
 
+/*
+ * Direction "Lesk" (spec .scratch/dizajn-lesk § 3): the public web only. A cool flat stone with
+ * the logo blue as the single accent. The (web) layout carries data-theme='lesk'; matching on
+ * :root (via :has) lets body, portals and the fixed skylight read the same tokens. The admin
+ * never renders that attribute, so it keeps the Mramor values above (spec risk 5).
+ */
+:root:has([data-theme='lesk']) {
+	--background: oklch(0.938 0.003 240);
+	--surface: oklch(0.905 0.004 240);
+	--foreground: oklch(0.2 0.006 60);
+	--muted-foreground: oklch(0.44 0.006 60);
+	--grout: oklch(0.82 0.006 70);
+	--brand: oklch(0.5 0.14 264);
+	--brand-hover: oklch(0.44 0.14 264);
+	--primary: var(--brand);
+	--primary-foreground: oklch(0.99 0.003 264);
+	--ring: var(--brand);
+	--light: oklch(1 0 0 / 0.62);
+	--card-foreground: var(--foreground);
+	--popover-foreground: var(--foreground);
+	--secondary-foreground: var(--foreground);
+	--accent-foreground: var(--foreground);
+}
+
+/*
+ * Bodoni Moda (optical-size axis), latin + latin-ext only (spec § 8). Declared here rather than
+ * through the package CSS, which also ships cyrillic, math and symbols. Only the public web uses
+ * the family, so the admin never downloads it. The latin file is preloaded in (web)/+layout.
+ */
+@font-face {
+	font-family: 'Bodoni Moda Variable';
+	font-style: normal;
+	font-display: swap;
+	font-weight: 400 900;
+	src: url('@fontsource-variable/bodoni-moda/files/bodoni-moda-latin-ext-opsz-normal.woff2')
+		format('woff2-variations');
+	unicode-range:
+		U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+		U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F,
+		U+A720-A7FF;
+}
+@font-face {
+	font-family: 'Bodoni Moda Variable';
+	font-style: normal;
+	font-display: swap;
+	font-weight: 400 900;
+	src: url('@fontsource-variable/bodoni-moda/files/bodoni-moda-latin-opsz-normal.woff2')
+		format('woff2-variations');
+	unicode-range:
+		U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+		U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 @theme inline {
 	--font-sans: 'Manrope Variable', sans-serif;
+	--font-display: 'Bodoni Moda Variable', serif;
 	--color-background: var(--background);
 	--color-surface: var(--surface);
 	--color-card: var(--card);
 	--color-card-foreground: var(--card-foreground);
 	--color-grout: var(--grout);
+	--color-light: var(--light);
 	--color-foreground: var(--foreground);
 	--color-muted: var(--muted);
 	--color-muted-foreground: var(--muted-foreground);
@@ -238,6 +293,38 @@
 	letter-spacing: -0.04em;
 	font-variant-numeric: tabular-nums;
 }
+/*
+ * Lesk headings (spec § 3.2): Bodoni Moda 500 with a text optical cut (opsz 28, 40 from 900 px),
+ * no tracking, balanced lines. Never below h2 size (risk 6), except the big links in the menu.
+ */
+@utility type-display {
+	font-family: var(--font-display);
+	font-weight: 500;
+	font-variation-settings: 'opsz' 28;
+	line-height: 1.05;
+	letter-spacing: 0;
+	text-wrap: balance;
+	@media (width >= 900px) {
+		font-variation-settings: 'opsz' 40;
+	}
+}
+@utility text-hero {
+	font-size: clamp(2.6rem, 11vw, 3.4rem);
+	@media (width >= 900px) {
+		font-size: clamp(3.25rem, 5.3vw, 5.75rem);
+	}
+}
+@utility text-section {
+	font-size: clamp(2.25rem, 5.5vw, 4.25rem);
+}
+/*
+ * Until the components get redrawn in Lesk (tickets 03–05), the Mramor heading scales take the
+ * Lesk face on the public web, so every page already shows Bodoni. Remove with ticket 06.
+ */
+[data-theme='lesk'] :is(.text-display, .text-statement, .text-heading) {
+	@apply type-display;
+}
+
 @utility text-lead {
 	font-size: clamp(1.125rem, 1.09rem + 0.18vw, 1.25rem); /* 18 → 20 px */
 	line-height: 1.6;

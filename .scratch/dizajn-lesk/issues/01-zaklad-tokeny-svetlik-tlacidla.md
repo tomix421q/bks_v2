@@ -4,7 +4,7 @@
 
 **Blocked by:** —
 
-**Status:** ready-for-agent
+**Status:** done
 
 **Súbory:**
 
@@ -33,3 +33,5 @@
 - Emulácia `prefers-reduced-motion: reduce`: svetlík stojí.
 
 ## Comments
+
+2026-12-14: hotové. Archivo odobrané so súhlasom Tomáša. `Grain` ostáva (na kameni nevidno špinu, L-Q1). Dočasné pravidlo v `layout.css`, ktoré dáva starým nadpisom (`text-display`, `text-statement`, `text-heading`) Bodoni, sa odstráni v tikete 06. Varianty `tile` a `line` ešte nič nepoužíva, vizuálne sa overia v tikete 02.
