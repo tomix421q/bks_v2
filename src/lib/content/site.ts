@@ -111,7 +111,6 @@ export const UI_TEXT = {
 		/** One closing sentence per page, by path. */
 		closing: {
 			[ROUTES.services]: 'Poradíme s výberom obkladu aj postupu prác.',
-			[ROUTES.gallery]: 'Páči sa vám niektorá? Spravíme podobnú.',
 			[ROUTES.about]: 'Dohodnite si obhliadku, radi sa zoznámime.'
 		} as Record<string, string>,
 		areaPrefix: 'Pôsobíme:',

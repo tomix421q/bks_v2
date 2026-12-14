@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { PAGES, PHOTOS, ROUTES, UI_TEXT, type Photo } from '$lib/content/site';
+	import { COMPANY, PAGES, PHOTOS, ROUTES, UI_TEXT, type Photo } from '$lib/content/site';
 	import Button from '$lib/components/atoms/Button.svelte';
 	import SeoHead from '$lib/components/atoms/SeoHead.svelte';
 	import FactList from '$lib/components/atoms/FactList.svelte';
@@ -26,7 +26,14 @@
 
 <SeoHead seo={data.seo} title={P.seoTitle} description={P.description} />
 
-<Hero title={data.content.tagline} lead={data.content.introText} photo={heroPhoto} />
+<Hero
+	title={data.content.tagline}
+	lead={data.content.introText}
+	eyebrow={[COMPANY.shortName, UI_TEXT.hero.eyebrow, data.content.company.serviceArea]
+		.filter(Boolean)
+		.join(' · ')}
+	photo={heroPhoto}
+/>
 
 {#if data.content.facts.length}
 	<div class="web-container">

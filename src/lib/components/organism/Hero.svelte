@@ -12,7 +12,17 @@
 	import Button from '$lib/components/atoms/Button.svelte';
 	import SplitHeading from '$lib/components/atoms/SplitHeading.svelte';
 
-	let { title, lead, photo }: { title: string; lead: string; photo?: Photo } = $props();
+	let {
+		title,
+		lead,
+		eyebrow,
+		photo
+	}: {
+		title: string;
+		lead: string;
+		/** Firm name and area above the h1. */ eyebrow?: string;
+		photo?: Photo;
+	} = $props();
 
 	const COLS = 6;
 	const ROWS = 8;
@@ -22,6 +32,7 @@
 
 <section data-hero class="hero web-container" class:has-photo={photo}>
 	<div class="copy">
+		{#if eyebrow}<p class="eyebrow">{eyebrow}</p>{/if}
 		<!-- Same word-by-word blur-in and blue accent on the last word as the page headings. -->
 		<SplitHeading text={title} accent={1} class="type-display text-hero" />
 		<p class="lede">{lead}</p>
@@ -65,6 +76,14 @@
 			font-size: 2.1rem;
 			overflow-wrap: anywhere;
 		}
+	}
+	.eyebrow {
+		margin-bottom: 1.25rem;
+		color: var(--muted-foreground);
+		font-size: 0.8125rem;
+		font-weight: 600;
+		letter-spacing: 0.14em;
+		text-transform: uppercase;
 	}
 	.lede {
 		max-width: 34rem;
