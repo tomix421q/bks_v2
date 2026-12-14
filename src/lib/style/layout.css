@@ -30,8 +30,8 @@
 	--secondary-foreground: oklch(0.2 0.006 60);
 	--accent: oklch(0.905 0.004 240);
 	--accent-foreground: oklch(0.2 0.006 60);
-	--success: oklch(0.52 0.13 150);
-	--destructive: oklch(0.55 0.2 27);
+	--success: oklch(0.46 0.13 150);
+	--destructive: oklch(0.52 0.2 27);
 	--border: oklch(0.24 0.018 262 / 12%);
 	--input: oklch(0.24 0.018 262 / 20%);
 	--ring: var(--brand);
