@@ -1,6 +1,6 @@
 # Dizajnový smer webu BKS: Lesk · Špecifikácia
 
-> Stav: **schválený smer Lesk** · 2026-12-14. Jediný dizajnový dokument projektu. Pre **verejný web** nahrádza smer Mramor a [tiket 20](../bks-web/issues/20-dizajn-mramor-dokoncenie.md). Administrácia ostáva v Mramore podľa [§ 7a](#7a-administrácia-mramor).
+> Stav: **schválený smer Lesk** · 2026-12-14. Jediný dizajnový dokument projektu. Pre **verejný web** nahrádza smer Mramor a [tiket 20](../bks-web/issues/20-dizajn-mramor-dokoncenie.md). Administrácia preberá Lesk podľa [§ 7a](#7a-administrácia-lesk) (rozhodnutie Tomáša 2026-12-14, jednotný vzhľad).
 > Zjemňuje [hlavnú špecifikáciu](../bks-web/spec.md) v časti dizajn, obsah a funkcie nemení.
 > Pojmy podľa [`GLOSSARY.md`](../../GLOSSARY.md).
 > **Referencia:** schválený prototyp je v [`prototyp.svelte.txt`](prototyp.svelte.txt) (kópia dočasnej routy `/prototyp-lesk`, ktorá sa necommituje). Hodnoty v tejto špecifikácii sú z neho. Pri rozpore platí táto špecifikácia.
@@ -26,7 +26,7 @@ Tomáš chce progresívny dizajn s wow efektom na vysokej úrovni. **Technická 
 | #   | Oblasť            | Rozhodnutie                                                                                                                                                                                                                                     |
 | --- | ----------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Q1  | Písmo nadpisov    | **Bodoni Moda** (variabilná, optický rez). Porovnané v prototype s Brygada 1918 a Libre Bodoni. Laditeľné tak, aby „nebolelo oči“, viď § 3.2. Telo ostáva **Manrope**.                                                                          |
-| Q2  | Sklo              | Na verejnom webe **iba** v hlavičke po scrolle a v lightboxe. Karty, formulár ani pätička nie sú sklenené. **Administrácia sa nemení** (Mramor, sklo, `Button`).                                                                                |
+| Q2  | Sklo              | Na verejnom webe **iba** v hlavičke po scrolle a v lightboxe. Karty, formulár ani pätička nie sú sklenené. **Rovnako administrácia**: Lesk je jednotný vzhľad webu aj administrácie (§ 7a).                                                     |
 | Q3  | Farba             | Jediný akcent je **modrá BKS z loga**. Žiadne farebné posledné slovo nadpisu. Bronz z prvého návrhu je zrušený: odkláňal sa od značky.                                                                                                          |
 | Q4  | Fotky             | Bez rámikov (passepartout) a bez tieňov, rohy 0–2 px.                                                                                                                                                                                           |
 | Q5  | Podklad           | Plochý chladný kameň (perla) a nad ním vrstva svetla, **šikmý svetlík** (§ 4.1). Mramor so žilkami a farebné škvrny (`MarbleBackdrop`, `--glow-*`) z verejného webu odchádzajú.                                                                 |
@@ -49,7 +49,7 @@ Tomáš chce progresívny dizajn s wow efektom na vysokej úrovni. **Technická 
 
 ## 3. Tokeny
 
-Tokeny Lesku platia **iba vo verejnom webe**: zapíšu sa do `layout.css` pod selektor koreňového prvku `(web)/+layout.svelte` (napr. `[data-theme='lesk']`). Administrácia ďalej číta pôvodné hodnoty z `:root`. Komponenty používajú výhradne sémantické tokeny, priame farby sú zakázané (`CLAUDE.md`).
+Tokeny Lesku platia **pre celý projekt**, web aj administráciu: zapíšu sa do `:root` v `layout.css` a pôvodné hodnoty Mramoru (teplý podklad, zafírový `--primary`) odchádzajú. Komponenty používajú výhradne sémantické tokeny, priame farby sú zakázané (`CLAUDE.md`).
 
 ### 3.1 Farby
 
@@ -157,7 +157,7 @@ Opakujúci sa markup je jeden komponent (`CLAUDE.md`). Texty sú z `src/lib/cont
 
 ### 5.1 Tlačidlá
 
-Atóm `Button` dostane dve nové varianty pre verejný web. Varianty administrácie (`primary`, `glass`, `link`) sa nemenia.
+Atóm `Button` dostane dve nové varianty (`tile`, `line`), ktoré používa web aj administrácia. Staré varianty administrácie (`primary`, `glass`) odchádzajú podľa § 7a.
 
 - **`tile` (primárne):** `<a>` alebo `<button>` s dvoma dlaždicami (text + šípka) a medzerou 2 px vo farbe `--background` ako škárou.
   - Výška 52 px, `wide` 56 px (dock, mobilné menu), `sm` 44 px (hlavička).
@@ -221,20 +221,17 @@ Záverečná výzva nie je všade ten istý blok. Každá stránka má jednu vet
 | Dlhé texty                           | Názov fotky v dlaždici 1 riadok s výpustkou, v lightboxe max 2 riadky. Názov služby sa zalomí. Testovať s „Rekonštrukcia kúpeľne a WC v rodinnom dome, veľkoformát 120×280, Bratislava-Petržalka“. |
 | 404 / chyba                          | Jednoduchá stránka v rovnakom layoute s odkazmi na galériu a kontakt.                                                                                                                              |
 
-## 7a. Administrácia (Mramor)
+## 7a. Administrácia (Lesk)
 
-Administrácia (`/admin`) Lesk nepreberá a ostáva v smere **Mramor**. Pôvodná špecifikácia Mramoru (`.scratch/dizajn-smer/`) je zmazaná 2026-12-14 a celý text je v histórii gitu. Pre administráciu platí:
+Administrácia (`/admin`) preberá Lesk, aby web a administrácia vyzerali jednotne (rozhodnutie Tomáša 2026-12-14, nahrádza pôvodné L-Q4). Smer Mramor (sklenené karty, zafírové prechody) odchádza aj z administrácie. Pôvodná špecifikácia Mramoru (`.scratch/dizajn-smer/`) je zmazaná a celý text je v histórii gitu. Pre administráciu platí:
 
-- **Tokeny:** pôvodné hodnoty v `:root` v `layout.css`: teplý svetlý podklad, `--primary` `oklch(0.5 0.13 262)`, `--brand` `#3c65b1`, písmo Manrope. Tokeny Lesku sa do administrácie nedostanú (riziko 5).
-- **Sklo je predvolené.**
-  - Nové ovládacie prvky a dialógy používajú utility `glass` (mliečna výplň), `glass-strong` (nad fotkami a v dialógoch, kvôli kontrastu ≥ 4.5:1) a `hover:glass-lifted`, prípadne existujúce atómy `GlassPanel`, `Popover`, `IconButton` a `Button variant="glass"`.
-  - Nie plné `bg-card` / `bg-background` boxy.
-  - Bez podpory `backdrop-filter` je plocha plná.
-- **Tlačidlá:**
-  - `Button` s variantmi `primary` (zafírový prechod), `glass`, `link` a `danger`, veľkosti `xs`–`lg`. V dialógoch malé `xs`, v kartách ikonové tlačidlá namiesto textových.
-  - Všetko, čo maže, je červené: `Button variant="danger"`, `IconButton tone="danger"`.
-- **Rozloženie:** kompaktné, bez veľkých tlačidiel a dlhého scrollovania. Sekcie cez `AdminPanel` a `AdminSection`, polia cez spoločný štýl `atoms/field.ts`.
-- **Spoločné s webom:** `Button`, `field.ts` a `layout.css` používa aj web. Úprava pre Lesk nesmie zmeniť vzhľad administrácie, overuje sa screenshotom pred a po.
+- **Tokeny:** rovnaké ako web (§ 3), jeden súbor hodnôt v `:root`. Žiadny samostatný scope pre administráciu.
+- **Bez skla.** Sklo ostáva iba v hlavičke webu a v lightboxe (Q2), takže `glass`, `glass-strong`, `GlassPanel` a `Button variant="glass"` administrácia prestáva používať. Plochy sú ploché dlaždice z kameňa (`--surface`) so škárou a hairline. Zrnitosť a svetlík sa v administrácii nepoužívajú.
+- **Tlačidlá:** varianty z § 5.1 (glazované dlaždice spojené škárou, sekundárna akcia ako text s linkou). Pre husté ovládanie (dialógy, karty) zostáva kompaktná veľkosť a ikonové tlačidlá. Všetko, čo maže, je červené (`--destructive`).
+- **Písmo:** Manrope pre ovládacie prvky a text. Bodoni Moda iba pre veľké nadpisy stránok administrácie (§ 9, riziko 6: nepoužívať pod `h2`).
+- **Rozloženie:** ostáva kompaktné, bez dlhého scrollovania. Sekcie cez `AdminPanel` a `AdminSection`, polia cez spoločný štýl `atoms/field.ts`.
+- **Spoločné s webom:** `Button`, `field.ts` a `layout.css` používa web aj administrácia. Zmena sa overuje screenshotom administrácie pred a po. Cieľom je zmena smerom k Lesku, nie rozbitie rozloženia.
+- **Poradie:** administrácia sa prerába až po verejnom webe (po tikete 05), aby sa najprv ustálili atómy.
 
 ## 8. Technické požiadavky a rozpočty
 
@@ -258,7 +255,7 @@ Ciele (Q8). Ak sa nedajú splniť, rozhoduje Tomáš.
 2. **Kladenie je plochá farba nad fotkou.** Pri pohybe svetlíka za fotkou môžu bunky na chvíľu vyzerať ako „diery“. Sú krátke (< 1.5 s), sledovať pri review.
 3. **Svetlík na veľmi širokom monitore** sa môže dostať pod text. Škáry preto miznú po prvej obrazovke a obsah je obmedzený na 100 rem.
 4. **View Transitions** chýbajú v starších Safari a Firefoxe. Fallback je okamžité otvorenie, nikdy rozbitý stav.
-5. **Tokeny len pre web.** Ak by sa tokeny Lesku zapísali do `:root`, zmenila by sa aj administrácia (Q2). Scope sa musí overiť screenshotom administrácie.
+5. **Zmena tokenov v `:root` zasiahne aj administráciu.** Dokiaľ sa neprerobí podľa § 7a, môže byť rozbitá (kontrast, sklo na ploche bez svetlíka). Opatrenie: tokeny a administrácia sa nasadzujú spolu a overia sa screenshotom administrácie.
 6. **Bodoni na malých veľkostiach** je kontrastné písmo a pod ~28 px trpí čitateľnosť. Preto ho nepoužívať pod `h2`, okrem veľkých odkazov v menu.
 
 ## 10. Otvorené otázky
@@ -268,13 +265,13 @@ Ciele (Q8). Ak sa nedajú splniť, rozhoduje Tomáš.
 | L-Q1 | Ostáva `Grain` (zrnitosť) na kameni?                           | Áno, ak ho na screenshote nevidno ako špinu. Inak sa odstráni.       |
 | L-Q2 | Pätička: jeden riadok kontaktov, alebo veľký blok „Ozvite sa“? | Veľký blok bez skla, telefón v Manrope 600.                          |
 | L-Q3 | Dostane `/galeria` filter alebo zoradenie?                     | Nie (hlavná špecifikácia: jedna stena).                              |
-| L-Q4 | Majú tokeny Lesku neskôr prejsť aj do administrácie?           | Nie teraz. Samostatné rozhodnutie po spustení webu.                  |
+| L-Q4 | Majú tokeny Lesku prejsť aj do administrácie?                  | Áno (2026-12-14), viď § 7a.                                          |
 | L-Q5 | Ktoré fotky sú v galérii veľké?                                | Prvá a potom každá 10., striedavo vľavo a vpravo. Majiteľ to nevolí. |
 | L-Q6 | Zobrazí sa na mobile „Zavolať“ aj v hlavičke?                  | Nie, iba v docku a v menu. Hlavička ostáva čistá.                    |
 
 ## 11. Akceptačné kritériá
 
-- [ ] Verejný web používa tokeny z § 3 a administrácia sa vizuálne nezmenila (screenshot pred a po).
+- [ ] Verejný web aj administrácia používajú tokeny z § 3 a § 7a. Administrácia nemá sklo ani zafírové prechody a nič nepreteká (screenshot pred a po).
 - [ ] Žiadna priama farba v `src/routes` a `src/lib/components` mimo `ui/`.
 - [ ] Na verejnom webe nie je eyebrow, farebné posledné slovo, gradientová pill ani sklenená karta.
 - [ ] Štyri wow momenty z § 4 fungujú v Chromium. V prehliadači bez podpory (Firefox) je statický, úplný stav bez chýb v konzole.
