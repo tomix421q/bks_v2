@@ -16,7 +16,7 @@
 <ul class="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
 	{#each services as s, i (s.name)}
 		<li {@attach reveal((i % 4) * 80)} class="flex first:md:col-span-2">
-			<GlassCard interactive class="flex w-full flex-col p-6 md:p-7">
+			<GlassCard interactive class="flex w-full flex-col p-5 md:p-7">
 				<h3
 					class={cn(
 						'font-medium tracking-[-0.02em] transition-colors duration-300 group-hover/card:text-primary',
@@ -30,7 +30,7 @@
 				</p>
 				{#if s.spec}
 					<!-- Spacer keeps the figures of one row on the same line. -->
-					<span aria-hidden="true" class="min-h-6 grow"></span>
+					<span aria-hidden="true" class="min-h-4 grow md:min-h-6"></span>
 					<p class="border-t border-hairline pt-4 text-3xl text-figure text-primary">
 						{s.spec}
 					</p>

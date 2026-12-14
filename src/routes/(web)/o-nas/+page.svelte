@@ -16,7 +16,7 @@
 
 <PageIntro title={P.heading} />
 
-<section class="page-container grid gap-8 pt-16 pb-24 md:grid-cols-12 md:pt-24 md:pb-40">
+<section class="page-container grid gap-8 pt-after-intro pb-24 md:grid-cols-12 md:pb-40">
 	<div class="md:col-span-6">
 		<!-- aboutHtml comes from the seed or from the admin, which sanitizes it on save (saveAbout). -->
 		<div class={RICH_TEXT_CLASS}>

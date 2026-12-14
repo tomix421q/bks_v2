@@ -146,6 +146,11 @@
 	--spacing-stack: clamp(1.5rem, 1.29rem + 1.07vw, 2.25rem); /* 24 → 36 px, heading to content */
 	--spacing-section: clamp(4rem, 2.86rem + 5.71vw, 8rem); /* 64 → 128 px */
 	--spacing-section-lg: clamp(6rem, 4.86rem + 5.71vw, 10rem); /* 96 → 160 px */
+	--spacing-after-intro: clamp(
+		2.5rem,
+		2.07rem + 2.14vw,
+		4rem
+	); /* 40 → 64 px, first section under a page intro */
 	--spacing-intro: clamp(8rem, 7.43rem + 2.86vw, 10rem); /* 128 → 160 px, below the floating nav */
 
 	--ease-spring: cubic-bezier(0.32, 0.72, 0, 1);

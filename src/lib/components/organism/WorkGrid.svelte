@@ -3,7 +3,7 @@
 	1 column with captions (default, also without JS) and 2 columns without captions.
 -->
 <script lang="ts">
-	import { onMount, tick } from 'svelte';
+	import { onMount, tick, type Snippet } from 'svelte';
 	import { prefersReducedMotion } from 'svelte/motion';
 	import Grid2x2 from '@lucide/svelte/icons/grid-2x2';
 	import Square from '@lucide/svelte/icons/square';
@@ -13,8 +13,24 @@
 	import WorkCard from '$lib/components/atoms/WorkCard.svelte';
 	import Lightbox from '$lib/components/organism/Lightbox.svelte';
 
-	/** `eagerCount`: how many of the first photos load at once (the rest is lazy). */
-	let { photos, eagerCount = 0 }: { photos: Photo[]; eagerCount?: number } = $props();
+	/**
+	 * `eagerCount`: how many of the first photos load at once (the rest is lazy).
+	 * `tail`: a card after the last photo. It fills the empty cells of the last row (2 columns
+	 * from `sm`, 3 from `md`) and is hidden where that row is already full.
+	 */
+	let {
+		photos,
+		eagerCount = 0,
+		tail
+	}: { photos: Photo[]; eagerCount?: number; tail?: Snippet } = $props();
+
+	const tailClass = $derived(
+		[
+			photos.length % 2 ? 'sm:block' : 'sm:hidden',
+			photos.length % 3 ? 'md:block' : 'md:hidden',
+			photos.length % 3 === 1 ? 'md:col-span-2' : ''
+		].join(' ')
+	);
 
 	// Open photo of the lightbox; the tiles link to the largest variant for visitors without JS.
 	let openIndex = $state<number | null>(null);
@@ -101,6 +117,11 @@
 			/>
 		</li>
 	{/each}
+	{#if tail}
+		<li {@attach reveal((photos.length % 3) * 80)} class="flex {tailClass}">
+			{@render tail()}
+		</li>
+	{/if}
 </ul>
 
 <Lightbox {photos} bind:index={openIndex} />

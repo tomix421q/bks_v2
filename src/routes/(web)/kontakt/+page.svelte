@@ -15,7 +15,7 @@
 
 <PageIntro title={P.title} lead={P.lead} />
 
-<section class="page-container grid gap-12 pt-section pb-section-lg md:grid-cols-12">
+<section class="page-container grid gap-12 pt-after-intro pb-section-lg md:grid-cols-12">
 	<ContactDetails {company} class="md:col-span-5" />
 	<ContactForm {form} {company} class="md:col-span-7" />
 </section>

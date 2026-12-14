@@ -36,4 +36,8 @@
 	};
 </script>
 
-<span {@attach count} class="tabular-nums {className ?? ''}">{shown}</span>
+<!-- Screen readers get the final value once; the changing digits are hidden from them. -->
+<span {@attach count} class="tabular-nums {className ?? ''}">
+	<span class="sr-only">{value}</span>
+	<span aria-hidden="true">{shown}</span>
+</span>

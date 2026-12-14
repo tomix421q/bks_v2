@@ -134,63 +134,68 @@ export const GALLERY_TEXT = {
 	moreLabel: 'Ďalšie fotky',
 	empty: 'Fotky práve dopĺňame.',
 	emptyContact: 'Napíšte nám',
+	/** Card after the last photo of the wall. */
+	similarProject: 'Máte podobný projekt?',
 	captionTooLong: (max: number) => `Popis môže mať najviac ${max} znakov.`,
 	photoNotFound: 'Táto fotka už v galérii nie je. Obnovte stránku.'
 };
 
 export const PHOTOS: Photo[] = [
 	{
-		src: '/koncept/17.jpg',
+		src: '/koncept/17.webp',
 		title: 'Kúpeľňa v betónovom dizajne',
 		alt: 'Kúpeľňa s veľkoformátovým obkladom v betónovom dizajne a sklenenou sprchovou stenou'
 	},
 	{
-		src: '/koncept/18.jpg',
+		src: '/koncept/18.webp',
 		title: 'Sprcha s mramorom',
 		alt: 'Sprcha s mramorovým obkladom a podlahovým žľabom'
 	},
 	{
-		src: '/koncept/15.jpg',
+		src: '/koncept/15.webp',
 		title: 'Kúpeľňa s dreveným pultom',
 		alt: 'Kúpeľňa s dreveným umývadlovým pultom a betónovou dlažbou'
 	},
 	{
-		src: '/koncept/23.jpg',
+		src: '/koncept/23.webp',
 		title: 'Sprchový kút',
 		alt: 'Sprchový kút s antracitovým obkladom a dekoratívnou dlažbou'
 	},
 	{
-		src: '/koncept/13.jpg',
+		src: '/koncept/13.webp',
 		title: 'WC s tmavou stenou',
 		alt: 'WC s lesklým obkladom a tmavou stenou za závesným WC'
 	},
 	{
-		src: '/koncept/22.jpg',
+		src: '/koncept/22.webp',
 		title: 'Chodba vo veľkoformáte',
 		alt: 'Chodba s veľkoformátovou lesklou dlažbou'
 	},
 	{
-		src: '/koncept/12.jpg',
+		src: '/koncept/12.webp',
 		title: 'Sprcha s 3D obkladom',
 		alt: 'Sprcha so štruktúrovaným 3D obkladom'
 	},
 	{
-		src: '/koncept/3.jpg',
+		src: '/koncept/3.webp',
 		title: 'Mramorový veľkoformát',
 		alt: 'Veľkoformátový obklad v imitácii mramoru počas realizácie'
 	}
 ];
 
-// `seoTitle` and `description` are for search results and shared links (see `SeoHead`),
-// with a local focus on Bratislava; `title` is the visible page heading.
-/** Image of shared links until the owner uploads a hero or gallery photo (`static/koncept/17.jpg`). */
+/**
+ * Image of shared links until the owner uploads a hero or gallery photo. The full-size JPEG, not
+ * the small WebP of the page: share previews want the larger and more widely supported file.
+ */
 export const DEFAULT_SHARE_IMAGE = {
-	src: PHOTOS[0].src,
+	src: '/koncept/17.jpg',
 	width: 1050,
 	height: 1400,
 	alt: PHOTOS[0].alt
 };
 
+// `seoTitle` and `description` are for search results and shared links (see `SeoHead`),
+// with a local focus on Bratislava; `title` is the visible page heading.
 export const PAGES = {
 	home: {
 		title: 'Obkladačské práce Bratislava a okolie',

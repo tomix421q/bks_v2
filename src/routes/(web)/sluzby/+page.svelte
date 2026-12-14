@@ -15,7 +15,7 @@
 
 <PageIntro title={P.title} lead={P.lead} />
 
-<section class="page-container pt-section">
+<section class="page-container pt-after-intro">
 	<h2 {@attach reveal()} class="text-base font-medium">{P.listHeading}</h2>
 	<div class="mt-4"><ServiceList services={data.content.services} /></div>
 </section>
@@ -23,8 +23,10 @@
 <section class="page-container pt-section pb-section-lg">
 	<div {@attach reveal()}>
 		<h2 class="text-heading">{P.extrasHeading}</h2>
-		<ul class="mt-6 grid max-w-3xl gap-x-8 gap-y-2 text-lg text-muted-foreground sm:grid-cols-2">
-			{#each data.content.extras as e (e)}<li>{e}</li>{/each}
+		<ul class="mt-6 grid max-w-3xl gap-x-10 text-lg text-muted-foreground sm:grid-cols-2">
+			{#each data.content.extras as e (e)}
+				<li class="border-t border-hairline py-3">{e}</li>
+			{/each}
 		</ul>
 	</div>
 	<div {@attach reveal()} class="mt-stack">

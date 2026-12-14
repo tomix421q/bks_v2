@@ -14,7 +14,7 @@
 
 <PageIntro title={P.title} lead={P.lead} />
 
-<article class="page-container max-w-3xl pt-section pb-section-lg">
+<article class="page-container max-w-3xl pt-after-intro pb-section-lg">
 	{#each sections as s (s.heading)}
 		<section class="mb-10">
 			<h2 class="text-2xl font-semibold">{s.heading}</h2>
