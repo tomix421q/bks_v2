@@ -9,7 +9,7 @@ Verejný prezentačný web obkladačskej firmy BKS. Má tri ciele:
 Nahrádza starý Next.js web na <https://bks-obkladacskeprace.sk/>.
 
 - **Hlavná špecifikácia:** [`.scratch/bks-web/spec.md`](.scratch/bks-web/spec.md). Pred každou väčšou zmenou si ju prečítaj.
-- **Dizajn:** [`.scratch/dizajn-lesk/spec.md`](.scratch/dizajn-lesk/spec.md) (verejný web; administrácia v § 7a).
+- **Dizajn:** [`.scratch/dizajn-lesk/spec.md`](.scratch/dizajn-lesk/spec.md) (web aj administrácia, administrácia v § 7a).
 - **Rozhodnutia:** [`docs/adr/`](docs/adr/).
 - **Doménové pojmy:** [`GLOSSARY.md`](GLOSSARY.md).
 
@@ -40,7 +40,7 @@ SvelteKit 2 + Svelte 5 (runes), TypeScript, `adapter-node`, Drizzle ORM + SQLite
 - **Zákaz duplicity UI:** nekopíruj bloky markupu. Opakovanú kartu, sekciu alebo zoznam sprav ako jeden komponent s `$props()` alebo snippetmi.
 - **Farby:** iba sémantické tokeny z témy (`bg-background`, `bg-card`, `text-primary`, `text-muted-foreground`, `border-border`, `chart-*`). Priame farby ako `bg-blue-500` sú zakázané.
 - **Nový univerzálny komponent:** najprv navrhni riešenie v chate, potom ho vytvor v `components/atoms/`.
-- **Dizajn:** verejný web má smer „Lesk“ (chladný kameň, svetlík, nadpisy v Bodoni Moda, ostré fotky so škárou, tlačidlá ako dlaždice, sklo iba v hlavičke a lightboxe). Administrácia ostáva v smere „Mramor“ (sklenené karty). Tokeny Lesku platia iba vo `(web)`. Dizajn nemeň plošne bez dohody.
+- **Dizajn:** verejný web má smer „Lesk“ (chladný kameň, svetlík, nadpisy v Bodoni Moda, ostré fotky so škárou, tlačidlá ako dlaždice, sklo iba v hlavičke a lightboxe). Rovnaký smer platí aj pre administráciu (od 2026-12-14, jeden súbor tokenov v `:root`, bez skla, tlačidlá `solid` a `line`, nadpisy stránok v Bodoni Moda, rozloženie kompaktné). Dizajn nemeň plošne bez dohody.
 - **Responzivita a pohyb:** všetko mobile-first. Animácie musia rešpektovať `prefers-reduced-motion`.
 
 ## Kontext pre code review
