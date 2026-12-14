@@ -3,7 +3,7 @@
 Status: ready-for-agent
 
 > Pojmy podľa [`GLOSSARY.md`](../../GLOSSARY.md). Rozhodnutia s dlhodobým dopadom sú v [`docs/adr/`](../../docs/adr/).
-> Vizuálna stránka (tokeny, komponenty, stavy) je v [`.scratch/dizajn-smer/spec.md`](../dizajn-smer/spec.md). Táto špecifikácia ju neopakuje.
+> Vizuálna stránka (tokeny, komponenty, stavy) je v [`.scratch/dizajn-lesk/spec.md`](../dizajn-lesk/spec.md) (smer Lesk, od 2026-12-14). Administrácia ostáva v Mramore podľa [`.scratch/dizajn-smer/spec.md`](../dizajn-smer/spec.md). Táto špecifikácia ich neopakuje.
 
 ## Problém
 
@@ -254,7 +254,7 @@ Ukážková tabuľka `task` sa odstráni.
 
 ### Dizajn
 
-Riadi sa [`.scratch/dizajn-smer/spec.md`](../dizajn-smer/spec.md). Tokeny, komponenty a stavy prázdnej galérie, načítania a chýb formulára sú tam. Dizajn sa bude ešte vylepšovať, preto ho táto špecifikácia nezamyká.
+Verejný web sa riadi [`.scratch/dizajn-lesk/spec.md`](../dizajn-lesk/spec.md), administrácia [`.scratch/dizajn-smer/spec.md`](../dizajn-smer/spec.md) (§ M). Tokeny, komponenty a stavy prázdnej galérie, načítania a chýb formulára sú tam. Dizajn sa bude ešte vylepšovať, preto ho táto špecifikácia nezamyká.
 
 ## Testovacie rozhodnutia
 

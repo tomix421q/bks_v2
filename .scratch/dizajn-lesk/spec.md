@@ -23,27 +23,29 @@ Tomáš chce progresívny dizajn s wow efektom na vysokej úrovni. **Technická 
 
 ## 2. Rozhodnutia
 
-| #   | Oblasť            | Rozhodnutie                                                                                                                                                                                                             |
-| --- | ----------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Q1  | Písmo nadpisov    | **Bodoni Moda** (variabilná, optický rez). Porovnané v prototype s Brygada 1918 a Libre Bodoni. Laditeľné tak, aby „nebolelo oči“, viď § 3.2. Telo ostáva **Manrope**.                                                  |
-| Q2  | Sklo              | Na verejnom webe **iba** v hlavičke po scrolle a v lightboxe. Karty, formulár ani pätička nie sú sklenené. **Administrácia sa nemení** (Mramor, sklo, `Button`).                                                        |
-| Q3  | Farba             | Jediný akcent je **modrá BKS z loga**. Žiadne farebné posledné slovo nadpisu. Bronz z prvého návrhu je zrušený: odkláňal sa od značky.                                                                                  |
-| Q4  | Fotky             | Bez rámikov (passepartout) a bez tieňov, rohy 0–2 px.                                                                                                                                                                   |
-| Q5  | Podklad           | Plochý chladný kameň (perla) a nad ním vrstva svetla, **šikmý svetlík** (§ 4.1). Mramor so žilkami a farebné škvrny (`MarbleBackdrop`, `--glow-*`) z verejného webu odchádzajú.                                         |
-| Q6  | Postup            | Najprv prototyp na dočasnej route, necommitnutý. Hotové 2026-12-14.                                                                                                                                                     |
-| Q7  | Dokumenty         | Nový priečinok `.scratch/dizajn-lesk/`. § M v starej špecifikácii je označený ako nahradený, tiket 20 je `wontfix`. `.scratch/dizajn-smer/` ostáva ako história.                                                        |
-| Q8  | Rozpočty          | Ciele, nie odporúčania: § 8.                                                                                                                                                                                            |
-| Q9  | Porovnanie písiem | Iba v prototype. Vo webe je jedno písmo nadpisov.                                                                                                                                                                       |
-| Q10 | Balíčky písiem    | `@fontsource-variable/bodoni-moda` ostáva. `@fontsource-variable/archivo` sa nepoužíva a pred implementáciou sa odstráni (zmena lockfile, schvaľuje Tomáš).                                                             |
-| Q11 | Tón               | Chladný kameň (hue 240) namiesto teplej béžovej. Béžová so serifom je klišé „editoriálneho AI webu“.                                                                                                                    |
-| Q12 | Druhý podpis      | **Škára** sa vracia ako motív: stena fotiek so 6 px škárou, deliace čiary, spoj v tlačidle, „kladenie“ v hero a škáry vo svetlíku.                                                                                      |
-| Q13 | Hero              | **Jedna dominantná fotka** (hlavná fotka z Vzhľadu) namiesto koláže. Na mobile je fotka hore, na desktope vpravo vedľa nadpisu.                                                                                         |
-| Q14 | Wow momenty       | Štyri a nie viac: kladenie v hero, svetlík, odhaľovanie steny fotiek, prechod fotky do lightboxu (§ 4).                                                                                                                 |
-| Q15 | Fotky             | Reálne fotky kúpeľní. Fotky v galérii treba vyčistiť: vodoznak „Shot on Mi 9 SE“, rebrík, vysávač. Toto je obsah pre majiteľa, nie kód.                                                                                 |
-| P1  | Navigácia         | Lišta cez celú šírku obsahu, nie plávajúca kapsula. Hore priehľadná, po scrolle matné sklo a hairline. Pri scrolle nadol sa skryje, pri scrolle nahor sa vráti. Na mobile je tlačidlo „Menu“ a menu cez celú obrazovku. |
-| P2  | Tlačidlá          | Primárne tlačidlo sú **dve glazované dlaždice spojené škárou** (text + šípka), nie pill. Sekundárna akcia je text s linkou ako škárou (§ 5.1).                                                                          |
-| P3  | Šírka obsahu      | Obsah má max. 92 rem (1472 px). Na širokých monitoroch sa kompozícia nerozpadne.                                                                                                                                        |
-| P4  | Mobil             | Asi 80 % návštevníkov je na mobile, mobil je prvý. Po odchode z hero sa dole objaví primárne tlačidlo (dock).                                                                                                           |
+| #   | Oblasť            | Rozhodnutie                                                                                                                                                                                                                                     |
+| --- | ----------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Q1  | Písmo nadpisov    | **Bodoni Moda** (variabilná, optický rez). Porovnané v prototype s Brygada 1918 a Libre Bodoni. Laditeľné tak, aby „nebolelo oči“, viď § 3.2. Telo ostáva **Manrope**.                                                                          |
+| Q2  | Sklo              | Na verejnom webe **iba** v hlavičke po scrolle a v lightboxe. Karty, formulár ani pätička nie sú sklenené. **Administrácia sa nemení** (Mramor, sklo, `Button`).                                                                                |
+| Q3  | Farba             | Jediný akcent je **modrá BKS z loga**. Žiadne farebné posledné slovo nadpisu. Bronz z prvého návrhu je zrušený: odkláňal sa od značky.                                                                                                          |
+| Q4  | Fotky             | Bez rámikov (passepartout) a bez tieňov, rohy 0–2 px.                                                                                                                                                                                           |
+| Q5  | Podklad           | Plochý chladný kameň (perla) a nad ním vrstva svetla, **šikmý svetlík** (§ 4.1). Mramor so žilkami a farebné škvrny (`MarbleBackdrop`, `--glow-*`) z verejného webu odchádzajú.                                                                 |
+| Q6  | Postup            | Najprv prototyp na dočasnej route, necommitnutý. Hotové 2026-12-14.                                                                                                                                                                             |
+| Q7  | Dokumenty         | Nový priečinok `.scratch/dizajn-lesk/`. § M v starej špecifikácii je označený ako nahradený, tiket 20 je `wontfix`. `.scratch/dizajn-smer/` ostáva ako história.                                                                                |
+| Q8  | Rozpočty          | Ciele, nie odporúčania: § 8.                                                                                                                                                                                                                    |
+| Q9  | Porovnanie písiem | Iba v prototype. Vo webe je jedno písmo nadpisov.                                                                                                                                                                                               |
+| Q10 | Balíčky písiem    | `@fontsource-variable/bodoni-moda` ostáva. `@fontsource-variable/archivo` sa nepoužíva a pred implementáciou sa odstráni (zmena lockfile, schvaľuje Tomáš).                                                                                     |
+| Q11 | Tón               | Chladný kameň (hue 240) namiesto teplej béžovej. Béžová so serifom je klišé „editoriálneho AI webu“.                                                                                                                                            |
+| Q12 | Druhý podpis      | **Škára** sa vracia ako motív: stena fotiek so 6 px škárou, deliace čiary, spoj v tlačidle, „kladenie“ v hero a škáry vo svetlíku.                                                                                                              |
+| Q13 | Hero              | **Jedna dominantná fotka** (hlavná fotka z Vzhľadu) namiesto koláže. Na mobile je fotka hore, na desktope vpravo vedľa nadpisu.                                                                                                                 |
+| Q14 | Wow momenty       | Štyri a nie viac: kladenie v hero, svetlík, odhaľovanie steny fotiek, prechod fotky do lightboxu (§ 4).                                                                                                                                         |
+| Q15 | Fotky             | Reálne fotky kúpeľní. Fotky v galérii treba vyčistiť: vodoznak „Shot on Mi 9 SE“, rebrík, vysávač. Toto je obsah pre majiteľa, nie kód.                                                                                                         |
+| P1  | Navigácia         | Lišta cez celú šírku obsahu, nie plávajúca kapsula. Hore priehľadná, po scrolle matné sklo a hairline. Pri scrolle nadol sa skryje, pri scrolle nahor sa vráti. Na mobile je tlačidlo „Menu“ a menu cez celú obrazovku.                         |
+| P2  | Tlačidlá          | Primárne tlačidlo sú **dve glazované dlaždice spojené škárou** (text + šípka), nie pill. Sekundárna akcia je text s linkou ako škárou (§ 5.1).                                                                                                  |
+| P3  | Šírka obsahu      | Obsah má max. 92 rem (1472 px). Na širokých monitoroch sa kompozícia nerozpadne.                                                                                                                                                                |
+| P4  | Mobil             | Asi 80 % návštevníkov je na mobile, mobil je prvý. Po odchode z hero sa dole objaví primárne tlačidlo (dock). Ak má firma vyplnený telefón, dock má vedľa cenovej ponuky štvorcovú dlaždicu „Zavolať“ (`tel:`, hlavná špecifikácia, príbeh 10). |
+
+**Pojem „hero“:** horná časť úvodnej stránky (nadpis, úvodný text, akcie a hlavná fotka). Fotka sa vždy volá **hlavná fotka** ([`GLOSSARY.md`](../../GLOSSARY.md)), nie „hero fotka“.
 
 ## 3. Tokeny
 
@@ -112,7 +114,7 @@ Pevná vrstva pod obsahom (`position: fixed; z-index` pod obsahom, `pointer-even
 - **Pohyb:** celá plocha sa za 70 s posunie z `-12vw` na `22vw 4vh` a späť (`alternate`, ease-in-out), opacity 0.75 → 0.95. Pri skrytej karte prehliadača sa animácia pozastaví (`visibilitychange`).
 - **Bez podpory `scroll()`:** škáry ostanú, sú len slabšie (prijateľné).
 
-### 4.2 Kladenie (hero fotka)
+### 4.2 Kladenie (hlavná fotka)
 
 Nad hlavnou fotkou je mriežka 6 × 8 buniek vo farbe kameňa. Bunky zmiznú diagonálnou vlnou z ľavého horného rohu:
 
@@ -127,8 +129,11 @@ Nad hlavnou fotkou je mriežka 6 × 8 buniek vo farbe kameňa. Bunky zmiznú dia
 
 - **Mriežka:** 6 px škára, rohy 2 px, dlaždice 3:4.
   - Mobil: 2 stĺpce, veľké dlaždice cez oba stĺpce v 4:3.
-  - Desktop (≥ 900 px): 4 stĺpce, veľké dlaždice 2 × 2. Prvá je vľavo, šiesta začína v 3. stĺpci (striedanie).
-  - `grid-auto-flow: dense`, posledný riadok nesmie ostať osirelý.
+  - Desktop (≥ 900 px): 4 stĺpce, veľké dlaždice 2 × 2, striedavo vľavo a vpravo.
+  - `grid-auto-flow: dense`. Stena nesmie mať diery a posledný riadok doplní kontaktná dlaždica („Máte podobný projekt?“, už existuje z commitu 8de79fb).
+  - **Úvod:** 8 fotiek (hlavná špecifikácia), prvá je veľká, plus kontaktná dlaždica. Desktop: 4 + 7 + 1 = 12 polí (3 riadky). Mobil: 2 + 7 + 1 = 10 polí (5 riadkov).
+  - **Galéria:** prvá fotka je veľká a potom každá 10. fotka, striedavo vľavo a vpravo (L-Q5). Kontaktná dlaždica doplní posledný riadok.
+  - Prototyp mal 10 fotiek, z toho 2 veľké. To bolo iba kvôli ukážke, platí pravidlo vyššie.
 - **Odhalenie pri scrolle:** dlaždica sa „položí“ z rohu (`clip-path: inset(0 100% 100% 0)` → `inset(0)`) cez `animation-timeline: view()`. Stĺpce sú posunuté o 8 % (rozsahy `entry 0–70 %` až `entry 24–94 %`). Fotka sa v nej usadí zo `scale: 1.18` na 1. Iba v `@supports (animation-timeline: view())`.
 - **Myš:** dlaždica `scale: 1.03`, prejde lesk a zospodu sa vysunie popis (názov + miesto).
 - **Dotyk:** lesk prejde dlaždicou, keď ňou prechádza stred obrazovky (`cover 30–70 %`). Popis je viditeľný stále.
@@ -167,18 +172,18 @@ Na verejnom webe sa už nepoužíva `magnetic` (ťahanie ku kurzoru) ani gradien
 
 ### 5.2 Mapovanie na existujúce komponenty
 
-| Komponent                           | Zmena                                                                                                                                                                                                                                                                                                                                     |
-| ----------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `SiteHeader`                        | Lišta podľa P1. Logo (grafika + „BKS“), textové odkazy s linkou pri hoveri, `Button tile sm` „Cenová ponuka“. Výška 72 px, obsah zarovnaný na 92 rem. Mobil: „Menu“ s animovanou ikonou → celoobrazovkové menu s veľkými odkazmi v Bodoni a hairline, `Button tile wide` dole na dosah palca. Otvorené menu zamkne scroll, Esc ho zavrie. |
-| `SiteFooter`, `ContactDetails`      | Bez skla. Plná plocha na kameni, hairline navrchu, telefón a e-mail veľko (Manrope). Detaily sa doladia v tikete pätičky.                                                                                                                                                                                                                 |
-| `PhotoCollage`                      | Nahradí ho hero s jednou fotkou (`Hero` alebo úprava domovskej stránky) s kladením podľa § 4.2.                                                                                                                                                                                                                                           |
-| `WorkGrid`, `PhotoTile`, `WorkCard` | Stena fotiek podľa § 4.3. Bez rámika, bez tieňa, bez `tilt`. Kontaktná karta na konci steny (už existuje, doplnená pri vyplnení posledného riadku) dostane tvar dlaždice.                                                                                                                                                                 |
-| `ServiceList`                       | Riadky s hairline: mobil „názov … parameter“ na jednom riadku a popis pod ním, desktop 3 stĺpce `1.1fr 1.4fr 0.8fr`. Bez kariet a bez animácie riadkov.                                                                                                                                                                                   |
-| `SectionHeader`, `PageIntro`        | `h2`/`h1` v Bodoni vľavo, voliteľná akcia `line` vpravo. Bez `Eyebrow`.                                                                                                                                                                                                                                                                   |
-| `Lightbox`                          | Podľa § 4.4.                                                                                                                                                                                                                                                                                                                              |
-| `ContactForm`                       | Polia na plnom pozadí (bez skla), okraj `--grout`, rohy 2 px, focus modrý. Odoslanie cez `Button tile`. Kontrast labelov ≥ 4.5:1 (review hlásilo slabý kontrast).                                                                                                                                                                         |
-| Nové: `Skylight`                    | Atóm so svetlíkom podľa § 4.1, iba vo `(web)/+layout.svelte`.                                                                                                                                                                                                                                                                             |
-| Nové: `CtaDock`                     | Atóm docku na mobile: objaví sa, keď hero opustí obrazovku (IntersectionObserver, `rootMargin` −40 % dole). Skryje sa pri otvorenom menu a lightboxe a na šírke ≥ 900 px. Rešpektuje `safe-area-inset-bottom`.                                                                                                                            |
+| Komponent                           | Zmena                                                                                                                                                                                                                                                                                                                                                           |
+| ----------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `SiteHeader`                        | Lišta podľa P1. Logo (grafika + „BKS“), textové odkazy s linkou pri hoveri, `Button tile sm` „Cenová ponuka“. Výška 72 px, obsah zarovnaný na 92 rem. Mobil: „Menu“ s animovanou ikonou → celoobrazovkové menu s veľkými odkazmi v Bodoni a hairline, `Button tile wide` dole na dosah palca. Otvorené menu zamkne scroll, Esc ho zavrie.                       |
+| `SiteFooter`, `ContactDetails`      | Bez skla. Plná plocha na kameni, hairline navrchu, telefón a e-mail veľko (Manrope). Detaily sa doladia v tikete pätičky.                                                                                                                                                                                                                                       |
+| `PhotoCollage`                      | Nahradí ho hero s jednou fotkou (`Hero` alebo úprava domovskej stránky) s kladením podľa § 4.2.                                                                                                                                                                                                                                                                 |
+| `WorkGrid`, `PhotoTile`, `WorkCard` | Stena fotiek podľa § 4.3. Bez rámika, bez tieňa, bez `tilt`. Kontaktná karta na konci steny (už existuje, doplnená pri vyplnení posledného riadku) dostane tvar dlaždice.                                                                                                                                                                                       |
+| `ServiceList`                       | Riadky s hairline: mobil „názov … parameter“ na jednom riadku a popis pod ním, desktop 3 stĺpce `1.1fr 1.4fr 0.8fr`. Bez kariet a bez animácie riadkov.                                                                                                                                                                                                         |
+| `SectionHeader`, `PageIntro`        | `h2`/`h1` v Bodoni vľavo, voliteľná akcia `line` vpravo. Bez `Eyebrow`.                                                                                                                                                                                                                                                                                         |
+| `Lightbox`                          | Podľa § 4.4.                                                                                                                                                                                                                                                                                                                                                    |
+| `ContactForm`                       | Polia na plnom pozadí (bez skla), okraj `--grout`, rohy 2 px, focus modrý. Odoslanie cez `Button tile`. Kontrast labelov ≥ 4.5:1 (review hlásilo slabý kontrast).                                                                                                                                                                                               |
+| Nové: `Skylight`                    | Atóm so svetlíkom podľa § 4.1, iba vo `(web)/+layout.svelte`.                                                                                                                                                                                                                                                                                                   |
+| Nové: `CtaDock`                     | Atóm docku na mobile: objaví sa, keď hero opustí obrazovku (IntersectionObserver, `rootMargin` −40 % dole). Na podstránkach bez hero sa objaví po prvej obrazovke scrollu. Ak je vyplnený telefón, má vedľa `tile` dlaždicu „Zavolať“ (ikona + skrytý text). Skryje sa pri otvorenom menu a lightboxe a na šírke ≥ 900 px. Rešpektuje `safe-area-inset-bottom`. |
 
 **Z verejného webu odchádzajú:** `MarbleBackdrop`, `GlassCard`, `GlassPanel` (okrem hlavičky a lightboxu), `Eyebrow`, `SplitHeading` (akcent a lesk), `magnetic`, `spotlight`, `tilt`, passepartout `--photo-mat` a `--photo-shadow`. Ak ich administrácia nepoužíva, zmažú sa. Inak ostávajú iba pre ňu. `Grain` ostáva, ak neškodí kameňu: overí sa screenshotom.
 
@@ -187,9 +192,10 @@ Na verejnom webe sa už nepoužíva `magnetic` (ťahanie ku kurzoru) ani gradien
 Viacstránkový web podľa hlavnej špecifikácie (`/`, `/sluzby`, `/galeria`, `/o-nas`, `/kontakt`). Všetky majú rovnakú hlavičku, pätičku, svetlík a dock.
 
 1. **Domov:**
-   - hero (nadpis, úvod, `tile` + `line` „Pozrieť prácu“, hlavná fotka s kladením),
+   - hero (nadpis = slogan z DB, úvodný text, `tile` + `line` „Pozrieť prácu“, hlavná fotka s kladením),
+   - fakty z DB (napr. 25+ rokov) ako jeden riadok čísel s hairline (Manrope 600, `tabular-nums`, bez `CountUp` animácie), bez kariet,
    - Čo robíme (`ServiceList`),
-   - Ukážka práce (stena, prvých 10 fotiek v poradí galérie, akcia „Celá galéria“),
+   - Ukážka práce (stena, prvých 8 fotiek v poradí galérie + kontaktná dlaždica, akcia „Celá galéria“),
    - záver („Povedzte nám, čo plánujete“ + `tile`).
      Na mobile je fotka hore, 50svh, cez celú šírku.
 2. **Galéria:** `PageIntro` a celá stena. Lightbox listuje celou galériou. Pri desiatkach fotiek dávky („Zobraziť ďalšie“, funguje aj bez JS cez `?strana=`).
@@ -212,17 +218,17 @@ Platí [§ 7 starej špecifikácie](../dizajn-smer/spec.md#7-stavy) s týmito zm
 
 Ciele (Q8). Ak sa nedajú splniť, rozhoduje Tomáš.
 
-| Oblasť          | Cieľ                                                                                                                                                        |
-| --------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Lighthouse      | Mobil, produkčný build: výkon ≥ 90, prístupnosť 100, CLS < 0.1 na `/` a `/galeria`.                                                                         |
-| LCP             | Hero fotka `<picture>` s WebP `srcset` (mobil ~800 px, desktop 1600 px), `fetchpriority="high"`, bez lazy. `h1` sa nikdy neskrýva (`opacity`, `clip-path`). |
-| Fotky           | `srcset` a `sizes` pre stenu aj lightbox, `loading="lazy"`, `decoding="async"` mimo prvej obrazovky. Rozmery z DB, aby nebol posun layoutu.                 |
-| Písma           | Bodoni Moda self-hosted cez `@fontsource-variable`, iba latin a latin-ext, `font-display: swap`, preload rezu pre `h1`.                                     |
-| JS pohybu       | ≤ 15 kB (nav, dock, lightbox). Kladenie, svetlík, odhalenie aj lesk sú čisté CSS. Bez WebGL, Lenis a knižníc na smooth scroll.                              |
-| Bez JS          | Celý obsah viditeľný a navigácia funkčná (menu ako odkaz alebo `<details>`), dlaždica galérie vedie na fotku.                                               |
-| Reduced motion  | Úplne statické: žiadne kladenie, svetlík stojí, žiadne odhaľovanie, lesk ani morf.                                                                          |
-| Výška obrazovky | `svh`/`dvh` namiesto `vh` všade, kde záleží na lište prehliadača (hero, lightbox).                                                                          |
-| Prehliadače     | Overiť v Chromium, Safari (iOS) a Firefoxe. Firefox zatiaľ nemá `animation-timeline`, musí dostať statický stav.                                            |
+| Oblasť          | Cieľ                                                                                                                                                          |
+| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Lighthouse      | Mobil, produkčný build: výkon ≥ 90, prístupnosť 100, CLS < 0.1 na `/` a `/galeria`.                                                                           |
+| LCP             | Hlavná fotka `<picture>` s WebP `srcset` (mobil ~800 px, desktop 1600 px), `fetchpriority="high"`, bez lazy. `h1` sa nikdy neskrýva (`opacity`, `clip-path`). |
+| Fotky           | `srcset` a `sizes` pre stenu aj lightbox, `loading="lazy"`, `decoding="async"` mimo prvej obrazovky. Rozmery z DB, aby nebol posun layoutu.                   |
+| Písma           | Bodoni Moda self-hosted cez `@fontsource-variable`, iba latin a latin-ext, `font-display: swap`, preload rezu pre `h1`.                                       |
+| JS pohybu       | ≤ 15 kB (nav, dock, lightbox). Kladenie, svetlík, odhalenie aj lesk sú čisté CSS. Bez WebGL, Lenis a knižníc na smooth scroll.                                |
+| Bez JS          | Celý obsah viditeľný a navigácia funkčná (menu ako odkaz alebo `<details>`), dlaždica galérie vedie na fotku.                                                 |
+| Reduced motion  | Úplne statické: žiadne kladenie, svetlík stojí, žiadne odhaľovanie, lesk ani morf.                                                                            |
+| Výška obrazovky | `svh`/`dvh` namiesto `vh` všade, kde záleží na lište prehliadača (hero, lightbox).                                                                            |
+| Prehliadače     | Overiť v Chromium, Safari (iOS) a Firefoxe. Firefox zatiaľ nemá `animation-timeline`, musí dostať statický stav.                                              |
 
 ## 9. Riziká
 
@@ -235,12 +241,14 @@ Ciele (Q8). Ak sa nedajú splniť, rozhoduje Tomáš.
 
 ## 10. Otvorené otázky
 
-| #    | Otázka                                                         | Default                                                        |
-| ---- | -------------------------------------------------------------- | -------------------------------------------------------------- |
-| L-Q1 | Ostáva `Grain` (zrnitosť) na kameni?                           | Áno, ak ho na screenshote nevidno ako špinu. Inak sa odstráni. |
-| L-Q2 | Pätička: jeden riadok kontaktov, alebo veľký blok „Ozvite sa“? | Veľký blok bez skla, telefón v Manrope 600.                    |
-| L-Q3 | Dostane `/galeria` filter alebo zoradenie?                     | Nie (hlavná špecifikácia: jedna stena).                        |
-| L-Q4 | Majú tokeny Lesku neskôr prejsť aj do administrácie?           | Nie teraz. Samostatné rozhodnutie po spustení webu.            |
+| #    | Otázka                                                         | Default                                                              |
+| ---- | -------------------------------------------------------------- | -------------------------------------------------------------------- |
+| L-Q1 | Ostáva `Grain` (zrnitosť) na kameni?                           | Áno, ak ho na screenshote nevidno ako špinu. Inak sa odstráni.       |
+| L-Q2 | Pätička: jeden riadok kontaktov, alebo veľký blok „Ozvite sa“? | Veľký blok bez skla, telefón v Manrope 600.                          |
+| L-Q3 | Dostane `/galeria` filter alebo zoradenie?                     | Nie (hlavná špecifikácia: jedna stena).                              |
+| L-Q4 | Majú tokeny Lesku neskôr prejsť aj do administrácie?           | Nie teraz. Samostatné rozhodnutie po spustení webu.                  |
+| L-Q5 | Ktoré fotky sú v galérii veľké?                                | Prvá a potom každá 10., striedavo vľavo a vpravo. Majiteľ to nevolí. |
+| L-Q6 | Zobrazí sa na mobile „Zavolať“ aj v hlavičke?                  | Nie, iba v docku a v menu. Hlavička ostáva čistá.                    |
 
 ## 11. Akceptačné kritériá
 
