@@ -134,7 +134,7 @@
 		align-items: center;
 		gap: 2rem;
 		height: 4.5rem;
-		padding-inline: max(var(--pad, 1.25rem), calc((100% - 92rem) / 2));
+		padding-inline: max(var(--pad, 1.25rem), calc((100% - 100rem) / 2));
 		border-bottom: 1px solid transparent;
 		view-transition-name: site-header;
 		transition:

@@ -249,10 +249,10 @@
 	padding-inline: clamp(1rem, 0.14rem + 4.29vw, 4rem);
 }
 
-/* Lesk content width (spec P3): 92 rem, aligned with the header. Public web only. */
+/* Lesk content width (spec P3): 100 rem, aligned with the header. Public web only. */
 @utility web-container {
 	@apply mx-auto w-full;
-	max-width: calc(92rem + 2 * var(--pad));
+	max-width: calc(100rem + 2 * var(--pad));
 	padding-inline: var(--pad);
 }
 /* A Lesk section: hairline on top, generous space inside (put it inside a web-container). */
@@ -324,8 +324,7 @@
 @utility text-hero {
 	font-size: clamp(2.6rem, 11vw, 3.4rem);
 	@media (width >= 900px) {
-		/* Spec says 5.75rem; 5.25rem keeps "najnáročnejších…" inside its column at 2560 px. */
-		font-size: clamp(3.25rem, 5.3vw, 5.25rem);
+		font-size: clamp(3.25rem, 5.3vw, 5.75rem);
 	}
 }
 @utility text-section {
