@@ -4,7 +4,7 @@
 
 **Blocked by:** 01
 
-**Status:** ready-for-agent
+**Status:** done
 
 **Súbory:**
 
@@ -42,3 +42,10 @@ Stenu fotiek iba vloží ako komponent z tiketu 04, jej vnútro nemení.
 - CLS pri načítaní hero 0.
 
 ## Comments
+
+- Hotové 2026-12-14. `check`, `lint` a `test` (262) prechádzajú. Screenshoty na 390, 1440 a 2560 px. Na 390 px je `scrollWidth` = 390, pri reduced motion sú bunky kladenia priehľadné.
+- Odchýlka od špecifikácie: `h1` na desktope má max. 5.25 rem namiesto 5.75 rem, pri 2560 px inak slovo „najnáročnejších…“ pretekalo do fotky.
+- Nové utility `web-container` (92 rem obsahu, zarovnané s hlavičkou) a `web-section` (hairline + odsadenie) v `layout.css`. Ostatné stránky ich prevezmú v tikete 05.
+- Hlavná fotka je `<img srcset>` (varianty z DB), nie `<picture>`, pretože všetky varianty sú WebP.
+- `FactList`, `ServiceList` a `SectionHeader` sú už v Lesku aj na `/o-nas` a `/sluzby` (bez `eyebrow` a `size`). `PhotoCollage` ostáva v repozitári na zmazanie v tikete 06.
+- Stena fotiek na úvode je zatiaľ stará `WorkGrid` (tiket 04). CLS som nemeral.

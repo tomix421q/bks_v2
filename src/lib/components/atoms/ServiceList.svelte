@@ -1,41 +1,73 @@
 <!--
-	Services as glass cards (concept Mramor): name and description, with the parameter as a large
-	light figure at the foot of the card, the one detail that carries the craft. 1 column on
-	mobile, 2 from `md`, 4 from `lg` with the first card twice as wide, so 7 services fill two even
-	rows. Cards are revealed with a stagger and light up under the cursor (GlassCard).
+	Services as rows with hairlines (direction Lesk, spec § 5.2). Phone: name and parameter share a
+	line, the description sits below. From 900 px: three columns (name, description, parameter in
+	brand blue). No cards, no glass, no motion.
 -->
 <script lang="ts">
 	import type { Service } from '$lib/content/site';
-	import { reveal } from '$lib/attachments/reveal';
-	import { cn } from '$lib/utils';
-	import GlassCard from './GlassCard.svelte';
 
 	let { services }: { services: Service[] } = $props();
 </script>
 
-<ul class="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-	{#each services as s, i (s.name)}
-		<li {@attach reveal((i % 4) * 80)} class="flex first:md:col-span-2">
-			<GlassCard interactive class="flex w-full flex-col p-5 md:p-7">
-				<h3
-					class={cn(
-						'font-medium tracking-[-0.02em] transition-colors duration-300 group-hover/card:text-primary',
-						i === 0 ? 'text-xl md:text-3xl' : 'text-xl'
-					)}
-				>
-					{s.name}
-				</h3>
-				<p class="mt-2 max-w-[44ch] text-base leading-relaxed text-muted-foreground">
-					{s.description}
-				</p>
-				{#if s.spec}
-					<!-- Spacer keeps the figures of one row on the same line. -->
-					<span aria-hidden="true" class="min-h-4 grow md:min-h-6"></span>
-					<p class="border-t border-hairline pt-4 text-3xl text-figure text-primary">
-						{s.spec}
-					</p>
-				{/if}
-			</GlassCard>
+<ul class="rows">
+	{#each services as s (s.name)}
+		<li>
+			<h3 class="name">{s.name}</h3>
+			{#if s.spec}<p class="spec">{s.spec}</p>{/if}
+			<p class="text">{s.description}</p>
 		</li>
 	{/each}
 </ul>
+
+<style>
+	.rows {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+	li {
+		display: grid;
+		grid-template-columns: 1fr auto;
+		gap: 0.3rem 1rem;
+		padding-block: 1.1rem;
+		border-bottom: 1px solid var(--grout);
+	}
+	li:last-child {
+		border-bottom: 0;
+	}
+	.name {
+		font-size: 1.0625rem;
+		font-weight: 650;
+	}
+	.spec {
+		color: var(--brand);
+		font-size: 0.9375rem;
+		font-variant-numeric: tabular-nums;
+		font-weight: 600;
+		text-align: right;
+	}
+	.text {
+		grid-column: 1 / -1;
+		max-width: 34rem;
+		color: var(--muted-foreground);
+		line-height: 1.55;
+	}
+	@media (min-width: 900px) {
+		li {
+			grid-template-columns: 1.1fr 1.4fr 0.8fr;
+			align-items: baseline;
+			padding-block: 1.6rem;
+		}
+		.name {
+			font-size: 1.25rem;
+		}
+		.text {
+			grid-column: 2;
+			grid-row: 1;
+		}
+		.spec {
+			grid-column: 3;
+			font-size: 1.125rem;
+		}
+	}
+</style>

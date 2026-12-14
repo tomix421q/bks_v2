@@ -1,0 +1,211 @@
+<!--
+	Home hero (direction Lesk, spec § 4.2): the h1, the lead, the main actions and one dominant main
+	photo. On a phone the photo is on top (50svh, full width), from 900 px it sits right of the text.
+	"Laying": a 6 × 8 grid of stone-coloured cells over the photo fades away in a diagonal wave from
+	the top-left corner, the joints fade, then a band of light passes. Pure CSS, opacity and
+	translate only; the h1 only slides (it is the LCP candidate). Without a photo the hero is text.
+	`data-hero` tells the dock when the hero has left the screen.
+-->
+<script lang="ts">
+	import type { Photo } from '$lib/content/site';
+	import { ROUTES, UI_TEXT } from '$lib/content/site';
+	import Button from '$lib/components/atoms/Button.svelte';
+
+	let { title, lead, photo }: { title: string; lead: string; photo?: Photo } = $props();
+
+	const COLS = 6;
+	const ROWS = 8;
+	// Wave index of each cell: column + row, so the diagonal runs from the top-left corner.
+	const cells = Array.from({ length: COLS * ROWS }, (_, i) => (i % COLS) + Math.floor(i / COLS));
+</script>
+
+<section data-hero class="hero web-container" class:has-photo={photo}>
+	<div class="copy">
+		<h1 class="type-display text-hero">{title}</h1>
+		<p class="lede">{lead}</p>
+		<div class="actions">
+			<Button variant="tile" href={ROUTES.contact}>{UI_TEXT.cta.primary}</Button>
+			<Button variant="line" href={ROUTES.gallery}>{UI_TEXT.cta.viewWork}</Button>
+		</div>
+	</div>
+
+	{#if photo}
+		<figure class="photo">
+			<img
+				src={photo.src}
+				srcset={photo.srcset}
+				sizes="(min-width: 900px) 50vw, 100vw"
+				alt={photo.alt}
+				width={photo.width}
+				height={photo.height}
+				fetchpriority="high"
+				decoding="async"
+			/>
+			<div class="cells" aria-hidden="true" style:--cols={COLS}>
+				{#each cells as d, i (i)}<span style:--d={d}></span>{/each}
+			</div>
+			<div class="joints" aria-hidden="true" style:--cols={COLS} style:--rows={ROWS}></div>
+			<div class="sweep" aria-hidden="true"></div>
+			<figcaption>{photo.title}</figcaption>
+		</figure>
+	{/if}
+</section>
+
+<style>
+	.hero {
+		display: grid;
+		gap: 1.75rem;
+		padding-bottom: clamp(3.5rem, 10vw, 8rem);
+	}
+	.lede {
+		max-width: 34rem;
+		margin-top: 1.1rem;
+		color: var(--muted-foreground);
+		font-size: 1.0625rem;
+		line-height: 1.6;
+	}
+	.actions {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.5rem 1.75rem;
+		margin-top: 1.5rem;
+	}
+	.photo {
+		position: relative;
+		order: -1;
+		height: 50svh;
+		margin-inline: calc(var(--pad) * -1);
+		overflow: hidden;
+		background: var(--surface);
+	}
+	.photo img {
+		display: block;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+	figcaption {
+		position: absolute;
+		bottom: 0.9rem;
+		left: 1rem;
+		color: oklch(1 0 0);
+		font-size: 0.8125rem;
+		text-shadow: 0 1px 8px oklch(0 0 0 / 0.5);
+	}
+	/* Below the fixed bar (72 px), so the photo is not hidden behind it. */
+	.hero {
+		padding-top: 4.5rem;
+	}
+	.has-photo {
+		padding-top: 0;
+	}
+
+	@media (min-width: 900px) {
+		.hero {
+			grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+			align-items: center;
+			gap: clamp(2rem, 5vw, 5rem);
+			padding-top: clamp(5.5rem, 8vw, 7rem);
+		}
+		.has-photo {
+			padding-top: clamp(5.5rem, 8vw, 7rem);
+		}
+		.lede {
+			margin-top: 1.75rem;
+			font-size: 1.125rem;
+		}
+		.actions {
+			margin-top: 2rem;
+		}
+		.photo {
+			order: 0;
+			height: min(calc(100svh - 8.5rem), 62rem);
+			margin-inline: 0;
+		}
+	}
+
+	/* Laying: cells in the stone colour fade away corner to corner, then the joints, then a sweep. */
+	.cells {
+		position: absolute;
+		inset: 0;
+		display: grid;
+		grid-template-columns: repeat(var(--cols), 1fr);
+		pointer-events: none;
+	}
+	.cells span {
+		background: var(--background);
+		opacity: 0;
+	}
+	.joints {
+		position: absolute;
+		inset: 0;
+		pointer-events: none;
+		opacity: 0;
+		background-image:
+			repeating-linear-gradient(
+				to right,
+				transparent 0 calc(100% / var(--cols) - 1.5px),
+				var(--background) calc(100% / var(--cols) - 1.5px) calc(100% / var(--cols))
+			),
+			repeating-linear-gradient(
+				to bottom,
+				transparent 0 calc(100% / var(--rows) - 1.5px),
+				var(--background) calc(100% / var(--rows) - 1.5px) calc(100% / var(--rows))
+			);
+	}
+	.sweep {
+		position: absolute;
+		inset: 0;
+		pointer-events: none;
+		background: linear-gradient(110deg, transparent 38%, oklch(1 0 0 / 0.4) 50%, transparent 62%);
+		translate: -120% 0;
+	}
+	@media (prefers-reduced-motion: no-preference) {
+		.cells span {
+			opacity: 1;
+			animation: lay 0.32s ease-out both;
+			animation-delay: calc(200ms + var(--d) * 70ms);
+		}
+		.joints {
+			animation: joints 1.4s ease-out 0.2s both;
+		}
+		.sweep {
+			animation: sweep 1.6s var(--ease-out-expo) 1.25s both;
+		}
+		/* Translate only: the h1 is an LCP candidate and its diacritics must never be clipped. */
+		.copy > * {
+			animation: rise 0.9s var(--ease-out-expo) both;
+		}
+		.lede {
+			animation-delay: 0.12s;
+		}
+		.actions {
+			animation-delay: 0.22s;
+		}
+	}
+	@keyframes lay {
+		to {
+			opacity: 0;
+		}
+	}
+	@keyframes joints {
+		0%,
+		60% {
+			opacity: 0.9;
+		}
+		to {
+			opacity: 0;
+		}
+	}
+	@keyframes sweep {
+		to {
+			translate: 120% 0;
+		}
+	}
+	@keyframes rise {
+		from {
+			translate: 0 0.9rem;
+		}
+	}
+</style>

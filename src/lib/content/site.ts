@@ -77,6 +77,7 @@ export const UI_TEXT = {
 		primary: 'Nezáväzná cenová ponuka',
 		primaryShort: 'Cenová ponuka',
 		call: 'Zavolať',
+		viewWork: 'Pozrieť prácu',
 		galleryAll: 'Celá galéria',
 		servicesAll: 'Všetky služby',
 		aboutMore: 'Viac o nás'
@@ -207,7 +208,7 @@ export const PAGES = {
 		servicesHeading: 'Čo robíme',
 		workHeading: 'Ukážka práce',
 		workLead: 'Fotky priamo z našich zákaziek, bez fotobanky.',
-		whyLabel: 'Prečo my'
+		closingHeading: 'Povedzte nám, čo plánujete'
 	},
 	about: {
 		title: 'O nás',
