@@ -23,17 +23,20 @@
 
 <PageIntro title={P.heading} />
 
-<section class="page-container grid gap-8 pt-after-intro pb-24 md:grid-cols-12 md:pb-40">
-	<div class="md:col-span-6">
+<section class="web-container pt-after-intro pb-24 md:pb-40">
+	<div class="grid gap-12 md:grid-cols-12 md:gap-8">
 		<!-- aboutHtml comes from the seed or from the admin, which sanitizes it on save (saveAbout). -->
-		<div class={RICH_TEXT_CLASS}>
+		<div class="{RICH_TEXT_CLASS} md:col-span-6">
 			<!-- eslint-disable-next-line svelte/no-at-html-tags -->
 			{@html data.content.aboutHtml}
 		</div>
-		<div class="mt-8"><FactList facts={data.content.facts} /></div>
+		<div class="grid grid-cols-2 gap-1.5 md:col-span-5 md:col-start-8">
+			<PhotoTile photo={first} class="aspect-[3/4]" />
+			<PhotoTile photo={second} class="mt-12 aspect-[3/4]" />
+		</div>
 	</div>
-	<div class="grid grid-cols-2 gap-4 md:col-span-5 md:col-start-8">
-		<PhotoTile photo={first} class="aspect-[4/5]" />
-		<PhotoTile photo={second} class="mt-16 aspect-[4/5]" />
+	<!-- Full width, so a long figure such as "30–40 %" has room on one line. -->
+	<div class="mt-16 border-t border-grout pt-10 md:mt-24 md:pt-14">
+		<FactList facts={data.content.facts} />
 	</div>
 </section>

@@ -186,7 +186,7 @@
 
 <div
 	class={cn(
-		'mt-2 overflow-hidden rounded-xl border border-input bg-background/70 text-foreground transition-[border-color,box-shadow] duration-200 ease-out focus-within:border-ring focus-within:ring-3 focus-within:ring-ring/30 hover:border-muted-foreground/40 motion-reduce:transition-none',
+		'mt-2 overflow-hidden rounded-xs border border-input bg-background text-foreground transition-[border-color,box-shadow] duration-200 ease-out focus-within:border-ring focus-within:ring-3 focus-within:ring-ring/30 hover:border-muted-foreground/40 motion-reduce:transition-none',
 		invalid && 'border-destructive hover:border-destructive'
 	)}
 >

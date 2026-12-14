@@ -59,10 +59,3 @@
 		</div>
 	</section>
 {/if}
-
-<section class="web-container">
-	<div class="grid justify-items-start gap-8 web-section pb-[clamp(4rem,12vw,9rem)]">
-		<h2 class="max-w-[18ch] type-display text-section">{P.closingHeading}</h2>
-		<Button variant="tile" href={ROUTES.contact}>{UI_TEXT.cta.primary}</Button>
-	</div>
-</section>

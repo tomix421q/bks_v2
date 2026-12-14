@@ -22,10 +22,11 @@
 
 	type Props = {
 		href?: string;
-		variant?: 'primary' | 'glass' | 'danger' | 'link' | 'tile' | 'line';
+		variant?: 'primary' | 'glass' | 'danger' | 'link' | 'tile' | 'line' | 'solid';
 		/**
 		 * `xs` is for compact admin controls (dialog footers, list rows). `wide` is for `tile` only
-		 * (full width, 56 px); `tile` reads `sm` and `md`, `line` ignores the size.
+		 * (full width, 56 px); `tile` reads `sm` and `md`, `solid` reads `xs`, `sm` and `md`, `line`
+		 * ignores the size.
 		 */
 		size?: 'xs' | 'sm' | 'md' | 'lg' | 'wide';
 		arrow?: boolean;
@@ -74,19 +75,25 @@
 			'bg-(image:--button-primary) text-primary-foreground shadow-(--button-primary-shadow) hover:shadow-(--button-primary-shadow-hover)',
 		glass:
 			'glass text-foreground hover:glass-lifted hover:[--glass-current:var(--glass-fill-hover)]',
-		danger: 'bg-destructive text-primary-foreground shadow-sm hover:bg-destructive/90',
+		danger: 'rounded-xs! bg-destructive text-primary-foreground hover:bg-destructive/90',
 		link: 'link-underline min-h-11 rounded-none px-0 text-foreground'
 	};
 
-	const lesk = $derived(variant === 'tile' || variant === 'line');
+	const lesk = $derived(variant === 'tile' || variant === 'line' || variant === 'solid');
 	const solid = $derived(variant !== 'link' && !lesk);
 
 	const classes = $derived(
 		lesk
 			? cn(
-					variant === 'tile'
-						? ['tile', size === 'sm' && 'tile-sm', size === 'wide' && 'tile-wide']
-						: 'line',
+					variant === 'line'
+						? 'line'
+						: [
+								'tile',
+								variant === 'solid' && 'tile-solid',
+								size === 'xs' && 'tile-xs',
+								size === 'sm' && 'tile-sm',
+								size === 'wide' && 'tile-wide'
+							],
 					'focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-brand disabled:pointer-events-none disabled:opacity-60',
 					className
 				)
@@ -119,6 +126,10 @@
 				/>
 			</svg>
 		</span>
+	{:else if variant === 'solid'}
+		<span class="tile-label inline-flex items-center justify-center gap-2"
+			>{@render children()}</span
+		>
 	{:else}
 		{@render children()}
 		{#if arrow}
@@ -161,6 +172,17 @@
 	.tile-wide {
 		--h: 3.5rem;
 		width: 100%;
+	}
+	/* solid: one glazed tile without the arrow tile and the joint, for admin actions like Save. */
+	.tile-xs {
+		--h: 2.5rem;
+		font-size: 0.875rem;
+	}
+	.tile-xs .tile-label {
+		padding-inline: 1rem;
+	}
+	.tile-solid .tile-label {
+		justify-content: center;
 	}
 	.tile > span {
 		display: flex;

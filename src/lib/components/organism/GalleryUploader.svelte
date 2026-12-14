@@ -116,7 +116,7 @@
 			picked={(files) => P.selected(files.length)}
 			class="min-w-0 flex-1"
 		/>
-		<Button type="submit" size="sm" disabled={busy} class="sm:min-h-[4.25rem]">
+		<Button type="submit" variant="solid" size="sm" disabled={busy} class="sm:min-h-[4.25rem]">
 			<Upload class="size-4" aria-hidden="true" />
 			{busy ? P.uploading : P.submit}
 		</Button>

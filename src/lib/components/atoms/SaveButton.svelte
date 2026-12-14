@@ -30,6 +30,7 @@
 
 <Button
 	type="submit"
+	variant="solid"
 	{size}
 	{form}
 	disabled={status === 'saving'}

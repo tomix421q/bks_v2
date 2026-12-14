@@ -8,7 +8,6 @@
 <script lang="ts">
 	import { LockOpen } from '@lucide/svelte';
 	import { ADMIN_ROUTES, ADMIN_TEXT } from '$lib/content/admin';
-	import GlassPanel from '$lib/components/atoms/GlassPanel.svelte';
 	import AdminLoginForm from './AdminLoginForm.svelte';
 
 	let { isAdmin }: { isAdmin: boolean } = $props();
@@ -30,15 +29,14 @@
 </script>
 
 {#if isAdmin}
-	<GlassPanel
-		as="a"
+	<a
 		href={ADMIN_ROUTES.home}
 		data-sveltekit-reload
 		aria-label={ADMIN_TEXT.title}
-		class="fixed top-0 left-0 z-60 inline-flex size-9 items-center justify-center rounded-none rounded-br-2xl text-success focus-ring"
+		class="fixed top-0 left-0 z-60 inline-flex size-9 items-center justify-center border-r border-b border-grout bg-background text-success focus-ring"
 	>
 		<LockOpen class="size-4" aria-hidden="true" />
-	</GlassPanel>
+	</a>
 {:else}
 	<a
 		href={ADMIN_ROUTES.login}
@@ -54,7 +52,7 @@
 	<dialog
 		bind:this={dialog}
 		onclick={closeOnBackdrop}
-		class="m-auto w-[calc(100%-2rem)] max-w-sm rounded-3xl glass p-6 text-foreground glass-strong backdrop:bg-foreground/30 backdrop:backdrop-blur-sm"
+		class="m-auto w-[calc(100%-2rem)] max-w-sm rounded-xs border border-grout bg-background p-6 text-foreground backdrop:bg-foreground/30"
 	>
 		<AdminLoginForm onclose={close} id="admin-login-dialog" />
 	</dialog>

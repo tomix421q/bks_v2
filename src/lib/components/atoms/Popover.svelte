@@ -1,5 +1,5 @@
 <!--
-	Small glass dialog on the native `popover` attribute: opened by any button with
+	Small stone dialog on the native `popover` attribute: opened by any button with
 	`popovertarget={id}`, closed by Escape, a click outside or „Zrušiť“. Works without JS.
 	`actions` sits next to „Zrušiť“ in the footer; a submit button there points to its form
 	with the `form` attribute.
@@ -27,7 +27,7 @@
 	{id}
 	popover="auto"
 	bind:this={element}
-	class="m-auto w-[min(24rem,calc(100vw-2rem))] rounded-2xl glass p-4 text-foreground glass-strong backdrop:bg-foreground/25 backdrop:backdrop-blur-[2px]"
+	class="m-auto w-[min(24rem,calc(100vw-2rem))] rounded-xs border border-grout bg-background p-4 text-foreground backdrop:bg-foreground/25"
 >
 	{@render children()}
 	<div class="mt-4 flex items-center justify-end gap-2">

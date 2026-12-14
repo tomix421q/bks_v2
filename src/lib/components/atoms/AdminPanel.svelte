@@ -21,14 +21,14 @@
 	} = $props();
 </script>
 
-<section class={cn('rounded-md border border-border bg-surface p-4 sm:p-5', className)}>
+<section class={cn('rounded-xs border border-grout bg-surface p-4 sm:p-5', className)}>
 	<div class="flex items-start gap-3">
 		{#if actions}
 			<div class="order-last ml-auto shrink-0">{@render actions()}</div>
 		{/if}
 		{#if Icon}
 			<span
-				class="flex size-9 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary"
+				class="flex size-9 shrink-0 items-center justify-center rounded-xs bg-background text-primary"
 			>
 				<Icon class="size-[1.125rem]" aria-hidden="true" />
 			</span>

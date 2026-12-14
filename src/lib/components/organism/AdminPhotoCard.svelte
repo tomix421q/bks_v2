@@ -60,7 +60,7 @@
 	};
 </script>
 
-<li class="relative overflow-hidden rounded-xl border border-border bg-card">
+<li class="relative overflow-hidden rounded-xs border border-grout bg-card">
 	<img
 		src={photo.thumb}
 		width={photo.width}
@@ -74,9 +74,7 @@
 	{#if badges.length}
 		<ul class="absolute top-2 left-2 flex flex-col items-start gap-1">
 			{#each badges as badge (badge)}
-				<li
-					class="rounded-full bg-primary px-2 py-0.5 text-xs font-medium text-primary-foreground shadow-sm"
-				>
+				<li class="rounded-xs bg-primary px-2 py-0.5 text-xs font-medium text-primary-foreground">
 					{badge}
 				</li>
 			{/each}
@@ -86,7 +84,7 @@
 	<!-- Selection mode (toggled by the gallery's #gallery-select checkbox, CSS only, so no JS
 	     needed): the whole photo becomes a checkbox of the bulk-delete form, actions hide. -->
 	<label
-		class="absolute inset-0 hidden cursor-pointer rounded-xl ring-primary ring-inset group-has-[#gallery-select:checked]/select:block has-[:checked]:bg-primary/25 has-[:checked]:ring-4"
+		class="absolute inset-0 hidden cursor-pointer rounded-xs ring-primary ring-inset group-has-[#gallery-select:checked]/select:block has-[:checked]:bg-primary/25 has-[:checked]:ring-4"
 	>
 		<input
 			type="checkbox"

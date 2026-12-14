@@ -44,7 +44,7 @@
 				{#snippet actions()}
 					{#if gallery.photos.length}
 						<label
-							class="inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-full glass px-4 text-sm font-medium hover:glass-lifted has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-primary"
+							class="inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-xs border border-grout bg-background px-4 text-sm font-medium hover:bg-surface has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-primary"
 						>
 							<input
 								id="gallery-select"
@@ -80,7 +80,7 @@
 					</ul>
 					{#if gallery.hasMore}
 						<p class="mt-4">
-							<Button variant="glass" size="sm" href="?strana={gallery.page + 1}">{P.more}</Button>
+							<Button variant="line" href="?strana={gallery.page + 1}">{P.more}</Button>
 						</p>
 					{/if}
 
@@ -88,7 +88,7 @@
 					     this form through their `form` attribute. -->
 					<form id={BULK_FORM} method="POST" action="?/delete" use:enhance={submitBulk}></form>
 					<div
-						class="sticky bottom-3 z-20 mt-4 hidden items-center justify-between gap-3 rounded-full glass py-1.5 pr-1.5 pl-4 glass-lifted glass-strong group-has-[#gallery-select:checked]/select:flex"
+						class="sticky bottom-3 z-20 mt-4 hidden items-center justify-between gap-3 rounded-xs border border-grout bg-background py-1.5 pr-1.5 pl-4 group-has-[#gallery-select:checked]/select:flex"
 					>
 						<span class="text-sm font-medium tabular-nums" aria-live="polite">
 							{P.selectedCount(selected.length)}

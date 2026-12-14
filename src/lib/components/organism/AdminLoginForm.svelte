@@ -46,13 +46,15 @@
 	};
 
 	const closeClass =
-		'-mt-2 -mr-2 inline-flex size-11 shrink-0 items-center justify-center rounded-full text-muted-foreground transition-colors duration-200 ease-out hover:bg-foreground/5 hover:text-foreground focus-ring motion-reduce:transition-none';
+		'-mt-2 -mr-2 inline-flex size-11 shrink-0 items-center justify-center rounded-xs text-muted-foreground transition-colors duration-200 ease-out hover:bg-foreground/5 hover:text-foreground focus-ring motion-reduce:transition-none';
 </script>
 
 <form method="POST" action={ADMIN_ROUTES.login} use:enhance={submit}>
 	<div class="flex items-start justify-between gap-4">
 		<div>
-			<svelte:element this={headingTag} class="text-2xl font-semibold">{T.title}</svelte:element>
+			<svelte:element this={headingTag} class="font-display text-3xl font-medium"
+				>{T.title}</svelte:element
+			>
 			<p class="mt-1 text-base text-muted-foreground">{T.lead}</p>
 		</div>
 		{#if closeHref}
@@ -87,5 +89,6 @@
 		<p id="{id}-error" role="alert" class="mt-3 text-sm text-destructive">{error}</p>
 	{/if}
 
-	<Button type="submit" class="mt-6 w-full" disabled={submitting}>{T.submit}</Button>
+	<Button type="submit" variant="solid" class="mt-6 w-full" disabled={submitting}>{T.submit}</Button
+	>
 </form>

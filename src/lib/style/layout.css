@@ -7,35 +7,37 @@
 @plugin '@tailwindcss/typography';
 
 /*
- * Concept "Mramor" (2026-11-24): light luxury. A muted pearl / marble ground (never pure white),
- * deep ink text with a hint of the logo blue, and coloured light spots behind real glass
- * surfaces. Neutrals sit between warm stone (hue ~80) and the brand blue (hue ~262).
+ * Direction "Lesk" (spec .scratch/dizajn-lesk § 3 and § 7a): the one set of tokens for the public
+ * web and the administration. A cool flat stone (hue 240) with the logo blue as the single
+ * accent. The glass, button and photo tokens further down serve the header and lightbox.
  */
 :root {
-	--background: oklch(0.925 0.008 80);
-	--surface: oklch(0.9 0.009 80);
-	--card: oklch(0.885 0.01 80);
-	--card-foreground: oklch(0.24 0.018 262);
-	--grout: oklch(0.24 0.018 262 / 12%);
-	--foreground: oklch(0.24 0.018 262);
-	--muted: oklch(0.885 0.01 80);
-	--muted-foreground: oklch(0.43 0.016 262);
-	--popover: oklch(0.96 0.006 80);
-	--popover-foreground: oklch(0.24 0.018 262);
-	--brand: #3c65b1;
-	--brand-hover: oklch(from #3c65b1 calc(l - 0.06) c h);
-	--primary: oklch(0.5 0.13 262);
-	--primary-foreground: oklch(0.99 0.003 262);
-	--secondary: oklch(0.885 0.01 80);
-	--secondary-foreground: oklch(0.24 0.018 262);
-	--accent: oklch(0.885 0.01 80);
-	--accent-foreground: oklch(0.24 0.018 262);
+	--background: oklch(0.938 0.003 240);
+	--surface: oklch(0.905 0.004 240);
+	--card: oklch(0.905 0.004 240);
+	--card-foreground: oklch(0.2 0.006 60);
+	--grout: oklch(0.82 0.006 70);
+	--foreground: oklch(0.2 0.006 60);
+	--muted: oklch(0.905 0.004 240);
+	--muted-foreground: oklch(0.44 0.006 60);
+	--popover: oklch(0.97 0.003 240);
+	--popover-foreground: oklch(0.2 0.006 60);
+	--brand: oklch(0.5 0.14 264);
+	--brand-hover: oklch(0.44 0.14 264);
+	--primary: var(--brand);
+	--primary-foreground: oklch(0.99 0.003 264);
+	--secondary: oklch(0.905 0.004 240);
+	--secondary-foreground: oklch(0.2 0.006 60);
+	--accent: oklch(0.905 0.004 240);
+	--accent-foreground: oklch(0.2 0.006 60);
 	--success: oklch(0.52 0.13 150);
 	--destructive: oklch(0.55 0.2 27);
 	--border: oklch(0.24 0.018 262 / 12%);
 	--input: oklch(0.24 0.018 262 / 20%);
-	--ring: oklch(0.5 0.13 262);
+	--ring: var(--brand);
 	--radius: 0.625rem;
+	--light: oklch(1 0 0 / 0.62);
+	--pad: clamp(1.25rem, 4vw, 4rem);
 
 	/* Champagne: decorative only (dots, edges), never for text. */
 	--champagne: oklch(0.79 0.055 78);
@@ -100,31 +102,6 @@
 		0 0 0 6px var(--photo-mat), 0 0 0 7px oklch(0.24 0.018 262 / 6%),
 		0 1px 2px oklch(0.3 0.04 262 / 8%), 0 24px 48px -22px oklch(0.3 0.06 262 / 38%);
 	color-scheme: light;
-}
-
-/*
- * Direction "Lesk" (spec .scratch/dizajn-lesk § 3): the public web only. A cool flat stone with
- * the logo blue as the single accent. The (web) layout carries data-theme='lesk'; matching on
- * :root (via :has) lets body, portals and the fixed skylight read the same tokens. The admin
- * never renders that attribute, so it keeps the Mramor values above (spec risk 5).
- */
-:root:has([data-theme='lesk']) {
-	--background: oklch(0.938 0.003 240);
-	--surface: oklch(0.905 0.004 240);
-	--foreground: oklch(0.2 0.006 60);
-	--muted-foreground: oklch(0.44 0.006 60);
-	--grout: oklch(0.82 0.006 70);
-	--brand: oklch(0.5 0.14 264);
-	--brand-hover: oklch(0.44 0.14 264);
-	--primary: var(--brand);
-	--primary-foreground: oklch(0.99 0.003 264);
-	--ring: var(--brand);
-	--light: oklch(1 0 0 / 0.62);
-	--pad: clamp(1.25rem, 4vw, 4rem);
-	--card-foreground: var(--foreground);
-	--popover-foreground: var(--foreground);
-	--secondary-foreground: var(--foreground);
-	--accent-foreground: var(--foreground);
 }
 
 /*

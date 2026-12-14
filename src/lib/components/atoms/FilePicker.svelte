@@ -61,13 +61,13 @@
 	<label
 		for={id}
 		class={cn(
-			'flex cursor-pointer items-center gap-3 rounded-xl border border-dashed border-input bg-background/60 p-3 transition-colors duration-200 hover:border-muted-foreground/60 hover:bg-background has-focus-visible:border-ring has-focus-visible:ring-3 has-focus-visible:ring-ring/30 motion-reduce:transition-none',
+			'flex cursor-pointer items-center gap-3 rounded-xs border border-dashed border-input bg-background p-3 transition-colors duration-200 hover:border-muted-foreground/60 hover:bg-background has-focus-visible:border-ring has-focus-visible:ring-3 has-focus-visible:ring-ring/30 motion-reduce:transition-none',
 			error && 'border-destructive',
 			disabled && 'pointer-events-none opacity-60'
 		)}
 	>
 		<span
-			class="flex size-10 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary"
+			class="flex size-10 shrink-0 items-center justify-center rounded-xs bg-surface text-primary"
 		>
 			<Icon class="size-5" aria-hidden="true" />
 		</span>

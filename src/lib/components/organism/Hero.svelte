@@ -3,13 +3,14 @@
 	photo. On a phone the photo is on top (50svh, full width), from 900 px it sits right of the text.
 	"Laying": a 6 × 8 grid of stone-coloured cells over the photo fades away in a diagonal wave from
 	the top-left corner and the joints fade (no shine over the photo: it read as a glare). Pure CSS, opacity and
-	translate only; the h1 only slides (it is the LCP candidate). Without a photo the hero is text.
+	translate only; the h1 words slide and sharpen, never fade (it is the LCP candidate). Without a photo the hero is text.
 	`data-hero` tells the dock when the hero has left the screen.
 -->
 <script lang="ts">
 	import type { Photo } from '$lib/content/site';
 	import { ROUTES, UI_TEXT } from '$lib/content/site';
 	import Button from '$lib/components/atoms/Button.svelte';
+	import SplitHeading from '$lib/components/atoms/SplitHeading.svelte';
 
 	let { title, lead, photo }: { title: string; lead: string; photo?: Photo } = $props();
 
@@ -21,7 +22,8 @@
 
 <section data-hero class="hero web-container" class:has-photo={photo}>
 	<div class="copy">
-		<h1 class="type-display text-hero">{title}</h1>
+		<!-- Same word-by-word blur-in and blue accent on the last word as the page headings. -->
+		<SplitHeading text={title} accent={1} class="type-display text-hero" />
 		<p class="lede">{lead}</p>
 		<div class="actions">
 			<Button variant="tile" href={ROUTES.contact}>{UI_TEXT.cta.primary}</Button>
@@ -162,8 +164,8 @@
 		.joints {
 			animation: joints 1.4s ease-out 0.2s both;
 		}
-		/* Translate only: the h1 is an LCP candidate and its diacritics must never be clipped. */
-		.copy > * {
+		/* Translate only: the lede and actions never fade; the h1 has its own word animation. */
+		.copy > :not(h1) {
 			animation: rise 0.9s var(--ease-out-expo) both;
 		}
 		.lede {

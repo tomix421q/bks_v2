@@ -11,14 +11,14 @@
 </svelte:head>
 
 <header class="flex flex-wrap items-center justify-between gap-3">
-	<h1 class="text-xl font-semibold sm:text-2xl">{ADMIN_TEXT.title}</h1>
+	<h1 class="font-display text-3xl font-medium">{ADMIN_TEXT.title}</h1>
 	<div class="flex items-center gap-2">
-		<Button href={ROUTES.home} variant="glass" size="sm">
+		<Button href={ROUTES.home} variant="line" class="gap-2">
 			{ADMIN_TEXT.viewSite}
 			<ExternalLink class="size-4" aria-hidden="true" />
 		</Button>
 		<form method="POST" action="?/logout">
-			<Button type="submit" variant="glass" size="sm">
+			<Button type="submit" variant="line" class="gap-2">
 				<LogOut class="size-4" aria-hidden="true" />
 				{ADMIN_TEXT.logout}
 			</Button>
@@ -31,10 +31,10 @@
 		<li>
 			<a
 				href={tile.href}
-				class="group flex h-full min-h-16 items-center gap-3 rounded-md border border-border bg-surface p-3 focus-ring transition-colors duration-200 ease-out hover:border-muted-foreground/40 motion-reduce:transition-none"
+				class="group flex h-full min-h-16 items-center gap-3 rounded-xs border border-grout bg-surface p-3 focus-ring transition-colors duration-200 ease-out hover:bg-background motion-reduce:transition-none"
 			>
 				<span
-					class="flex size-11 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary"
+					class="flex size-11 shrink-0 items-center justify-center rounded-xs bg-background text-primary"
 				>
 					<tile.icon class="size-6" aria-hidden="true" />
 				</span>

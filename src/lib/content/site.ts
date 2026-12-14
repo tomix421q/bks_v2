@@ -204,8 +204,7 @@ export const PAGES = {
 			'Obklady a dlažby v Bratislave a okolí: kúpeľne, WC, sprchy aj veľkoformát do 160×320 cm. 25 rokov praxe a nezáväzná cenová ponuka.',
 		servicesHeading: 'Čo robíme',
 		workHeading: 'Ukážka práce',
-		workLead: 'Fotky priamo z našich zákaziek, bez fotobanky.',
-		closingHeading: 'Povedzte nám, čo plánujete'
+		workLead: 'Fotky priamo z našich zákaziek, bez fotobanky.'
 	},
 	about: {
 		title: 'O nás',

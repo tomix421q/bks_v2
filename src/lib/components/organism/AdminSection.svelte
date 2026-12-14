@@ -30,14 +30,14 @@
 		href={ADMIN_ROUTES.home}
 		aria-label={ADMIN_TEXT.backToHome}
 		title={ADMIN_TEXT.backToHome}
-		class="inline-flex size-10 shrink-0 items-center justify-center rounded-full border border-border bg-background/85 shadow-sm focus-ring transition-colors duration-200 hover:bg-background motion-reduce:transition-none"
+		class="inline-flex size-10 shrink-0 items-center justify-center rounded-xs border border-grout bg-surface focus-ring transition-colors duration-200 hover:bg-background motion-reduce:transition-none"
 	>
 		<ArrowLeft class="size-[1.125rem]" aria-hidden="true" />
 	</a>
 	{#if Icon}
 		<Icon class="size-6 text-primary" aria-hidden="true" />
 	{/if}
-	<h1 class="text-xl font-semibold sm:text-2xl">{title}</h1>
+	<h1 class="font-display text-3xl font-medium">{title}</h1>
 </header>
 <div class="mt-4">
 	{#if children}

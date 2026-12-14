@@ -15,7 +15,7 @@
 				{/each}
 			</ul>
 			<p class="mt-2 text-xs text-muted-foreground">{P.download.photosNote}</p>
-			<Button href={P.fileHref} download size="sm" class="mt-4">
+			<Button href={P.fileHref} download variant="solid" size="sm" class="mt-4">
 				<Download class="size-4" aria-hidden="true" />
 				{P.download.button}
 			</Button>

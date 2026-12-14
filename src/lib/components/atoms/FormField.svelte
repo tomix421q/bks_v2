@@ -61,7 +61,7 @@
 			{required}
 			aria-invalid={error ? 'true' : undefined}
 			aria-describedby={describedby}
-			class={cn(FIELD_INPUT_CLASS, 'mt-1 min-h-11 py-2')}></textarea>
+			class={cn(FIELD_INPUT_CLASS, 'mt-1 min-h-11 rounded-xs bg-background py-2')}></textarea>
 	{:else}
 		<input
 			{id}
@@ -72,7 +72,7 @@
 			{autocomplete}
 			aria-invalid={error ? 'true' : undefined}
 			aria-describedby={describedby}
-			class={cn(FIELD_INPUT_CLASS, 'mt-1 min-h-11')}
+			class={cn(FIELD_INPUT_CLASS, 'mt-1 min-h-11 rounded-xs bg-background')}
 		/>
 	{/if}
 	{#if hint}

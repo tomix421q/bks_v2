@@ -65,7 +65,7 @@
 				{@const deleteId = `${key}-delete-popover`}
 				{@const state = formState(answer, key, storedValues(item))}
 				{@const name = `${text.itemName} ${i + 1}`}
-				<li class="rounded-md border border-border bg-background/60 p-3">
+				<li class="rounded-xs border border-grout bg-background p-3">
 					<div class="mb-2 flex items-center justify-between gap-2">
 						<span
 							class="min-w-0 truncate text-sm font-semibold text-muted-foreground tabular-nums sm:hidden"
@@ -145,9 +145,9 @@
 		<p class="text-muted-foreground">{T.empty}</p>
 	{/if}
 
-	<details open={addFailed} class="group mt-3 rounded-md border border-dashed border-border">
+	<details open={addFailed} class="group mt-3 rounded-xs border border-dashed border-input">
 		<summary
-			class="flex min-h-11 cursor-pointer list-none items-center gap-2 rounded-md px-3 text-[0.9375rem] font-medium focus-ring hover:bg-foreground/5 [&::-webkit-details-marker]:hidden"
+			class="flex min-h-11 cursor-pointer list-none items-center gap-2 rounded-xs px-3 text-[0.9375rem] font-medium focus-ring hover:bg-foreground/5 [&::-webkit-details-marker]:hidden"
 		>
 			<Plus
 				class="size-4 text-primary transition-transform group-open:rotate-45"
@@ -161,7 +161,7 @@
 			data-save-key={newKey}
 			data-reset-on-save
 			use:enhance={save.submit}
-			class="border-t border-dashed border-border p-3"
+			class="border-t border-dashed border-input p-3"
 		>
 			<input type="hidden" name="kind" value={kind} />
 			<AdminFields idPrefix={newKey} fields={text.fields} {...added} />
