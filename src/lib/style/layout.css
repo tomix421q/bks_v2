@@ -120,6 +120,7 @@
 	--primary-foreground: oklch(0.99 0.003 264);
 	--ring: var(--brand);
 	--light: oklch(1 0 0 / 0.62);
+	--pad: clamp(1.25rem, 4vw, 4rem);
 	--card-foreground: var(--foreground);
 	--popover-foreground: var(--foreground);
 	--secondary-foreground: var(--foreground);

@@ -1,0 +1,95 @@
+<!--
+	Mobile dock (direction Lesk, spec P4): the main action (and a call tile) within thumb reach.
+	On a page with a hero (`[data-hero]`) it appears once the hero has left the screen, elsewhere
+	after the first screen of scrolling. It steps aside while the menu (root attribute
+	`data-menu-open`) or the lightbox (an open <dialog>) is shown, and on desktop it is gone.
+-->
+<script lang="ts">
+	import { page } from '$app/state';
+	import Phone from '@lucide/svelte/icons/phone';
+	import { ROUTES, UI_TEXT, type CompanyInfo } from '$lib/content/site';
+	import Button from '$lib/components/atoms/Button.svelte';
+
+	let { company }: { company: CompanyInfo } = $props();
+
+	let visible = $state(false);
+
+	// Re-run on every navigation: the new page may or may not have a hero.
+	$effect(() => {
+		void page.url.pathname;
+		const hero = document.querySelector('[data-hero]');
+		if (hero) {
+			const io = new IntersectionObserver(([e]) => (visible = !e.isIntersecting), {
+				rootMargin: '0px 0px -40% 0px'
+			});
+			io.observe(hero);
+			return () => io.disconnect();
+		}
+		const onScroll = () => (visible = scrollY > innerHeight);
+		onScroll();
+		addEventListener('scroll', onScroll, { passive: true });
+		return () => removeEventListener('scroll', onScroll);
+	});
+</script>
+
+<div class="dock" class:on={visible} inert={!visible}>
+	<Button variant="tile" size="wide" href={ROUTES.contact}>{UI_TEXT.cta.primary}</Button>
+	{#if company.phone}
+		<a href={company.phone.href} class="call">
+			<Phone aria-hidden="true" class="size-5" />
+			<span class="sr-only">{UI_TEXT.cta.call}</span>
+		</a>
+	{/if}
+</div>
+
+<style>
+	.dock {
+		position: fixed;
+		inset-inline: var(--pad, 1.25rem);
+		bottom: calc(0.75rem + env(safe-area-inset-bottom));
+		z-index: 20;
+		display: flex;
+		gap: 2px;
+		border-radius: 2px;
+		background: var(--background);
+		box-shadow: 0 14px 30px -14px oklch(0.3 0.1 264 / 0.55);
+		translate: 0 calc(100% + 1.5rem);
+		transition: translate 0.45s var(--ease-out-expo);
+	}
+	.dock.on {
+		translate: 0 0;
+	}
+	.dock :global(.tile) {
+		flex: 1;
+	}
+	.call {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 3.5rem;
+		height: 3.5rem;
+		color: var(--primary-foreground);
+		background: linear-gradient(180deg, oklch(0.535 0.135 264), var(--brand) 60%);
+		box-shadow:
+			inset 0 1px 0 oklch(1 0 0 / 0.26),
+			inset 0 -1px 0 oklch(0.28 0.12 264 / 0.35);
+	}
+	.call:focus-visible {
+		outline: 2px solid var(--brand);
+		outline-offset: 3px;
+	}
+	:global(:root[data-menu-open]) .dock,
+	:global(:root:has(dialog[open])) .dock {
+		translate: 0 calc(100% + 1.5rem);
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.dock {
+			transition: none;
+		}
+	}
+	@media (min-width: 900px) {
+		.dock {
+			display: none;
+		}
+	}
+</style>

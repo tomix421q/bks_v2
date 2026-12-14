@@ -1,17 +1,12 @@
 <!--
-	Floating glass capsule (concept Mramor), aligned with the page grid. Always glass, so the
-	marble and the photos visibly blur behind it; it lifts a little (deeper shadow) once the page
-	scrolls. A bright glass pill slides behind the active, hovered or focused link; without JS
-	the active link has a static pill. The mobile menu opens inside the same capsule.
+	Site bar (direction Lesk, spec P1): transparent on top, frosted glass with a grout hairline once
+	the page scrolls, hides while scrolling down and returns on the way up. Below 900 px a "Menu"
+	button opens a full-screen sheet with big Bodoni links and the main action within thumb reach.
+	The sheet stays in the DOM, so without JS it is shown as a plain block under the bar.
 -->
 <script lang="ts">
 	import { page } from '$app/state';
 	import { afterNavigate } from '$app/navigation';
-	import { slide } from 'svelte/transition';
-	import { cubicOut } from 'svelte/easing';
-	import { prefersReducedMotion } from 'svelte/motion';
-	import Menu from '@lucide/svelte/icons/menu';
-	import X from '@lucide/svelte/icons/x';
 	import {
 		COMPANY,
 		DEFAULT_LOGO,
@@ -22,155 +17,319 @@
 		type Logo
 	} from '$lib/content/site';
 	import Button from '$lib/components/atoms/Button.svelte';
-	import GlassPanel from '$lib/components/atoms/GlassPanel.svelte';
 
 	let { company, logo = DEFAULT_LOGO }: { company: CompanyInfo; logo?: Logo } = $props();
 
+	const HIDE_AFTER = 240;
+
 	let open = $state(false);
+	let scrolled = $state(false);
+	let hidden = $state(false);
+
 	afterNavigate(() => (open = false));
 
-	let scrollY = $state(0);
-	const lifted = $derived(scrollY > 8 || open);
+	$effect(() => {
+		let last = scrollY;
+		const onScroll = () => {
+			const y = scrollY;
+			scrolled = y > 8;
+			hidden = y > last && y > HIDE_AFTER;
+			last = y;
+		};
+		onScroll();
+		addEventListener('scroll', onScroll, { passive: true });
+		return () => removeEventListener('scroll', onScroll);
+	});
+
+	// The open menu locks the page and tells the dock (via the root attribute) to step aside.
+	$effect(() => {
+		const root = document.documentElement;
+		root.style.overflow = open ? 'hidden' : '';
+		if (open) root.dataset.menuOpen = '';
+		else delete root.dataset.menuOpen;
+		return () => {
+			root.style.overflow = '';
+			delete root.dataset.menuOpen;
+		};
+	});
 
 	const isActive = (href: string) =>
 		href === ROUTES.home ? page.url.pathname === href : page.url.pathname.startsWith(href);
-	const activeIndex = $derived(NAV_ITEMS.findIndex((i) => isActive(i.href)));
-
-	// Sliding pill: measure the target item and animate left/width with CSS. The `<li>` is
-	// measured, not the link: each `<li>` is `relative`, so a link's offsetLeft would always be 0.
-	const items: HTMLLIElement[] = $state([]);
-	let hovered = $state<number | null>(null);
-	let layoutVersion = $state(0); // bumped when fonts load or the window resizes
-	let pill = $state<{ left: number; width: number } | null>(null);
-	const targetIndex = $derived(hovered ?? activeIndex);
-
-	$effect(() => {
-		document.fonts.ready.then(() => layoutVersion++);
-	});
-
-	$effect(() => {
-		void layoutVersion;
-		const el = items[targetIndex];
-		pill = el?.offsetWidth ? { left: el.offsetLeft, width: el.offsetWidth } : null;
-	});
-
-	const PILL = 'bg-(--glass-pill) shadow-(--glass-shadow) ring-1 ring-hairline';
 </script>
 
-<svelte:window
-	bind:scrollY
-	onresize={() => layoutVersion++}
-	onkeydown={(e) => {
-		if (e.key === 'Escape') open = false;
-	}}
-/>
+<svelte:window onkeydown={(e) => e.key === 'Escape' && (open = false)} />
 
-<!-- Own view-transition name: the header stays still while the page crossfades. -->
-<header class="fixed inset-x-0 top-0 z-50 pt-3 [view-transition-name:site-header] md:pt-4">
-	<div class="page-container">
-		<GlassPanel
-			as="nav"
-			aria-label={UI_TEXT.nav.label}
-			strong={lifted}
-			class="flex flex-wrap items-center rounded-[1.75rem] py-1.5 pr-1.5 pl-3 transition-[box-shadow,background-color] duration-500 md:pl-4 {lifted
-				? 'glass-lifted'
-				: ''}"
-		>
-			<a
-				href={ROUTES.home}
-				aria-label={UI_TEXT.nav.home}
-				class="flex min-h-11 items-center gap-3 rounded-full pr-2 focus-ring"
-			>
-				<!-- width/height are the file's own size: with CSS h-8 w-auto they reserve the box (no layout shift). -->
-				<img
-					src={logo.src}
-					alt=""
-					width={logo.width ?? undefined}
-					height={logo.height ?? 32}
-					class="h-8 w-auto max-w-16 object-contain"
-				/>
-				<span class="text-lg font-semibold tracking-[-0.02em]">{COMPANY.shortName}</span>
-			</a>
+<svelte:head>
+	<noscript>
+		<style>
+			[data-menu-button] {
+				display: none !important;
+			}
+			[data-menu] {
+				position: static !important;
+				visibility: visible !important;
+				padding-top: 5.5rem !important;
+			}
+		</style>
+	</noscript>
+</svelte:head>
 
-			<!-- Desktop links -->
-			<ul
-				class="relative mx-auto hidden items-center md:flex"
-				onmouseleave={() => (hovered = null)}
-			>
-				{#if pill}
-					<li
-						aria-hidden="true"
-						class="absolute inset-y-1 rounded-full {PILL} transition-[left,width] duration-500 ease-(--ease-spring) motion-reduce:transition-none"
-						style="left: {pill.left}px; width: {pill.width}px"
-					></li>
-				{/if}
-				{#each NAV_ITEMS as item, i (item.href)}
-					{@const active = i === activeIndex}
-					<li bind:this={items[i]} class="relative">
-						{#if active && !pill}
-							<span aria-hidden="true" class="absolute inset-x-0 inset-y-1 rounded-full {PILL}"
-							></span>
-						{/if}
-						<a
-							href={item.href}
-							aria-current={active ? 'page' : undefined}
-							onmouseenter={() => (hovered = i)}
-							onfocus={() => (hovered = i)}
-							onblur={() => (hovered = null)}
-							class="relative inline-flex min-h-12 items-center px-4 text-[0.9375rem] font-medium focus-ring transition-colors duration-200 ease-out {i ===
-							targetIndex
-								? 'text-foreground'
-								: 'text-muted-foreground hover:text-foreground'}">{item.text}</a
-						>
-					</li>
-				{/each}
-			</ul>
+<header class="bar" class:scrolled class:hidden={hidden && !open}>
+	<a href={ROUTES.home} class="brand" aria-label={UI_TEXT.nav.home}>
+		<!-- width/height are the file's own size, so the box is reserved (no layout shift). -->
+		<img src={logo.src} alt="" width={logo.width ?? undefined} height={logo.height ?? 32} />
+		<span>{COMPANY.shortName}</span>
+	</a>
 
-			<Button href={ROUTES.contact} size="sm" arrow class="hidden md:inline-flex">
-				{UI_TEXT.cta.primaryShort}
-			</Button>
+	<nav class="links" aria-label={UI_TEXT.nav.label}>
+		{#each NAV_ITEMS as item (item.href)}
+			<a href={item.href} aria-current={isActive(item.href) ? 'page' : undefined}>{item.text}</a>
+		{/each}
+		<Button variant="tile" size="sm" href={ROUTES.contact}>{UI_TEXT.cta.primaryShort}</Button>
+	</nav>
 
-			<!-- Mobile: call + menu -->
-			<div class="ml-auto flex items-center gap-1 md:hidden">
-				{#if company.phone}
-					<Button href={company.phone.href} size="sm">{UI_TEXT.cta.call}</Button>
-				{/if}
-				<button
-					type="button"
-					class="inline-flex size-11 items-center justify-center rounded-full focus-ring"
-					aria-expanded={open}
-					aria-controls="mobile-menu"
-					aria-label={open ? UI_TEXT.nav.closeMenu : UI_TEXT.nav.openMenu}
-					onclick={() => (open = !open)}
-				>
-					{#if open}<X class="size-6" />{:else}<Menu class="size-6" />{/if}
-				</button>
-			</div>
-
-			{#if open}
-				<ul
-					id="mobile-menu"
-					class="w-full pt-2 pr-2 pb-3 md:hidden"
-					transition:slide={{ duration: prefersReducedMotion.current ? 0 : 300, easing: cubicOut }}
-				>
-					{#each NAV_ITEMS as item, i (item.href)}
-						{@const active = i === activeIndex}
-						<li class="border-b border-hairline last:border-b-0">
-							<a
-								href={item.href}
-								aria-current={active ? 'page' : undefined}
-								class="flex min-h-14 items-center gap-3 text-2xl tracking-[-0.02em] focus-ring {active
-									? 'text-foreground'
-									: 'text-muted-foreground'}"
-							>
-								{#if active}<span aria-hidden="true" class="size-2 rounded-full bg-brand"
-									></span>{/if}
-								{item.text}
-							</a>
-						</li>
-					{/each}
-				</ul>
-			{/if}
-		</GlassPanel>
-	</div>
+	<button
+		type="button"
+		class="menu-btn"
+		data-menu-button
+		aria-expanded={open}
+		aria-controls="mobile-menu"
+		onclick={() => (open = !open)}
+	>
+		<span>{open ? UI_TEXT.nav.close : UI_TEXT.nav.menu}</span>
+		<i aria-hidden="true" class:open></i>
+	</button>
 </header>
+
+<nav
+	id="mobile-menu"
+	data-menu
+	class="sheet"
+	class:open
+	aria-label={UI_TEXT.nav.menu}
+	inert={!open}
+>
+	{#each NAV_ITEMS as item, i (item.href)}
+		<a
+			href={item.href}
+			class="display"
+			style:--i={i}
+			aria-current={isActive(item.href) ? 'page' : undefined}>{item.text}</a
+		>
+	{/each}
+	<div class="sheet-cta" style:--i={NAV_ITEMS.length}>
+		{#if company.phone}
+			<a href={company.phone.href} class="line">{UI_TEXT.cta.call} {company.phone.display}</a>
+		{/if}
+		<Button variant="tile" size="wide" href={ROUTES.contact}>{UI_TEXT.cta.primary}</Button>
+	</div>
+</nav>
+
+<style>
+	.bar {
+		position: fixed;
+		inset: 0 0 auto;
+		z-index: 30;
+		display: flex;
+		align-items: center;
+		gap: 2rem;
+		height: 4.5rem;
+		padding-inline: max(var(--pad, 1.25rem), calc((100% - 92rem) / 2));
+		border-bottom: 1px solid transparent;
+		view-transition-name: site-header;
+		transition:
+			translate 0.45s var(--ease-out-expo),
+			background-color 0.3s ease,
+			border-color 0.3s ease;
+	}
+	.bar.scrolled {
+		background: color-mix(in oklch, var(--background) 82%, transparent);
+		-webkit-backdrop-filter: blur(14px) saturate(140%);
+		backdrop-filter: blur(14px) saturate(140%);
+		border-bottom-color: var(--grout);
+	}
+	.bar.hidden {
+		translate: 0 -100%;
+	}
+	.brand {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.6rem;
+		min-height: 2.75rem;
+		color: var(--foreground);
+		text-decoration: none;
+	}
+	.brand img {
+		height: 1.75rem;
+		width: auto;
+		max-width: 4rem;
+		object-fit: contain;
+	}
+	.brand span {
+		font-size: 0.95rem;
+		font-weight: 700;
+		letter-spacing: 0.14em;
+	}
+
+	.links {
+		display: none;
+		align-items: center;
+		gap: 2.25rem;
+		margin-left: auto;
+		font-size: 0.9375rem;
+		font-weight: 500;
+	}
+	.links a:not(:global(.tile)) {
+		display: inline-flex;
+		align-items: center;
+		min-height: 2.75rem;
+		color: var(--foreground);
+		text-decoration: underline;
+		text-decoration-color: transparent;
+		text-underline-offset: 0.4em;
+		transition: text-decoration-color 0.25s ease;
+	}
+	.links a:not(:global(.tile)):hover,
+	.links a[aria-current='page'] {
+		text-decoration-color: var(--grout);
+	}
+	.links a[aria-current='page'] {
+		text-decoration-color: var(--foreground);
+	}
+
+	.menu-btn {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.75rem;
+		min-height: 2.75rem;
+		margin-left: auto;
+		padding: 0 0.25rem;
+		border: 0;
+		background: none;
+		color: var(--foreground);
+		font: inherit;
+		font-size: 0.9375rem;
+		font-weight: 600;
+		cursor: pointer;
+	}
+	.menu-btn i {
+		position: relative;
+		width: 1.25rem;
+		height: 0.5rem;
+		border-block: 1.5px solid currentColor;
+		transition: border-color 0.2s ease;
+	}
+	.menu-btn i::before,
+	.menu-btn i::after {
+		content: '';
+		position: absolute;
+		inset-inline: 0;
+		top: 50%;
+		border-top: 1.5px solid currentColor;
+		translate: 0 -50%;
+		opacity: 0;
+		transition:
+			rotate 0.35s var(--ease-out-expo),
+			opacity 0.2s ease;
+	}
+	.menu-btn i.open {
+		border-color: transparent;
+	}
+	.menu-btn i.open::before,
+	.menu-btn i.open::after {
+		opacity: 1;
+	}
+	.menu-btn i.open::before {
+		rotate: 45deg;
+	}
+	.menu-btn i.open::after {
+		rotate: -45deg;
+	}
+	.menu-btn:focus-visible,
+	.brand:focus-visible,
+	.links a:focus-visible,
+	.sheet a:focus-visible {
+		outline: 2px solid var(--brand);
+		outline-offset: 3px;
+	}
+
+	/* Mobile sheet: big links in the display face, the main action at the bottom. */
+	.sheet {
+		position: fixed;
+		inset: 0;
+		z-index: 25;
+		display: flex;
+		flex-direction: column;
+		padding: 5.5rem var(--pad, 1.25rem) calc(1.25rem + env(safe-area-inset-bottom));
+		overflow-y: auto;
+		background: var(--background);
+		visibility: hidden;
+	}
+	.sheet.open {
+		visibility: visible;
+	}
+	.sheet a.display {
+		padding-block: 0.9rem;
+		border-bottom: 1px solid var(--grout);
+		color: var(--foreground);
+		font-family: var(--font-display);
+		font-size: clamp(2.25rem, 11vw, 3rem);
+		font-variation-settings: 'opsz' 28;
+		font-weight: 500;
+		line-height: 1.05;
+		text-decoration: none;
+	}
+	.sheet a.display[aria-current='page'] {
+		color: var(--brand);
+	}
+	.sheet-cta {
+		display: grid;
+		gap: 0.5rem;
+		margin-top: auto;
+		padding-top: 1.5rem;
+	}
+	.sheet-cta .line {
+		justify-self: start;
+	}
+	@media (prefers-reduced-motion: no-preference) {
+		.sheet.open {
+			animation: sheet 0.45s var(--ease-out-expo) both;
+		}
+		.sheet.open > * {
+			animation: rise-in 0.6s var(--ease-out-expo) both;
+			animation-delay: calc(80ms + var(--i) * 50ms);
+		}
+	}
+	@keyframes sheet {
+		from {
+			clip-path: inset(0 0 100% 0);
+		}
+		to {
+			clip-path: inset(0);
+		}
+	}
+	@keyframes rise-in {
+		from {
+			opacity: 0;
+			translate: 0 1rem;
+		}
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.bar,
+		.menu-btn i,
+		.menu-btn i::before,
+		.menu-btn i::after {
+			transition: none;
+		}
+	}
+
+	@media (min-width: 900px) {
+		.links {
+			display: flex;
+		}
+		.menu-btn,
+		.sheet {
+			display: none;
+		}
+	}
+</style>

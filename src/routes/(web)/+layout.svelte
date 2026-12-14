@@ -6,6 +6,7 @@
 	import SiteHeader from '$lib/components/organism/SiteHeader.svelte';
 	import SiteFooter from '$lib/components/organism/SiteFooter.svelte';
 	import AdminCorner from '$lib/components/organism/AdminCorner.svelte';
+	import CtaDock from '$lib/components/atoms/CtaDock.svelte';
 	import Skylight from '$lib/components/atoms/Skylight.svelte';
 	import { jsonLdScript } from '$lib/utils/seo';
 	// Same file as the latin @font-face in layout.css, so the preload hits the hashed asset.
@@ -32,5 +33,6 @@
 		{@render children()}
 	</main>
 	<SiteFooter company={data.content.company} />
+	<CtaDock company={data.content.company} />
 	<AdminCorner isAdmin={data.isAdmin} />
 </div>

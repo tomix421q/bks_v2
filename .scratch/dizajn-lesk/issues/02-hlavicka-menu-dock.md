@@ -4,7 +4,7 @@
 
 **Blocked by:** 01
 
-**Status:** ready-for-agent
+**Status:** done
 
 **Súbory:**
 
@@ -31,3 +31,8 @@
 - Na 320 px nič nepreteká.
 
 ## Comments
+
+- Hotové 2026-12-14. Overené screenshotmi na 390 a 1440 px, `check` a `lint` prechádzajú. Na 390 px `scrollWidth` = 390.
+- Dock hľadá hero cez atribút `data-hero`. Domov ho zatiaľ nemá, takže dock sa tam objaví po prvej obrazovke. **Tiket 03 musí pridať `data-hero` na hero sekciu.**
+- Lightbox dock skryje cez `:root:has(dialog[open])`, menu cez atribút `data-menu-open` na `<html>`. Bez JS je menu statický blok pod lištou (`<noscript>` štýl).
+- Neoverené: ovládanie klávesnicou celým menu, šírka 320 px a telefón v docku (vo firemných údajoch ho lokálne nie je).

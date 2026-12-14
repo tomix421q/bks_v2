@@ -92,7 +92,9 @@ export const UI_TEXT = {
 		label: 'Hlavná navigácia',
 		home: 'BKS, domov',
 		openMenu: 'Otvoriť menu',
-		closeMenu: 'Zavrieť menu'
+		closeMenu: 'Zavrieť menu',
+		menu: 'Menu',
+		close: 'Zavrieť'
 	},
 	footer: {
 		heading: 'Ozvite sa',
