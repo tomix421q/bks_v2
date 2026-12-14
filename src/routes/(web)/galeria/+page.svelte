@@ -1,6 +1,7 @@
 <script lang="ts">
-	import { GALLERY_TEXT, PAGES, ROUTES, pageTitle } from '$lib/content/site';
+	import { GALLERY_TEXT, PAGES, ROUTES } from '$lib/content/site';
 	import Button from '$lib/components/atoms/Button.svelte';
+	import SeoHead from '$lib/components/atoms/SeoHead.svelte';
 	import PageIntro from '$lib/components/atoms/PageIntro.svelte';
 	import WorkGrid from '$lib/components/organism/WorkGrid.svelte';
 
@@ -12,9 +13,7 @@
 	const EAGER = 3;
 </script>
 
-<svelte:head>
-	<title>{pageTitle(P.title)}</title>
-</svelte:head>
+<SeoHead seo={data.seo} title={P.seoTitle} description={P.description} />
 
 <PageIntro title={P.title} lead={P.lead} />
 

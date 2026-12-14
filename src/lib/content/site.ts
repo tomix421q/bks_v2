@@ -179,9 +179,14 @@ export const PHOTOS: Photo[] = [
 	}
 ];
 
+// `seoTitle` and `description` are for search results and shared links (see `SeoHead`),
+// with a local focus on Bratislava; `title` is the visible page heading.
 export const PAGES = {
 	home: {
 		title: 'Obkladačské práce Bratislava a okolie',
+		seoTitle: 'Obkladačské práce Bratislava a okolie',
+		description:
+			'Obklady a dlažby v Bratislave a okolí: kúpeľne, WC, sprchy aj veľkoformát do 160×320 cm. 25 rokov praxe a nezáväzná cenová ponuka.',
 		servicesHeading: 'Čo robíme',
 		workHeading: 'Ukážka práce',
 		workLead: 'Fotky priamo z našich zákaziek, bez fotobanky.',
@@ -189,21 +194,33 @@ export const PAGES = {
 	},
 	about: {
 		title: 'O nás',
+		seoTitle: 'O nás: obkladači z Bratislavy',
+		description:
+			'Obkladači z Bratislavy s 25 rokmi praxe. Rovné škáry, presné rezy a kontakt s vami od obhliadky po odovzdanie.',
 		heading: 'Robíme tak, ako by sme robili doma'
 	},
 	services: {
 		title: 'Služby',
+		seoTitle: 'Služby: obklady, dlažby a kúpeľne v Bratislave',
+		description:
+			'Obklady, dlažby, veľkoformát a rekonštrukcie kúpeľní a WC v Bratislave a okolí. Od búracích prác po poslednú škáru.',
 		lead: 'Od búracích prác po poslednú škáru. Jedna partia, jeden termín.',
 		listHeading: 'Čo robíme',
 		extrasHeading: 'Vybavíme aj'
 	},
 	gallery: {
 		title: 'Galéria',
+		seoTitle: 'Galéria: hotové kúpeľne a obklady v Bratislave',
+		description:
+			'Fotky kúpeľní, spŕch a podláh z našich zákaziek v Bratislave a okolí. Obklad a dlažba bez fotobanky.',
 		lead: 'Kúpeľne, sprchy a podlahy z našich zákaziek. Najnovšie hore.',
 		listHeading: 'Všetky fotky'
 	},
 	contact: {
 		title: 'Kontakt',
+		seoTitle: 'Kontakt a cenová ponuka: obkladač Bratislava',
+		description:
+			'Napíšte nám alebo zavolajte. Dohodneme obhliadku v Bratislave a okolí a pošleme nezáväznú cenovú ponuku.',
 		lead: 'Pošlite nám pár viet o tom, čo potrebujete. Ozveme sa a dohodneme obhliadku.'
 	}
 };

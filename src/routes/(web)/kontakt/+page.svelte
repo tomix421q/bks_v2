@@ -1,6 +1,7 @@
 <script lang="ts">
-	import { PAGES, pageTitle } from '$lib/content/site';
+	import { PAGES } from '$lib/content/site';
 	import PageIntro from '$lib/components/atoms/PageIntro.svelte';
+	import SeoHead from '$lib/components/atoms/SeoHead.svelte';
 	import ContactDetails from '$lib/components/organism/ContactDetails.svelte';
 	import ContactForm from '$lib/components/organism/ContactForm.svelte';
 
@@ -10,9 +11,7 @@
 	const company = $derived(data.content.company);
 </script>
 
-<svelte:head>
-	<title>{pageTitle(P.title)}</title>
-</svelte:head>
+<SeoHead seo={data.seo} title={P.seoTitle} description={P.description} />
 
 <PageIntro title={P.title} lead={P.lead} />
 

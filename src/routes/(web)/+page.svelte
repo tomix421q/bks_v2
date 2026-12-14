@@ -1,6 +1,7 @@
 <script lang="ts">
-	import { PAGES, PHOTOS, ROUTES, UI_TEXT, pageTitle, type Photo } from '$lib/content/site';
+	import { PAGES, PHOTOS, ROUTES, UI_TEXT, type Photo } from '$lib/content/site';
 	import Button from '$lib/components/atoms/Button.svelte';
+	import SeoHead from '$lib/components/atoms/SeoHead.svelte';
 	import FactList from '$lib/components/atoms/FactList.svelte';
 	import PageIntro from '$lib/components/atoms/PageIntro.svelte';
 	import Reveal from '$lib/components/atoms/Reveal.svelte';
@@ -29,9 +30,7 @@
 	const collage = $derived([heroPhoto, PHOTOS[2], PHOTOS[1], PHOTOS[3]]);
 </script>
 
-<svelte:head>
-	<title>{pageTitle(P.title)}</title>
-</svelte:head>
+<SeoHead seo={data.seo} title={P.seoTitle} description={P.description} />
 
 <PhotoCollage photos={collage} label={UI_TEXT.collageLabel}>
 	{#snippet intro()}

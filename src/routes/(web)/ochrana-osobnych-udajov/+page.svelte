@@ -1,7 +1,8 @@
 <script lang="ts">
 	import { PRIVACY_PAGE as P } from '$lib/content/privacy';
-	import { ROUTES, pageTitle } from '$lib/content/site';
+	import { ROUTES } from '$lib/content/site';
 	import PageIntro from '$lib/components/atoms/PageIntro.svelte';
+	import SeoHead from '$lib/components/atoms/SeoHead.svelte';
 
 	let { data } = $props();
 
@@ -9,10 +10,7 @@
 	const sections = $derived(P.sections(c));
 </script>
 
-<svelte:head>
-	<title>{pageTitle(P.title)}</title>
-	<meta name="description" content={P.description} />
-</svelte:head>
+<SeoHead seo={data.seo} title={P.title} description={P.description} />
 
 <PageIntro title={P.title} lead={P.lead} />
 

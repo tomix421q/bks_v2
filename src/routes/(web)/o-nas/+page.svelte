@@ -1,6 +1,7 @@
 <script lang="ts">
-	import { PAGES, PHOTOS, pageTitle } from '$lib/content/site';
+	import { PAGES, PHOTOS } from '$lib/content/site';
 	import FactList from '$lib/components/atoms/FactList.svelte';
+	import SeoHead from '$lib/components/atoms/SeoHead.svelte';
 	import PageIntro from '$lib/components/atoms/PageIntro.svelte';
 	import PhotoTile from '$lib/components/atoms/PhotoTile.svelte';
 	import { RICH_TEXT_CLASS } from '$lib/components/atoms/prose';
@@ -11,9 +12,7 @@
 	const [first, second] = [PHOTOS[1], PHOTOS[4]];
 </script>
 
-<svelte:head>
-	<title>{pageTitle(P.title)}</title>
-</svelte:head>
+<SeoHead seo={data.seo} title={P.seoTitle} description={P.description} />
 
 <PageIntro title={P.heading} />
 

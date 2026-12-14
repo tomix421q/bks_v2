@@ -1,6 +1,7 @@
 <script lang="ts">
-	import { PAGES, ROUTES, UI_TEXT, pageTitle } from '$lib/content/site';
+	import { PAGES, ROUTES, UI_TEXT } from '$lib/content/site';
 	import PageIntro from '$lib/components/atoms/PageIntro.svelte';
+	import SeoHead from '$lib/components/atoms/SeoHead.svelte';
 	import Button from '$lib/components/atoms/Button.svelte';
 	import ServiceList from '$lib/components/atoms/ServiceList.svelte';
 	import { reveal } from '$lib/attachments/reveal';
@@ -10,9 +11,7 @@
 	const P = PAGES.services;
 </script>
 
-<svelte:head>
-	<title>{pageTitle(P.title)}</title>
-</svelte:head>
+<SeoHead seo={data.seo} title={P.seoTitle} description={P.description} />
 
 <PageIntro title={P.title} lead={P.lead} />
 
