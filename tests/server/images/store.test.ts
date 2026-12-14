@@ -1,7 +1,13 @@
 import sharp from 'sharp';
 import { describe, expect, it, vi } from 'vitest';
 import { HERO_PRESET, LOGO_PRESET } from '$lib/server/images/presets';
-import { deleteImage, imageSources, imageUrl, storeImage } from '$lib/server/images/store';
+import {
+	deleteImage,
+	imageSources,
+	imageUrl,
+	largestVariantSize,
+	storeImage
+} from '$lib/server/images/store';
 import { createMemoryStorage } from '$lib/server/storage/memory';
 
 const photo = async (width: number) =>
@@ -118,5 +124,15 @@ describe('imageSources', () => {
 		const storage = createMemoryStorage({ baseUrl: 'https://img.test' });
 
 		expect(imageUrl(storage, LOGO_PRESET, 'logo/abc')).toBe('https://img.test/logo/abc.webp');
+	});
+});
+
+describe('largestVariantSize', () => {
+	it('gives the size of the largest variant, scaled from a bigger original', () => {
+		expect(largestVariantSize(HERO_PRESET, 2624, 1632)).toEqual({ width: 2000, height: 1244 });
+	});
+
+	it('keeps the original size when it is smaller than the largest target', () => {
+		expect(largestVariantSize(HERO_PRESET, 1000, 750)).toEqual({ width: 1000, height: 750 });
 	});
 });

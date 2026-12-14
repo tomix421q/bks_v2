@@ -79,6 +79,12 @@ export function imageUrl(storage: Storage, preset: ImagePreset, baseKey: string)
 	return storage.publicUrl(variantKey(preset, baseKey, preset.widths[0]));
 }
 
+/** Size of the largest stored variant (the `src` of `imageSources`) of a sized image. */
+export function largestVariantSize(preset: ImagePreset, width: number, height: number) {
+	const variantWidth = variantWidths(preset, width).at(-1) ?? width;
+	return { width: variantWidth, height: Math.round((height * variantWidth) / width) };
+}
+
 /**
  * `src` (the largest variant), `thumb` (the smallest one) and `srcset` of a sized image,
  * derived like the upload did.

@@ -2,6 +2,8 @@ import { env } from '$env/dynamic/private';
 import { db } from '$lib/server/db';
 import { getAppearance, getSiteContent } from '$lib/server/content';
 import { listPhotos } from '$lib/server/gallery';
+import { GALLERY_PRESET, HERO_PRESET } from '$lib/server/images/presets';
+import { largestVariantSize } from '$lib/server/images/store';
 import { getStorage } from '$lib/server/storage';
 import { DEFAULT_LOGO_SRC, DEFAULT_SHARE_IMAGE, UI_TEXT } from '$lib/content/site';
 import { localBusinessJsonLd, type SeoContext, type SeoImage } from '$lib/utils/seo';
@@ -27,10 +29,19 @@ export const load: LayoutServerLoad = async ({ locals, url }) => {
 	// Share image: the hero photo, else the first gallery photo, else the default photo.
 	const hero = appearance.hero;
 	const first = hero ? undefined : (await listPhotos(db, storage, 1, 1)).photos[0];
+	// The size is that of the served variant, not of the original upload.
 	const image: SeoImage = hero
-		? { src: hero.src, width: hero.width, height: hero.height, alt: UI_TEXT.hero.uploadedAlt }
+		? {
+				src: hero.src,
+				...largestVariantSize(HERO_PRESET, hero.width, hero.height),
+				alt: UI_TEXT.hero.uploadedAlt
+			}
 		: first
-			? { src: first.src, width: first.width, height: first.height, alt: first.alt }
+			? {
+					src: first.src,
+					...largestVariantSize(GALLERY_PRESET, first.width, first.height),
+					alt: first.alt
+				}
 			: DEFAULT_SHARE_IMAGE;
 	// `url.origin` is the public address: adapter-node takes it from ORIGIN behind the proxy.
 	const seo: SeoContext = { origin: url.origin, image };
