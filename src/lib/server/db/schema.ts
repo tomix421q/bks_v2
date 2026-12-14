@@ -14,6 +14,13 @@ export const siteSettings = sqliteTable('site_settings', {
 	heroKey: text('hero_key'),
 	heroWidth: integer('hero_width'),
 	heroHeight: integer('hero_height'),
+	// The two photos beside the "O nás" text. Null while the gallery photos stand in for them.
+	aboutPhoto1Key: text('about_photo_1_key'),
+	aboutPhoto1Width: integer('about_photo_1_width'),
+	aboutPhoto1Height: integer('about_photo_1_height'),
+	aboutPhoto2Key: text('about_photo_2_key'),
+	aboutPhoto2Width: integer('about_photo_2_width'),
+	aboutPhoto2Height: integer('about_photo_2_height'),
 	phone: text('phone').notNull().default(''),
 	email: text('email').notNull().default(''),
 	inquiryEmail: text('inquiry_email').notNull().default(''),

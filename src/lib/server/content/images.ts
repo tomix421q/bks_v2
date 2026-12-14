@@ -4,7 +4,12 @@ import type { Appearance } from '$lib/content/site';
 import type { Db } from '$lib/server/db/types';
 import { siteSettings } from '$lib/server/db/schema';
 import { ImageError } from '$lib/server/images/process';
-import { HERO_PRESET, LOGO_PRESET, type ImagePreset } from '$lib/server/images/presets';
+import {
+	GALLERY_PRESET,
+	HERO_PRESET,
+	LOGO_PRESET,
+	type ImagePreset
+} from '$lib/server/images/presets';
 import {
 	deleteImage,
 	imageSources,
@@ -16,10 +21,25 @@ import type { Storage } from '$lib/server/storage/types';
 import type { SaveResult } from './write';
 import { SETTINGS_ID } from './settings';
 
-/** Logo and hero photo as the pages show them; `null` means "not uploaded, use the default". */
+/** Columns of the two "O nás" photos in the settings row. */
+const ABOUT_SLOTS = [
+	{ key: 'aboutPhoto1Key', width: 'aboutPhoto1Width', height: 'aboutPhoto1Height' },
+	{ key: 'aboutPhoto2Key', width: 'aboutPhoto2Width', height: 'aboutPhoto2Height' }
+] as const;
+
+/** Logo, hero and "O nás" photos as the pages show them; `null` means "not uploaded, use the default". */
 export async function getAppearance(db: Db, storage: Storage): Promise<Appearance> {
 	const row = await db.select().from(siteSettings).where(eq(siteSettings.id, SETTINGS_ID)).get();
 	const { logoKey, logoWidth, logoHeight, heroKey, heroWidth, heroHeight } = row ?? {};
+
+	const about = ABOUT_SLOTS.map((slot) => {
+		const key = row?.[slot.key];
+		const width = row?.[slot.width];
+		const height = row?.[slot.height];
+		return key && width && height
+			? { ...imageSources(storage, GALLERY_PRESET, key, width), width, height }
+			: null;
+	}) as Appearance['about'];
 
 	return {
 		logo: logoKey
@@ -36,7 +56,8 @@ export async function getAppearance(db: Db, storage: Storage): Promise<Appearanc
 						width: heroWidth,
 						height: heroHeight
 					}
-				: null
+				: null,
+		about
 	};
 }
 
@@ -116,3 +137,20 @@ export const saveHero = (db: Db, storage: Storage, bytes: Uint8Array) =>
 		(row) => ({ baseKey: row?.heroKey ?? null, width: row?.heroWidth }),
 		({ baseKey, width, height }) => ({ heroKey: baseKey, heroWidth: width, heroHeight: height })
 	);
+
+/** One of the two photos beside the "O nás" text (`slot` 0 or 1; gallery-sized WebP variants). */
+export const saveAboutPhoto = (slot: 0 | 1) => (db: Db, storage: Storage, bytes: Uint8Array) => {
+	const { key, width: widthColumn, height: heightColumn } = ABOUT_SLOTS[slot];
+	return replaceImage(
+		db,
+		storage,
+		GALLERY_PRESET,
+		bytes,
+		(row) => ({ baseKey: row?.[key] ?? null, width: row?.[widthColumn] }),
+		({ baseKey, width, height }) => ({
+			[key]: baseKey,
+			[widthColumn]: width,
+			[heightColumn]: height
+		})
+	);
+};

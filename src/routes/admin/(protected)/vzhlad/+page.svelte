@@ -33,5 +33,18 @@
 			previewClass="aspect-[4/5] w-24 object-cover"
 			answer={form}
 		/>
+		{#each P.aboutPhotos as about, i (i)}
+			<AdminImageForm
+				action={FORM_KEYS.aboutPhoto(i as 0 | 1)}
+				heading={about.heading}
+				lead={about.lead}
+				icon={ImageIcon}
+				previewAlt={about.previewAlt}
+				current={data.appearance.about[i]}
+				fallbackSrc={PHOTOS[i + 1].src}
+				previewClass="aspect-[3/4] w-24 object-cover"
+				answer={form}
+			/>
+		{/each}
 	</div>
 </AdminSection>

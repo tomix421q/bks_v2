@@ -29,8 +29,15 @@ export type CompanyInfo = {
 /** Hero photo with its variants (`src` is the largest one) and the size for the reserved box. */
 export type HeroImage = { src: string; srcset: string; width: number; height: number };
 
-/** Uploaded logo and hero photo; `null` means the defaults from `static/` are used. */
-export type Appearance = { logo: Logo | null; hero: HeroImage | null };
+/**
+ * Uploaded logo, hero photo and the two photos of the "O nás" page; `null` means the default
+ * (from `static/`, or the gallery for the "O nás" photos) is used.
+ */
+export type Appearance = {
+	logo: Logo | null;
+	hero: HeroImage | null;
+	about: [HeroImage | null, HeroImage | null];
+};
 
 /** A logo with its file size; `null` for logos stored before the size was kept. */
 export type Logo = { src: string; width: number | null; height: number | null };

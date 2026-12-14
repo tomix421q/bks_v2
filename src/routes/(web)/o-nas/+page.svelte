@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { PAGES, PHOTOS } from '$lib/content/site';
+	import { PAGES, PHOTOS, UI_TEXT, type Photo } from '$lib/content/site';
 	import FactList from '$lib/components/atoms/FactList.svelte';
 	import SeoHead from '$lib/components/atoms/SeoHead.svelte';
 	import PageIntro from '$lib/components/atoms/PageIntro.svelte';
@@ -10,11 +10,22 @@
 	let { data } = $props();
 
 	const P = PAGES.about;
-	// Gallery photos 4 and 5, so they differ from the ones in the home page collage.
 	const ABOUT_SIZES = '(min-width: 768px) 20vw, 45vw';
+	// The photos the owner uploaded on the Vzhľad page; a slot without one takes gallery photo 4
+	// or 5 (so it differs from the home page), and an empty gallery keeps the placeholders.
+	const fallback = $derived(fillPhotos(data.photos.slice(3, 5), [PHOTOS[1], PHOTOS[4]], 2));
 	const [first, second] = $derived(
-		fillPhotos(data.photos.slice(3, 5), [PHOTOS[1], PHOTOS[4]], 2).map((p) =>
-			p.srcset ? { ...p, sizes: ABOUT_SIZES } : p
+		data.appearance.about.map((uploaded, i): Photo =>
+			uploaded
+				? {
+						...uploaded,
+						sizes: ABOUT_SIZES,
+						title: UI_TEXT.hero.uploadedTitle,
+						alt: UI_TEXT.hero.uploadedAlt
+					}
+				: fallback[i].srcset
+					? { ...fallback[i], sizes: ABOUT_SIZES }
+					: fallback[i]
 		)
 	);
 </script>

@@ -205,7 +205,19 @@ export const ADMIN_APPEARANCE_PAGE = {
 		heading: 'Hlavná fotka',
 		lead: 'Na úvode webu, orezaná na výšku. Motív dajte do stredu.',
 		previewAlt: 'Aktuálna hlavná fotka'
-	}
+	},
+	aboutPhotos: [
+		{
+			heading: 'O nás: prvá fotka',
+			lead: 'Vedľa textu na stránke O nás. Kým ju nenahráte, zobrazí sa fotka z galérie.',
+			previewAlt: 'Aktuálna prvá fotka na stránke O nás'
+		},
+		{
+			heading: 'O nás: druhá fotka',
+			lead: 'Vedľa textu na stránke O nás, o kúsok nižšie než prvá. Kým ju nenahráte, zobrazí sa fotka z galérie.',
+			previewAlt: 'Aktuálna druhá fotka na stránke O nás'
+		}
+	]
 };
 
 /** Page „Galéria“ (upload and delete; caption and pinning come with ticket 08). */

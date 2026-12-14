@@ -7,6 +7,8 @@ export const FORM_KEYS = {
 	company: 'company',
 	logo: 'logo',
 	hero: 'hero',
+	/** The two photos of the "O nás" page. */
+	aboutPhoto: (slot: 0 | 1) => `aboutPhoto${slot + 1}`,
 	/** Caption form of one gallery photo. */
 	photo: (id: number) => `photo:${id}`,
 	add: (kind: AdminListKind) => `${kind}:new`,

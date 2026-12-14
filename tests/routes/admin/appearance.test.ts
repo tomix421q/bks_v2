@@ -41,12 +41,19 @@ beforeEach(async () => {
 });
 
 describe('Vzhľad admin page', () => {
-	it.each(['logo', 'hero'] as const)('%s upload answers 404 without a session', async (name) => {
-		await expect(page.actions[name](event(false, await jpeg()))).rejects.toMatchObject({
-			status: 404
-		});
-		expect(await getAppearance(holder.db, storage)).toEqual({ logo: null, hero: null });
-	});
+	it.each(['logo', 'hero', 'aboutPhoto1', 'aboutPhoto2'] as const)(
+		'%s upload answers 404 without a session',
+		async (name) => {
+			await expect(page.actions[name](event(false, await jpeg()))).rejects.toMatchObject({
+				status: 404
+			});
+			expect(await getAppearance(holder.db, storage)).toEqual({
+				logo: null,
+				hero: null,
+				about: [null, null]
+			});
+		}
+	);
 
 	it('load answers 404 without a session', async () => {
 		await expect(page.load({ locals: { isAdmin: false } } as never)).rejects.toMatchObject({

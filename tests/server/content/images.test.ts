@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Db } from '$lib/server/db/types';
 import { createTestDb } from '$lib/server/testing/test-db';
 import { createMemoryStorage, type MemoryStorage } from '$lib/server/storage/memory';
-import { getAppearance, saveHero, saveLogo } from '$lib/server/content';
+import { getAppearance, saveAboutPhoto, saveHero, saveLogo } from '$lib/server/content';
 
 const photo = async (width: number) =>
 	new Uint8Array(
@@ -22,7 +22,11 @@ beforeEach(async () => {
 
 describe('getAppearance', () => {
 	it('has neither logo nor hero photo before anything is uploaded', async () => {
-		expect(await getAppearance(db, storage)).toEqual({ logo: null, hero: null });
+		expect(await getAppearance(db, storage)).toEqual({
+			logo: null,
+			hero: null,
+			about: [null, null]
+		});
 	});
 });
 
@@ -83,6 +87,41 @@ describe('saveHero', () => {
 		await saveHero(db, storage, await photo(3000));
 
 		expect((await getAppearance(db, storage)).logo).toEqual(logo);
+	});
+});
+
+describe('saveAboutPhoto', () => {
+	it('stores each of the two photos in its own slot and leaves the other one alone', async () => {
+		expect(await saveAboutPhoto(0)(db, storage, await photo(1000))).toEqual({ ok: true });
+		expect(await saveAboutPhoto(1)(db, storage, await photo(600))).toEqual({ ok: true });
+
+		const { about } = await getAppearance(db, storage);
+		expect(about[0]).toMatchObject({ width: 1000, height: 500 });
+		expect(about[1]).toMatchObject({ width: 600, height: 300 });
+		expect(about[0]?.srcset).toMatch(/gallery\/[0-9a-f-]{36}-400\.webp 400w/);
+	});
+
+	it('deletes only the replaced photo and keeps hero and logo', async () => {
+		await saveHero(db, storage, await photo(1000));
+		await saveAboutPhoto(0)(db, storage, await photo(1000));
+		await saveAboutPhoto(1)(db, storage, await photo(1000));
+		const before = await getAppearance(db, storage);
+
+		await saveAboutPhoto(0)(db, storage, await photo(600));
+
+		const after = await getAppearance(db, storage);
+		expect(after.about[0]?.width).toBe(600);
+		expect(after.about[1]).toEqual(before.about[1]);
+		expect(after.hero).toEqual(before.hero);
+	});
+
+	it('keeps the current photo for an unusable file', async () => {
+		await saveAboutPhoto(1)(db, storage, await photo(1000));
+
+		const result = await saveAboutPhoto(1)(db, storage, new TextEncoder().encode('nie fotka'));
+
+		expect(result).toMatchObject({ ok: false });
+		expect((await getAppearance(db, storage)).about[1]?.width).toBe(1000);
 	});
 });
 
