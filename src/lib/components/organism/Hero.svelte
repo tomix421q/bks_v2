@@ -96,11 +96,14 @@
 	}
 	figcaption {
 		position: absolute;
-		bottom: 0.9rem;
-		left: 1rem;
+		right: 0;
+		bottom: 0;
+		left: 0;
+		/* The dark foot keeps the white title at 4.5:1 even over a pure white photo (spec § 11). */
+		padding: 2.4rem 1rem 0.9rem;
+		background: linear-gradient(to top, oklch(0 0 0 / 0.78), oklch(0 0 0 / 0.6) 55%, transparent);
 		color: oklch(1 0 0);
 		font-size: 0.8125rem;
-		text-shadow: 0 1px 8px oklch(0 0 0 / 0.5);
 	}
 	/* Below the fixed bar (72 px), so the photo is not hidden behind it. */
 	.hero {

@@ -112,17 +112,19 @@
 	}
 	.tag {
 		position: absolute;
-		right: 0.9rem;
-		bottom: 0.8rem;
-		left: 0.9rem;
+		right: 0;
+		bottom: 0;
+		left: 0;
 		overflow: hidden;
+		/* The dark foot keeps the white title at 4.5:1 even over a pure white photo (spec § 11). */
+		padding: 1.6rem 0.9rem 0.8rem;
+		background: linear-gradient(to top, oklch(0 0 0 / 0.78), oklch(0 0 0 / 0.6) 55%, transparent);
 		color: oklch(1 0 0);
 		font-size: 0.8125rem;
 		font-weight: 600;
 		text-align: left;
 		text-overflow: ellipsis;
 		white-space: nowrap;
-		text-shadow: 0 1px 10px oklch(0 0 0 / 0.55);
 	}
 
 	/* Mouse: the caption slides up on hover or focus. */

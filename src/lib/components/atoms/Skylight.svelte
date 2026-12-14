@@ -82,11 +82,14 @@
 		);
 	}
 
+	/* The grout fades with the scroll; with reduced motion it stays as it is (spec § 8). */
 	@supports (animation-timeline: scroll()) {
-		.grout {
-			animation: grout-out linear both;
-			animation-timeline: scroll(root);
-			animation-range: 0 80vh;
+		@media (prefers-reduced-motion: no-preference) {
+			.grout {
+				animation: grout-out linear both;
+				animation-timeline: scroll(root);
+				animation-range: 0 80vh;
+			}
 		}
 	}
 
