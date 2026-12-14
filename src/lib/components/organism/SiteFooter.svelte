@@ -21,7 +21,7 @@
 	const year = new Date().getFullYear();
 </script>
 
-<footer class="page-container pb-10">
+<footer class="web-container pb-10">
 	{#if !onContact}
 		<Reveal>
 			<GlassCard

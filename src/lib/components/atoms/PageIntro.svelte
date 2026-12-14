@@ -20,7 +20,7 @@
 </script>
 
 <!-- Entrance: the h1 only slides and sharpens (never fades, it is the LCP element). -->
-<header class="page-container pt-intro">
+<header class="web-container pt-intro">
 	{#if eyebrow}
 		<Eyebrow text={eyebrow} class="mb-6 motion-safe:animate-fade" />
 	{/if}
