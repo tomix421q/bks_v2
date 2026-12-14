@@ -4,7 +4,7 @@
 
 **Blocked by:** 01, 03 (`ServiceList` a `SectionHeader`)
 
-**Status:** ready-for-agent
+**Status:** done (2026-12-14, commit `d9fe0e8`)
 
 **Súbory:**
 

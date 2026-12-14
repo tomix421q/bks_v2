@@ -4,7 +4,7 @@
 
 **Blocked by:** 01
 
-**Status:** ready-for-agent
+**Status:** done (2026-12-14, commit `369f02c`; lightbox overený v tikete 06)
 
 **Súbory:**
 
