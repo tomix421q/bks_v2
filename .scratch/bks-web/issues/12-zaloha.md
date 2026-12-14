@@ -4,7 +4,7 @@
 
 **Blocked by:** 03
 
-**Status:** ready-for-agent
+**Status:** resolved (2026-11-25, vetva `feat/06-galeria`)
 
 - [x] Endpoint vráti streamovaný ZIP s dátumom v názve: `bks.db` (konzistentná kópia SQLite) a `uploads/…` so všetkými fotkami.
 - [x] Neprihlásený dostane 404.

@@ -4,7 +4,7 @@
 
 **Blocked by:** 02, 03
 
-**Status:** ready-for-agent
+**Status:** resolved (2026-11-25, vetva `feat/06-galeria`; fotky sú nakoniec na VPS podľa ADR 0002, nie v R2)
 
 - [x] Modul spracovania obrázkov:
   - prijme JPEG, PNG, WebP a HEIC/AVIF, ak ho `sharp` podporí, s limitom 15 MB

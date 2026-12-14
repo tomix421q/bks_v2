@@ -4,7 +4,7 @@
 
 **Blocked by:** 07
 
-**Status:** ready-for-agent
+**Status:** resolved (2026-11-25, vetva `feat/06-galeria`)
 
 - [x] Poradie galérie je definované na jednom mieste: pripnuté (medzi sebou od najnovšej), potom ostatné od najnovšej.
 - [x] Testy:

@@ -4,7 +4,7 @@
 
 **Blocked by:** 07
 
-**Status:** ready-for-agent
+**Status:** resolved (2026-11-25, vetva `feat/09-lightbox`, zlúčená do `feat/06-galeria`)
 
 - [x] Otvorenie z galérie aj z úvodu. Listuje sa v poradí galérie.
 - [x] Ovládanie: šípky na obrazovke, ← a → na klávesnici, swipe na mobile, Esc a tlačidlo Zavrieť.

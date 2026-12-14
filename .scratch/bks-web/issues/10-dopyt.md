@@ -4,7 +4,7 @@
 
 **Blocked by:** 02
 
-**Status:** ready-for-agent
+**Status:** resolved (2026-11-25, vetva `feat/06-galeria`)
 
 - [x] Modul dopytu vracia `ok`, `invalid` (chyby po poliach a pôvodné hodnoty), `rate_limited` alebo `send_failed`. Dopyt sa nikam neukladá.
 - [x] Validácia: povinné meno, telefón, správa a súhlas. Telefón v slovenskom formáte (aj +421 a medzery), e-mail formátom, dĺžkové limity.

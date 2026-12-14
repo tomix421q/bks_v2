@@ -4,7 +4,7 @@
 
 **Blocked by:** 06
 
-**Status:** ready-for-agent
+**Status:** resolved (2026-11-25, vetva `feat/06-galeria`)
 
 - [x] Tabuľka fotiek podľa hlavnej špecifikácie (kľúč, rozmery, popis, pripnutie, čas nahratia). Pripnutie a popis sa v UI rieši až v tikete 08.
 - [x] Nahratie fotky do galérie používa modul spracovania obrázkov s variantmi 400/1200/2000 px.
