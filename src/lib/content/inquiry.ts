@@ -62,6 +62,8 @@ export const INQUIRY_HONEYPOT_FIELD = 'website';
 
 export const INQUIRY_UI = {
 	submitting: 'Odosielam…',
+	/** Under the submit button: what happens next. */
+	submitHint: 'Ozveme sa zvyčajne do dvoch pracovných dní.',
 	honeypotLabel: 'Toto pole nechajte prázdne',
 	consentBefore:
 		'Súhlasím so spracovaním osobných údajov na účel odpovede na dopyt. Podrobnosti v ',

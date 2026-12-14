@@ -110,9 +110,9 @@ export const UI_TEXT = {
 		title: 'Povedzte nám, čo plánujete',
 		/** One closing sentence per page, by path. */
 		closing: {
-			[ROUTES.services]: 'Nie ste si istí, čo vaša kúpeľňa potrebuje? Poradíme vám.',
+			[ROUTES.services]: 'Poradíme s výberom obkladu aj postupu prác.',
 			[ROUTES.gallery]: 'Páči sa vám niektorá? Spravíme podobnú.',
-			[ROUTES.about]: 'Radi sa s vami zoznámime na obhliadke.'
+			[ROUTES.about]: 'Dohodnite si obhliadku, radi sa zoznámime.'
 		} as Record<string, string>,
 		areaPrefix: 'Pôsobíme:',
 		privacy: 'Ochrana osobných údajov'
@@ -233,7 +233,7 @@ export const PAGES = {
 			'Obklady, dlažby, veľkoformát a rekonštrukcie kúpeľní a WC v Bratislave a okolí. Od búracích prác po poslednú škáru.',
 		lead: 'Od búracích prác po poslednú škáru. Jedna partia, jeden termín.',
 		listHeading: 'Čo robíme',
-		extrasHeading: 'Vybavíme aj'
+		extrasHeading: 'Zabezpečíme aj'
 	},
 	gallery: {
 		title: 'Galéria',
@@ -266,7 +266,7 @@ export const CONTACT_FORM = {
 		}
 	],
 	message: 'Čo potrebujete',
-	submit: 'Odoslať dopyt'
+	submit: 'Požiadať o cenovú ponuku'
 } as const;
 
 export const pageTitle = (title: string) => `${title} · ${UI_TEXT.siteTitleSuffix}`;

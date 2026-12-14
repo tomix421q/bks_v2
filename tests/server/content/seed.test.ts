@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { DEFAULT_TEXTS } from '$lib/content/defaults';
 import { createTestDb } from '$lib/server/testing/test-db';
 import { siteSettings } from '$lib/server/db/schema';
 import { getSiteContent } from '$lib/server/content';
@@ -11,7 +12,7 @@ describe('seedSiteContent', () => {
 		await seedSiteContent(db);
 		const content = await getSiteContent(db);
 
-		expect(content.tagline).toBe('Obkladačské práce aj pre tých najnáročnejších.');
+		expect(content.tagline).toBe(DEFAULT_TEXTS.tagline);
 		expect(content.facts.map((f) => f.value)).toEqual(['25+', '30–40 %', '0 €', '160×320']);
 		expect(content.services).toHaveLength(7);
 		expect(content.services[0]).toEqual({

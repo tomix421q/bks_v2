@@ -152,6 +152,7 @@
 				{/if}
 				{submitting ? T.submitting : F.submit}
 			</Button>
+			<p class="mt-3 text-sm text-muted-foreground">{T.submitHint}</p>
 		</form>
 	{/if}
 </div>

@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { DEFAULT_TEXTS } from '$lib/content/defaults';
 import { createTestDb } from '$lib/server/testing/test-db';
 import { extraService, fact, service, siteSettings } from '$lib/server/db/schema';
 import { getSiteContent } from '$lib/server/content';
@@ -9,7 +10,7 @@ describe('getSiteContent', () => {
 
 		const content = await getSiteContent(db);
 
-		expect(content.tagline).toBe('Obkladačské práce aj pre tých najnáročnejších.');
+		expect(content.tagline).toBe(DEFAULT_TEXTS.tagline);
 		expect(content.introText).toMatch(/^Kúpeľne, WC a celé byty v Bratislave a okolí\./);
 		expect(content.aboutHtml).toContain('<p>');
 		expect(content.company.serviceArea).toBe('Bratislava a okolie');
@@ -24,7 +25,7 @@ describe('getSiteContent', () => {
 
 		const content = await getSiteContent(db);
 
-		expect(content.tagline).toBe('Obkladačské práce aj pre tých najnáročnejších.');
+		expect(content.tagline).toBe(DEFAULT_TEXTS.tagline);
 		expect(content.company).toEqual({
 			phone: null,
 			email: null,
