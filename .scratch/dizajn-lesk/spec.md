@@ -278,7 +278,7 @@ Ciele (Q8). Ak sa nedajú splniť, rozhoduje Tomáš.
 - [x] Verejný web aj administrácia používajú tokeny z § 3 a § 7a. Administrácia nemá sklo ani zafírové prechody a nič nepreteká (screenshot pred a po).
 - [x] Žiadna priama farba v `src/routes` a `src/lib/components` mimo `ui/`.
 - [x] Na verejnom webe nie je eyebrow, farebné posledné slovo, gradientová pill ani sklenená karta. Výnimkou je iba hero na úvodnej stránke podľa § 3.2.
-- [ ] Štyri wow momenty z § 4 fungujú v Chromium. V prehliadači bez podpory (Firefox) je statický, úplný stav bez chýb v konzole.
+- [x] Štyri wow momenty z § 4 fungujú v Chromium. V prehliadači bez podpory (Firefox) je statický, úplný stav bez chýb v konzole.
 - [x] `prefers-reduced-motion: reduce` vypne všetok pohyb (overené emuláciou).
 - [x] Bez JS je celý obsah viditeľný a odkazy fungujú.
 - [x] Na 320–430 px nič nepreteká (`scrollWidth` = šírka okna) na všetkých stránkach vrátane `/o-nas`.
