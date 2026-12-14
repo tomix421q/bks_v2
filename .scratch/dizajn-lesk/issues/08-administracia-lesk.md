@@ -4,7 +4,7 @@
 
 **Blocked by:** 05 (zdieľané `field.ts` a `Button` sa po ňom už nemenia)
 
-**Status:** in-progress (2026-12-14: hotová väčšina vzhľadu, zostáva kontrast a upratanie `glass` variantov)
+**Status:** done (2026-12-14)
 
 **Súbory:**
 
@@ -22,7 +22,7 @@
 - [x] Tlačidlá administrácie: `Button` `solid` (jedna zasklená dlaždica bez šípky) pre uloženie, `tile` (hlavné uloženie) a `line` (sekundárne), kompaktná veľkosť pre dialógy a karty. Mazanie ostáva červené (`--destructive`). `IconButton` hranatý (rohy 2 px) a bez skla.
 - [x] Polia a dialógy (`Popover`, `FormField`, `FilePicker`, `SaveButton`): rovnaký štýl ako verejný formulár, modrý focus, kontrast ≥ 4.5:1, ciele ≥ 44 px.
 - [x] Nadpis stránky administrácie v Bodoni Moda (`h1`), všetko pod ním Manrope. Prihlasovací dialóg a `AdminCorner` bez skla.
-- [ ] `glass` a `Button` varianty `primary` / `glass` ostanú iba tam, kde ich používa verejný web (hlavička a lightbox). Ak ich nikto nepoužíva, navrhnúť na zmazanie (zmaže sa až po súhlase Tomáša).
+- [x] (hotovo, `e1a684c`: varianty `primary` a `glass` a `arrow` sú preč z `Button`) `glass` a `Button` varianty `primary` / `glass` ostanú iba tam, kde ich používa verejný web (hlavička a lightbox). Ak ich nikto nepoužíva, navrhnúť na zmazanie (zmaže sa až po súhlase Tomáša).
 - [x] Kontrast textu a stavov (uložené, chyba, zámok, pripnuté) nameraný v prehliadači.
 
 **Kontroly:**
