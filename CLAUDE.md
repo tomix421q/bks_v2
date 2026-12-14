@@ -9,7 +9,7 @@ Verejný prezentačný web obkladačskej firmy BKS. Má tri ciele:
 Nahrádza starý Next.js web na <https://bks-obkladacskeprace.sk/>.
 
 - **Hlavná špecifikácia:** [`.scratch/bks-web/spec.md`](.scratch/bks-web/spec.md). Pred každou väčšou zmenou si ju prečítaj.
-- **Dizajn:** verejný web [`.scratch/dizajn-lesk/spec.md`](.scratch/dizajn-lesk/spec.md), administrácia [`.scratch/dizajn-smer/spec.md`](.scratch/dizajn-smer/spec.md) (§ M).
+- **Dizajn:** [`.scratch/dizajn-lesk/spec.md`](.scratch/dizajn-lesk/spec.md) (verejný web; administrácia v § 7a).
 - **Rozhodnutia:** [`docs/adr/`](docs/adr/).
 - **Doménové pojmy:** [`GLOSSARY.md`](GLOSSARY.md).
 

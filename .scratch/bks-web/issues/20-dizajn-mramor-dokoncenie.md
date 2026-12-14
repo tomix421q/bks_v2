@@ -1,6 +1,6 @@
 # 20: Dizajn: smer Mramor
 
-**What to build:** [Dizajnová špecifikácia § M](../../dizajn-smer/spec.md). Domovská stránka, hlavička, pätička a formulár už sú v jazyku Mramor. Zvyšné stránky ho iba preberajú cez tlačidlá a karty. Tento tiket ich dotiahne podľa dizajnového review a overí, že luxusný vzhľad neškodí výkonu ani prístupnosti. Je to jediný dizajnový tiket: hotové tikety 14–19 sú zlúčené do sekcie [História](#história-tikety-1419) nižšie.
+**What to build:** Dizajnová špecifikácia § M (`.scratch/dizajn-smer/spec.md`, zmazaná 2026-12-14, text je v histórii gitu). Domovská stránka, hlavička, pätička a formulár už sú v jazyku Mramor. Zvyšné stránky ho iba preberajú cez tlačidlá a karty. Tento tiket ich dotiahne podľa dizajnového review a overí, že luxusný vzhľad neškodí výkonu ani prístupnosti. Je to jediný dizajnový tiket: hotové tikety 14–19 sú zlúčené do sekcie [História](#história-tikety-1419) nižšie.
 
 **Blocked by:** —
 
@@ -40,7 +40,7 @@
 
 ## História (tikety 14–19)
 
-Všetky boli hotové 2026-11-24. Platné rozhodnutia sú v [dizajnovej špecifikácii](../../dizajn-smer/spec.md) (§ M, potom § 0), detaily v git histórii.
+Všetky boli hotové 2026-11-24. Rozhodnutia boli v dizajnovej špecifikácii Mramoru (zmazaná 2026-12-14), detaily sú v git histórii.
 
 - **14 – koncepty:** z konceptov A–D vyhral D (redakčný štýl podľa guymoorhouse.com). Písmo Manrope, škára ako motív vypadla, žiadna fotka cez celú šírku, hero = veľký nadpis a koláž. Na mobile si návštevník prepne galériu 1 ⇄ 2 stĺpce.
 - **15 – prenesenie konceptu D:** tokeny v téme, žiadne natvrdo zapísané farby, prechod na svetlú tému. Lighthouse prístupnosť 100 na `/`, `/kontakt`, `/galeria`.

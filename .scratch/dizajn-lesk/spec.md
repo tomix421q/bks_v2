@@ -1,6 +1,6 @@
 # Dizajnový smer webu BKS: Lesk · Špecifikácia
 
-> Stav: **schválený smer Lesk** · 2026-12-14. Nahrádza [§ M Mramor](../dizajn-smer/spec.md) a [tiket 20](../bks-web/issues/20-dizajn-mramor-dokoncenie.md) pre **verejný web**. Administrácia ostáva v Mramore (§ 2, Q2).
+> Stav: **schválený smer Lesk** · 2026-12-14. Jediný dizajnový dokument projektu. Pre **verejný web** nahrádza smer Mramor a [tiket 20](../bks-web/issues/20-dizajn-mramor-dokoncenie.md). Administrácia ostáva v Mramore podľa [§ 7a](#7a-administrácia-mramor).
 > Zjemňuje [hlavnú špecifikáciu](../bks-web/spec.md) v časti dizajn, obsah a funkcie nemení.
 > Pojmy podľa [`GLOSSARY.md`](../../GLOSSARY.md).
 > **Referencia:** schválený prototyp je v [`prototyp.svelte.txt`](prototyp.svelte.txt) (kópia dočasnej routy `/prototyp-lesk`, ktorá sa necommituje). Hodnoty v tejto špecifikácii sú z neho. Pri rozpore platí táto špecifikácia.
@@ -31,7 +31,7 @@ Tomáš chce progresívny dizajn s wow efektom na vysokej úrovni. **Technická 
 | Q4  | Fotky             | Bez rámikov (passepartout) a bez tieňov, rohy 0–2 px.                                                                                                                                                                                           |
 | Q5  | Podklad           | Plochý chladný kameň (perla) a nad ním vrstva svetla, **šikmý svetlík** (§ 4.1). Mramor so žilkami a farebné škvrny (`MarbleBackdrop`, `--glow-*`) z verejného webu odchádzajú.                                                                 |
 | Q6  | Postup            | Najprv prototyp na dočasnej route, necommitnutý. Hotové 2026-12-14.                                                                                                                                                                             |
-| Q7  | Dokumenty         | Nový priečinok `.scratch/dizajn-lesk/`. § M v starej špecifikácii je označený ako nahradený, tiket 20 je `wontfix`. `.scratch/dizajn-smer/` ostáva ako história.                                                                                |
+| Q7  | Dokumenty         | Nový priečinok `.scratch/dizajn-lesk/`. Tiket 20 je `wontfix`. Stará špecifikácia `.scratch/dizajn-smer/` je zmazaná (2026-12-14), pravidlá pre administráciu sú v § 7a a zvyšok v histórii gitu.                                               |
 | Q8  | Rozpočty          | Ciele, nie odporúčania: § 8.                                                                                                                                                                                                                    |
 | Q9  | Porovnanie písiem | Iba v prototype. Vo webe je jedno písmo nadpisov.                                                                                                                                                                                               |
 | Q10 | Balíčky písiem    | `@fontsource-variable/bodoni-moda` ostáva. `@fontsource-variable/archivo` sa nepoužíva a pred implementáciou sa odstráni (zmena lockfile, schvaľuje Tomáš).                                                                                     |
@@ -207,12 +207,34 @@ Záverečná výzva nie je všade ten istý blok. Každá stránka má jednu vet
 
 ## 7. Stavy
 
-Platí [§ 7 starej špecifikácie](../dizajn-smer/spec.md#7-stavy) s týmito zmenami:
+| Situácia                             | Riešenie                                                                                                                                                                                           |
+| ------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Prázdna galéria                      | Domov: stena sa nezobrazí. `/galeria`: veta „Fotky práve dopĺňame.“ a `Button tile` na kontakt.                                                                                                    |
+| Chýba hlavná fotka                   | Hero je iba text so svetlíkom, bez prázdneho rámu.                                                                                                                                                 |
+| Menej fotiek, ako má stena           | Stena nesmie mať diery a nenaťahuje sa prázdnymi dlaždicami. Veľké dlaždice sa použijú, iba ak je fotiek dosť (≥ 6). Posledný riadok doplní kontaktná dlaždica.                                    |
+| Fotka sa načítava                    | Rezervovaný pomer strán a plocha `--surface`, `loading="lazy"` mimo prvej obrazovky, žiadne skeleton animácie.                                                                                     |
+| Fotka sa nenačíta                    | Plocha `--surface` s popisom fotky (ak je). Dlaždica ostáva klikateľná.                                                                                                                            |
+| Formulár: odosiela sa                | Tlačidlo zablokované, text „Odosielam…“, spinner 16 px.                                                                                                                                            |
+| Formulár: chyba poľa                 | Správa pod poľom v `--destructive`, focus na prvé chybné pole, zadané údaje ostanú.                                                                                                                |
+| Formulár: chyba servera / rate-limit | Hlásenie nad tlačidlom a telefón ako náhradná možnosť.                                                                                                                                             |
+| Formulár: odoslané                   | Formulár sa nahradí potvrdením („Ďakujeme, ozveme sa do …“) so zelenou ikonou (`--success`).                                                                                                       |
+| Dlhé texty                           | Názov fotky v dlaždici 1 riadok s výpustkou, v lightboxe max 2 riadky. Názov služby sa zalomí. Testovať s „Rekonštrukcia kúpeľne a WC v rodinnom dome, veľkoformát 120×280, Bratislava-Petržalka“. |
+| 404 / chyba                          | Jednoduchá stránka v rovnakom layoute s odkazmi na galériu a kontakt.                                                                                                                              |
 
-- **Fotka sa načítava:** dlaždica má plochu `--surface` a rezervovaný pomer strán, bez skeleton animácie.
-- **Prázdna galéria:** na domove sa stena nezobrazí a hero použije hlavnú fotku. Ak chýba aj tá, hero je iba text so svetlíkom (bez prázdneho rámu).
-- **Menej fotiek, ako má stena:** stena nesmie mať diery. Veľké dlaždice sa použijú, iba ak je fotiek dosť (≥ 6).
-- **Dlhý názov fotky:** v dlaždici 1 riadok s výpustkou, v lightboxe max 2 riadky.
+## 7a. Administrácia (Mramor)
+
+Administrácia (`/admin`) Lesk nepreberá a ostáva v smere **Mramor**. Pôvodná špecifikácia Mramoru (`.scratch/dizajn-smer/`) je zmazaná 2026-12-14 a celý text je v histórii gitu. Pre administráciu platí:
+
+- **Tokeny:** pôvodné hodnoty v `:root` v `layout.css`: teplý svetlý podklad, `--primary` `oklch(0.5 0.13 262)`, `--brand` `#3c65b1`, písmo Manrope. Tokeny Lesku sa do administrácie nedostanú (riziko 5).
+- **Sklo je predvolené.**
+  - Nové ovládacie prvky a dialógy používajú utility `glass` (mliečna výplň), `glass-strong` (nad fotkami a v dialógoch, kvôli kontrastu ≥ 4.5:1) a `hover:glass-lifted`, prípadne existujúce atómy `GlassPanel`, `Popover`, `IconButton` a `Button variant="glass"`.
+  - Nie plné `bg-card` / `bg-background` boxy.
+  - Bez podpory `backdrop-filter` je plocha plná.
+- **Tlačidlá:**
+  - `Button` s variantmi `primary` (zafírový prechod), `glass`, `link` a `danger`, veľkosti `xs`–`lg`. V dialógoch malé `xs`, v kartách ikonové tlačidlá namiesto textových.
+  - Všetko, čo maže, je červené: `Button variant="danger"`, `IconButton tone="danger"`.
+- **Rozloženie:** kompaktné, bez veľkých tlačidiel a dlhého scrollovania. Sekcie cez `AdminPanel` a `AdminSection`, polia cez spoločný štýl `atoms/field.ts`.
+- **Spoločné s webom:** `Button`, `field.ts` a `layout.css` používa aj web. Úprava pre Lesk nesmie zmeniť vzhľad administrácie, overuje sa screenshotom pred a po.
 
 ## 8. Technické požiadavky a rozpočty
 
