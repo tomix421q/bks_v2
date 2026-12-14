@@ -55,7 +55,7 @@
 					<Button variant="line" href={ROUTES.gallery}>{UI_TEXT.cta.galleryAll}</Button>
 				{/snippet}
 			</SectionHeader>
-			<WorkGrid photos={data.workPreview} />
+			<WorkGrid photos={data.workPreview} tail />
 		</div>
 	</section>
 {/if}

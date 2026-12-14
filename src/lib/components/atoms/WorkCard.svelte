@@ -1,37 +1,18 @@
-<!-- Square photo with title and one-line description. `compact` hides the caption below `sm`. -->
+<!--
+	Contact tile of the photo wall (spec § 4.3, § 5): it takes the cells the photos leave empty in
+	the last row, so the wall has no hole. It has the shape of a tile, in the colour of the stone
+	under the photos.
+-->
 <script lang="ts">
-	import type { Photo } from '$lib/content/site';
-	import PhotoTile from './PhotoTile.svelte';
-
-	let {
-		photo,
-		href,
-		onopen,
-		compact = false,
-		eager = false
-	}: {
-		photo: Photo;
-		href?: string;
-		onopen?: () => void;
-		compact?: boolean;
-		eager?: boolean;
-	} = $props();
+	import { GALLERY_TEXT, ROUTES, UI_TEXT } from '$lib/content/site';
+	import Button from '$lib/components/atoms/Button.svelte';
 </script>
 
-<!-- Hovering the card zooms the photo (PhotoTile) and tints the title. A photo without a title has no caption. -->
-<figure class="group/card">
-	<PhotoTile {photo} {href} {onopen} {eager} tilt class="aspect-square" />
-	{#if photo.title}
-		<figcaption class="mt-4 {compact ? 'max-sm:hidden' : ''}">
-			<span
-				class="block text-base font-medium transition-colors duration-200 ease-out group-hover/card:text-primary"
-				>{photo.title}</span
-			>
-			{#if photo.alt !== photo.title}
-				<span class="mt-1 line-clamp-2 block text-base leading-normal text-muted-foreground"
-					>{photo.alt}</span
-				>
-			{/if}
-		</figcaption>
-	{/if}
-</figure>
+<div
+	class="flex size-full flex-col items-start justify-between gap-6 overflow-hidden rounded-[2px] bg-surface p-4 md:p-7"
+>
+	<p class="text-lg leading-snug font-medium text-balance md:text-xl">
+		{GALLERY_TEXT.similarProject}
+	</p>
+	<Button variant="line" href={ROUTES.contact}>{UI_TEXT.cta.primaryShort}</Button>
+</div>

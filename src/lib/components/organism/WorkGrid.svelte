@@ -1,127 +1,155 @@
 <!--
-	Photo grid: 3 columns on desktop, 2 from `sm`. On mobile the visitor switches between
-	1 column with captions (default, also without JS) and 2 columns without captions.
+	The photo wall (spec § 4.3): sharp 3:4 tiles with a 6 px joint, 2 columns on a phone and 4 from
+	900 px. Big tiles (the first photo and then every `bigEvery`-th) are 2 × 2, or the full width of
+	a row on a phone. Every tile has its own grid cell (see `buildWall`), so the wall has no hole;
+	`tail` adds the contact tile, which takes the cells the photos leave empty in the last row.
+	The first tiles are laid corner to corner while they scroll in, in pure CSS (`view()` timeline);
+	without support or with reduced motion the wall is static. A click opens the lightbox, and
+	without JS a tile is a link to the largest variant of its photo.
 -->
 <script lang="ts">
-	import { onMount, tick, type Snippet } from 'svelte';
-	import { prefersReducedMotion } from 'svelte/motion';
-	import Grid2x2 from '@lucide/svelte/icons/grid-2x2';
-	import Square from '@lucide/svelte/icons/square';
 	import type { Photo } from '$lib/content/site';
-	import { UI_TEXT } from '$lib/content/site';
-	import { reveal } from '$lib/attachments/reveal';
+	import { GALLERY_TEXT } from '$lib/content/site';
+	import { buildWall, WALL_COLS, type Cell } from '$lib/utils/wall';
+	import PhotoTile from '$lib/components/atoms/PhotoTile.svelte';
 	import WorkCard from '$lib/components/atoms/WorkCard.svelte';
 	import Lightbox from '$lib/components/organism/Lightbox.svelte';
 
 	/**
 	 * `eagerCount`: how many of the first photos load at once (the rest is lazy).
-	 * `tail`: a card after the last photo. It fills the empty cells of the last row (2 columns
-	 * from `sm`, 3 from `md`) and is hidden where that row is already full.
+	 * `bigEvery`: besides the first photo, every n-th photo is big (the gallery); without it only the first is.
+	 * `tail`: adds the contact tile after the last photo.
 	 */
 	let {
 		photos,
 		eagerCount = 0,
-		tail
-	}: { photos: Photo[]; eagerCount?: number; tail?: Snippet } = $props();
+		bigEvery,
+		tail = false
+	}: { photos: Photo[]; eagerCount?: number; bigEvery?: number; tail?: boolean } = $props();
 
-	const tailClass = $derived(
-		[
-			photos.length % 2 ? 'sm:block' : 'sm:hidden',
-			photos.length % 3 ? 'md:block' : 'md:hidden',
-			photos.length % 3 === 1 ? 'md:col-span-2' : ''
-		].join(' ')
-	);
+	/** Only the first tiles are revealed (about three screens): the timelines of a long wall cost scroll time. */
+	const REVEAL_LIMIT = 16;
 
-	// Open photo of the lightbox; the tiles link to the largest variant for visitors without JS.
+	const wall = $derived(buildWall(photos.length, bigEvery, tail));
+
 	let openIndex = $state<number | null>(null);
+	let named = $state<number | null>(null);
+	let tiles = $state<(HTMLElement | undefined)[]>([]);
+	let lightbox = $state<ReturnType<typeof Lightbox>>();
 
-	let compact = $state(false);
-	// The toggle only works with JS, so it is rendered after hydration.
-	let interactive = $state(false);
-	onMount(() => (interactive = true));
+	// CSS `grid-area`: row start / column start / row span / column span.
+	const area = (c: Cell) => `${c.row + 1} / ${c.col + 1} / span ${c.rowSpan} / span ${c.colSpan}`;
 
-	let list = $state<HTMLUListElement>();
-
-	/*
-	 * Switches the column count and glides every card from its old box to the new one (FLIP).
-	 * `animate:flip` only runs when a keyed list reorders, not when the grid's CSS changes,
-	 * so the cards are measured and animated here. Only `transform` is used, which the
-	 * `reveal` attachment (it uses `translate`) does not touch.
-	 */
-	async function setCompact(value: boolean) {
-		if (value === compact) return;
-		const items = list ? (Array.from(list.children) as HTMLElement[]) : [];
-		const before = items.map((el) => el.getBoundingClientRect());
-		compact = value;
-		if (prefersReducedMotion.current) return;
-		await tick();
-		items.forEach((el, i) => {
-			const from = before[i];
-			const to = el.getBoundingClientRect();
-			const dx = from.left - to.left;
-			const dy = from.top - to.top;
-			const scale = from.width / to.width;
-			if (!dx && !dy && scale === 1) return;
-			el.animate(
-				[
-					{ transformOrigin: 'top left', transform: `translate(${dx}px, ${dy}px) scale(${scale})` },
-					{ transformOrigin: 'top left', transform: 'none' }
-				],
-				{ duration: 450, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' } // --ease-out-expo
-			);
-		});
-	}
-
-	const OPTIONS = [
-		{ compact: false, label: UI_TEXT.workGrid.oneColumn, Icon: Square },
-		{ compact: true, label: UI_TEXT.workGrid.twoColumns, Icon: Grid2x2 }
-	];
+	/** A tile alone in its row has no neighbour to give it a height, so it gets a ratio. */
+	const wholeRow = (c: Cell, cols: number) => (c.colSpan === cols ? `${cols * 3} / 4` : 'auto');
 </script>
 
-{#if interactive}
-	<div
-		role="group"
-		aria-label={UI_TEXT.workGrid.label}
-		class="mb-6 flex justify-end gap-1 sm:hidden"
-	>
-		{#each OPTIONS as o (o.label)}
-			<button
-				type="button"
-				aria-pressed={compact === o.compact}
-				aria-label={o.label}
-				title={o.label}
-				onclick={() => setCompact(o.compact)}
-				class="inline-flex size-11 items-center justify-center rounded-full text-muted-foreground focus-ring transition-colors duration-200 ease-out aria-pressed:bg-card aria-pressed:text-foreground"
-			>
-				<o.Icon class="size-5" aria-hidden="true" />
-			</button>
-		{/each}
-	</div>
-{/if}
-
-<ul
-	bind:this={list}
-	class="grid sm:grid-cols-2 sm:gap-x-8 sm:gap-y-12 md:grid-cols-3 {compact
-		? 'grid-cols-2 gap-4'
-		: 'grid-cols-1 gap-y-12'}"
->
+<ul class="wall">
 	{#each photos as photo, i (photo.src)}
-		<!-- Stagger by column so each row comes in left to right. -->
-		<li {@attach reveal((i % 3) * 80)}>
-			<WorkCard
+		{@const big = wall.big[i]}
+		<li
+			class:big
+			class:reveal={i < REVEAL_LIMIT}
+			style:--m={area(wall.mobile.items[i])}
+			style:--d={area(wall.desktop.items[i])}
+			style:--mc={wall.mobile.items[i].col}
+			style:--dc={wall.desktop.items[i].col}
+		>
+			<PhotoTile
+				bind:el={tiles[i]}
 				{photo}
 				href={photo.src}
-				onopen={() => (openIndex = i)}
-				{compact}
+				onopen={() => lightbox?.open(i)}
 				eager={i < eagerCount}
+				sizes={big ? GALLERY_TEXT.sizesBig : GALLERY_TEXT.sizes}
+				transitionName={named === i}
+				caption
+				class="size-full"
 			/>
 		</li>
 	{/each}
-	{#if tail}
-		<li {@attach reveal((photos.length % 3) * 80)} class="flex {tailClass}">
-			{@render tail()}
+	{#if wall.mobile.tail && wall.desktop.tail}
+		<li
+			class="tail"
+			style:--m={area(wall.mobile.tail)}
+			style:--d={area(wall.desktop.tail)}
+			style:--ar-m={wholeRow(wall.mobile.tail, WALL_COLS.mobile)}
+			style:--ar-d={wholeRow(wall.desktop.tail, WALL_COLS.desktop)}
+		>
+			<WorkCard />
 		</li>
 	{/if}
 </ul>
 
-<Lightbox {photos} bind:index={openIndex} />
+<Lightbox bind:this={lightbox} {photos} bind:index={openIndex} bind:named {tiles} />
+
+<style>
+	.wall {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 6px;
+		margin: 0 calc(var(--pad) * -1);
+		padding: 0;
+		list-style: none;
+	}
+	.wall > li {
+		grid-area: var(--m);
+		aspect-ratio: var(--ar-m, 3 / 4);
+		overflow: hidden;
+		border-radius: 2px;
+		background: var(--surface);
+		--c: var(--mc, 0);
+	}
+	.wall > li.big {
+		--ar-m: 4 / 3;
+	}
+	@media (min-width: 900px) {
+		.wall {
+			grid-template-columns: repeat(4, minmax(0, 1fr));
+			margin-inline: 0;
+		}
+		.wall > li {
+			grid-area: var(--d);
+			aspect-ratio: var(--ar-d, 3 / 4);
+			--c: var(--dc, 0);
+		}
+		.wall > li.big {
+			--ar-d: auto;
+		}
+	}
+
+	/*
+	 * Laid from the corner: the tile is drawn in from its top-left corner as it enters the screen,
+	 * each column a little later (8 % per column), and the photo settles from a closer crop.
+	 */
+	@media (prefers-reduced-motion: no-preference) {
+		@supports (animation-timeline: view()) {
+			.wall > li.reveal {
+				animation: lay linear both;
+				animation-timeline: view();
+				animation-range: entry calc(var(--c) * 8%) entry calc(70% + var(--c) * 8%);
+			}
+			.wall > li.reveal :global(img) {
+				animation: settle linear both;
+				animation-timeline: view();
+				animation-range: entry 0% cover 45%;
+			}
+		}
+	}
+	@keyframes lay {
+		from {
+			clip-path: inset(0 100% 100% 0);
+		}
+		to {
+			clip-path: inset(0 0 0 0);
+		}
+	}
+	@keyframes settle {
+		from {
+			scale: 1.18;
+		}
+		to {
+			scale: 1;
+		}
+	}
+</style>

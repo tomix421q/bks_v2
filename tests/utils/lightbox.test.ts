@@ -1,5 +1,18 @@
 import { describe, expect, it } from 'vitest';
-import { step, swipeDirection } from '$lib/utils/lightbox';
+import { step, swipeAction, swipeDirection } from '$lib/utils/lightbox';
+
+describe('swipeAction', () => {
+	it('closes on a long swipe down and keeps paging on a horizontal one', () => {
+		expect(swipeAction(10, 120)).toBe('close');
+		expect(swipeAction(-80, 5)).toBe('next');
+	});
+
+	it('ignores a short swipe down and a swipe up, and pages on a diagonal swipe that is mostly sideways', () => {
+		expect(swipeAction(0, 50)).toBeNull();
+		expect(swipeAction(0, -150)).toBeNull();
+		expect(swipeAction(-100, 95)).toBe('next');
+	});
+});
 
 describe('step', () => {
 	it('moves to the next and previous photo in gallery order', () => {

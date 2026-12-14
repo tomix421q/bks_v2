@@ -76,7 +76,6 @@
 			href={t.photo.src}
 			onopen={() => (openIndex = t.index)}
 			eager={t.eager}
-			tilt
 			class="size-full {t.tile}"
 		/>
 		{@render overlay?.()}

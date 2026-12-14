@@ -108,11 +108,6 @@ export const UI_TEXT = {
 		facebook: 'Facebook',
 		instagram: 'Instagram'
 	},
-	workGrid: {
-		label: 'Zobrazenie fotiek',
-		oneColumn: 'Jeden stĺpec s popisom',
-		twoColumns: 'Dva stĺpce bez popisu'
-	},
 	lightbox: {
 		label: 'Prehliadač fotiek',
 		close: 'Zavrieť',
@@ -131,8 +126,10 @@ export const UI_TEXT = {
 export const GALLERY_TEXT = {
 	/** Alt of a photo the owner did not describe. */
 	fallbackAlt: 'Obkladačská práca BKS',
-	/** `sizes` of the wall: 3 columns from `md`, 2 from `sm`, 1 (or 2 compact) on a phone. */
-	sizes: '(min-width: 768px) 33vw, (min-width: 640px) 50vw, 100vw',
+	/** `sizes` of a normal wall tile: 4 columns from 900 px, 2 on a phone. */
+	sizes: '(min-width: 900px) 25vw, 50vw',
+	/** `sizes` of a big wall tile: 2 columns wide from 900 px, the whole width on a phone. */
+	sizesBig: '(min-width: 900px) 50vw, 100vw',
 	more: 'Zobraziť ďalšie',
 	moreLabel: 'Ďalšie fotky',
 	empty: 'Fotky práve dopĺňame.',
