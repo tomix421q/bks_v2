@@ -25,6 +25,7 @@ Prázdna databáza ešte nemá tabuľky. Preto:
 1. V Coolify (Environment Variables) nastav `MIGRATE_ON_START=1` a nasaď.
 2. Pri štarte sa vytvoria tabuľky (migrácie z `drizzle/`) a potom sa doplnia predvolené texty (seed). Skontroluj to v logu kontajnera.
 3. Skontroluj web a `/admin/login`.
+4. Skontroluj kontaktný formulár: vo Formspree musí byť pre formulár vypnutá reCAPTCHA (odoslanie ide zo servera) a nastavená adresa príjemcu (Settings → Email notifications). Odošli skúšobný dopyt na `/kontakt` a over, že e-mail príde. Zadarmo je približne 50 dopytov mesačne.
 
 ## Neskoršie zmeny schémy
 
