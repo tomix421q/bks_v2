@@ -32,3 +32,8 @@ vite.config.ts.timestamp-*
 
 # Claude Code agent worktrees
 .claude/worktrees/
+
+# Private planning and AI working files (the repo is public)
+/.scratch/
+/docs/research/
+/CLAUDE.md
