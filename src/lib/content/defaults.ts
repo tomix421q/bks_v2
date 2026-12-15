@@ -4,10 +4,10 @@
 export const DEFAULT_TEXTS = {
 	tagline: 'Obkladáme a dláždime už 25 rokov.',
 	introText:
-		'Kúpeľne, WC a celé byty v Bratislave a okolí. Obklady a dlažby aj vo veľkoformáte do 160×320 cm.',
+		'Kúpeľne, WC, byty a domy na západnom a strednom Slovensku. Obklady a dlažby aj vo veľkoformáte do 160×320 cm.',
 	aboutHtml:
-		'<p>Každú zákazku robíme s citom pre detail: rovné škáry, presné rezy a čisté hrany pri každom kuse dlažby.</p>' +
-		'<p>S majiteľom sme v kontakte od obhliadky po odovzdanie. Poradíme s výberom materiálu a vybavíme ho so zľavou 30–40 % u našich dodávateľov.</p>',
+		'<p>Sme partia obkladačov s vyše 25-ročnou praxou. Patríme medzi prvých na Slovensku, ktorí začali klásť veľkoformátové dlažby do 160×320 cm.</p>' +
+		'<p>Robíme s citom pre detail: rovné škáry, presné rezy a čisté hrany pri každom kuse dlažby. S majiteľom sme v kontakte od obhliadky po odovzdanie. Poradíme s výberom materiálu a vybavíme ho so zľavou 30–40 % u našich dodávateľov.</p>',
 	serviceArea:
 		'Bratislavský kraj, Trnavský kraj, Trenčiansky kraj, Banskobystrický kraj, Žilinský kraj'
 };

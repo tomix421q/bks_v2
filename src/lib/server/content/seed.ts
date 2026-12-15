@@ -8,7 +8,7 @@ import { SETTINGS_ID } from './index';
 const FACTS = [
 	{ value: '25+', label: 'rokov skúseností s obkladom a dlažbou' },
 	{ value: '30–40 %', label: 'zľava na materiál u našich dodávateľov' },
-	{ value: '0 €', label: 'cenová ponuka aj obhliadka' },
+	{ value: '0 €', label: 'kompletná cenová ponuka' },
 	{ value: '160×320', label: 'cm, najväčší formát, ktorý položíme' }
 ];
 

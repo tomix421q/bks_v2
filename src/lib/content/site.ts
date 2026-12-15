@@ -246,7 +246,7 @@ export const PAGES = {
 		title: 'Kontakt',
 		seoTitle: 'Kontakt a cenová ponuka: obkladač Bratislava',
 		description:
-			'Napíšte nám alebo zavolajte. Dohodneme obhliadku v Bratislave a okolí a pošleme nezáväznú cenovú ponuku.',
+			'Napíšte nám alebo zavolajte. Dohodneme obhliadku a pošleme nezáväznú cenovú ponuku.',
 		lead: 'Pošlite nám pár viet o tom, čo potrebujete. Ozveme sa a dohodneme obhliadku.'
 	}
 };

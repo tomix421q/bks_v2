@@ -11,7 +11,7 @@ describe('getSiteContent', () => {
 		const content = await getSiteContent(db);
 
 		expect(content.tagline).toBe(DEFAULT_TEXTS.tagline);
-		expect(content.introText).toMatch(/^Kúpeľne, WC a celé byty v Bratislave a okolí\./);
+		expect(content.introText).toBe(DEFAULT_TEXTS.introText);
 		expect(content.aboutHtml).toContain('<p>');
 		expect(content.company.serviceArea).toBe(DEFAULT_TEXTS.serviceArea);
 		expect(content.facts).toEqual([]);
