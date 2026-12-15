@@ -8,7 +8,7 @@ export interface EmailMessage {
 }
 
 /**
- * E-mail sender adapter: Resend in production (ticket 10), console in dev, memory in tests.
+ * E-mail sender adapter: Formspree in production, console in dev, memory in tests.
  * `send` rejects when the message could not be sent.
  */
 export interface EmailSender {

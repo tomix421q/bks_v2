@@ -7,7 +7,7 @@ Nahrádza [ADR 0001](0001-fotky-v-cloudflare-r2.md).
 ## Prečo
 
 - **Jednoduchosť:** jedno miesto pre dáta (`/data`), žiadna ďalšia služba, kľúče ani bucket.
-- **DNS ostáva u WebSupportu:** netreba presúvať celú doménu na Cloudflare, stačí `A` záznam na VPS a záznamy pre Resend.
+- **DNS ostáva u WebSupportu:** netreba presúvať celú doménu na Cloudflare, stačí `A` záznam na VPS.
 - **Malý objem:** 300 až 500 fotiek, približne 150 až 350 MB. Také množstvo bez problémov zmestí disk VPS aj jeden ZIP.
 - **Záloha a presun na jeden klik:** ZIP s `bks.db` a `uploads/` stačí rozbaliť do `/data` na novom serveri a spustiť aplikáciu.
 

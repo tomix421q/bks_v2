@@ -13,7 +13,7 @@ Web beží ako Docker kontajner (`Dockerfile` v koreni repa). Coolify ho zostav�
   - `ORIGIN` (napr. `https://bks-obkladacskeprace.sk`), `ADDRESS_HEADER=X-Forwarded-For`, `XFF_DEPTH=1`
   - `BODY_SIZE_LIMIT=16M`
   - `ADMIN_PASSWORD`, `ADMIN_SESSION_SECRET`
-  - `RESEND_API_KEY`, `INQUIRY_FROM` (web ostáva na tej istej doméne, takže stačí prevziať kľúč a odosielateľa zo starého webu; doména musí byť v Resende stále overená)
+  - `FORMSPREE_FORM_ID` (ID formulára zo starého webu; adresu príjemcu a vypnutie reCAPTCHA nastavíš vo Formspree)
   - `UMAMI_SCRIPT_URL`, `UMAMI_WEBSITE_ID` (prázdne = bez analytiky)
   - `DATABASE_URL` (`file:/data/bks.db`) a `UPLOADS_DIR` (`/data/uploads`) sú nastavené v image, nemeň ich.
   - `R2_*` nechaj prázdne, fotky idú na disk.

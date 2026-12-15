@@ -281,7 +281,7 @@ export const ADMIN_COMPANY_PAGE = {
 			name: 'inquiryEmail',
 			label: 'E-mail pre dopyty',
 			type: 'email',
-			hint: 'Sem chodia dopyty z formulára.'
+			hint: 'Zobrazí sa v ochrane osobných údajov. Dopyty z formulára chodia na adresu nastavenú vo Formspree.'
 		},
 		{ name: 'companyId', label: 'IČO', hint: 'Zatiaľ sa na webe nezobrazuje.' },
 		{

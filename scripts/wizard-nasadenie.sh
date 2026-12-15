@@ -256,29 +256,14 @@ fi
 pause "Enter pre ďalší krok."
 
 # ── 3 ─────────────────────────────────────────────────────────────────────
-stage "Resend: overenie domény (DNS na WebSupporte)"
-say "Resend posiela e-maily z kontaktného formulára. Doména musí byť overená cez DNS záznamy."
-open_url "https://resend.com/domains"
-step "Prihlás sa (alebo si sprav účet) → Add Domain → $DOMAIN, región EU (Ireland)."
-step "Resend ukáže DNS záznamy (DKIM TXT resend._domainkey, MX a TXT pre subdoménu send)."
-open_url "https://admin.websupport.sk/"
-step "WebSupport → Domény → $DOMAIN → DNS: pridaj presne tie záznamy (typ, názov, hodnota, priorita pri MX)."
-note "Staré MX záznamy pre samotnú doménu (@) môžeš nechať aj zmazať, starú schránku nikto nepoužíva."
-step "V Resende klikni Verify DNS Records a počkaj na Verified (zvyčajne minúty, max. pár hodín)."
-pause "Doména je Verified? Enter."
-
-stage "Resend: API kľúč a odosielateľ"
-open_url "https://resend.com/api-keys"
-step "Create API Key → názov 'bks-web', Permission: Sending access, Domain: $DOMAIN → Add."
-step "Skopíruj kľúč (začína re_), Resend ho ukáže iba raz."
-ask_secret RESEND_API_KEY "Vlož API kľúč:"
-write_env RESEND_API_KEY "$RESEND_API_KEY"
-[[ -z "$(_existing INQUIRY_FROM || true)" ]] && INQUIRY_FROM="BKS web <dopyt@$DOMAIN>"
-note "Predvolený odosielateľ: BKS web <dopyt@$DOMAIN> (Enter ho ponechá, ak už je uložený)."
-ask INQUIRY_FROM "Odosielateľ (meno <adresa@$DOMAIN>), prázdne = predvolený:" || true
-[[ -z "${INQUIRY_FROM:-}" ]] && INQUIRY_FROM="BKS web <dopyt@$DOMAIN>"
-write_env INQUIRY_FROM "$INQUIRY_FROM"
-note "Kam chodia dopyty, nastaví majiteľ v administrácii (Kontakt a firma → adresa pre dopyty)."
+stage "Formspree: formulár pre dopyty"
+say "Formspree posiela e-maily z kontaktného formulára. Použije sa formulár zo starého webu, DNS netreba."
+open_url "https://formspree.io/forms"
+step "Otvor formulár zo starého webu a skopíruj jeho ID (koniec adresy formspree.io/f/<ID>)."
+ask FORMSPREE_FORM_ID "Vlož ID formulára:"
+write_env FORMSPREE_FORM_ID "$FORMSPREE_FORM_ID"
+note "Kam chodia dopyty, sa nastavuje vo Formspree (Settings → Email notifications), nie v administrácii."
+note "Vo Formspree vypni reCAPTCHA pre tento formulár (Settings → reCAPTCHA), inak odoslanie zo servera neprejde."
 pause "Enter pre ďalší krok."
 
 # ── 4 ─────────────────────────────────────────────────────────────────────
@@ -335,7 +320,6 @@ open_url "https://admin.websupport.sk/"
 step "Domény → $DOMAIN → DNS: záznam A pre @ (samotná doména) nastav na $VPS_IP."
 step "Záznam A pre www nastav tiež na $VPS_IP (alebo CNAME www → $DOMAIN)."
 step "Zmaž ostatné A/AAAA/CNAME záznamy pre @ a www, ktoré ukazujú na starý hosting."
-note "Resend záznamy (resend._domainkey, send) nechaj tak."
 pause "Uložené? Enter a overím DNS."
 for _ in $(seq 1 60); do
   found=$(dig +short A "$DOMAIN" @1.1.1.1 2>/dev/null | tail -n1 || true)

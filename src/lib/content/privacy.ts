@@ -57,7 +57,7 @@ export const PRIVACY_PAGE = {
 		{
 			heading: 'Komu ich sprístupňujeme',
 			paragraphs: [
-				'E-mail s dopytom doručuje sprostredkovateľ Resend (Resend, Inc., USA) v našom mene. Údaje ďalej nepredávame a neposkytujeme tretím stranám na marketing.',
+				'E-mail s dopytom doručuje sprostredkovateľ Formspree (Formspree, Inc., USA) v našom mene. Údaje ďalej nepredávame a neposkytujeme tretím stranám na marketing.',
 				'Pri prenose do USA sa spolieha na štandardné zmluvné doložky Európskej komisie.'
 			]
 		},
