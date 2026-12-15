@@ -44,9 +44,9 @@ const SERVICES = [
 		spec: 'príprava podkladu'
 	},
 	{
-		name: 'Realizácia krbov',
-		description: 'Obklad krbu a okolia veľkoformátom alebo kameňom.',
-		spec: 'obklad a murovanie'
+		name: 'Obklady krbov',
+		description: 'Obklad krbu a jeho okolia veľkoformátom alebo kameňom. Krb vieme aj postaviť.',
+		spec: 'veľkoformát, kameň'
 	}
 ];
 
