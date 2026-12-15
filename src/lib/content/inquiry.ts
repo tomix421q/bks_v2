@@ -63,7 +63,7 @@ export const INQUIRY_HONEYPOT_FIELD = 'website';
 export const INQUIRY_UI = {
 	submitting: 'Odosielam…',
 	/** Under the submit button: what happens next. */
-	submitHint: 'Ozveme sa zvyčajne do dvoch pracovných dní.',
+	submitHint: 'Ozveme sa vám čo najskôr.',
 	honeypotLabel: 'Toto pole nechajte prázdne',
 	consentBefore:
 		'Súhlasím so spracovaním osobných údajov na účel odpovede na dopyt. Podrobnosti v ',
@@ -72,7 +72,7 @@ export const INQUIRY_UI = {
 	errorSummary: 'Formulár obsahuje chyby. Opravte označené polia.',
 	success: {
 		title: 'Ďakujeme, dopyt sme prijali',
-		text: 'Ozveme sa vám čo najskôr, zvyčajne do dvoch pracovných dní.'
+		text: 'Ozveme sa vám čo najskôr.'
 	},
 	rateLimited: 'Z vašej adresy prišlo príliš veľa dopytov. Skúste to neskôr alebo nám zavolajte.',
 	sendFailed: 'Dopyt sa nepodarilo odoslať. Skúste to znova neskôr alebo nám zavolajte.',

@@ -220,9 +220,9 @@ export const PAGES = {
 	},
 	about: {
 		title: 'O nás',
-		seoTitle: 'O nás: obkladači z Bratislavy',
+		seoTitle: 'O nás: obkladačská partia s 25-ročnou praxou',
 		description:
-			'Obkladači z Bratislavy s 25 rokmi praxe. Rovné škáry, presné rezy a kontakt s vami od obhliadky po odovzdanie.',
+			'Obkladačská partia s 25 rokmi praxe, najmä v Bratislave a na západnom a strednom Slovensku. Rovné škáry, presné rezy a kontakt s vami od obhliadky po odovzdanie.',
 		heading: 'Robíme tak, ako by sme robili doma'
 	},
 	services: {
