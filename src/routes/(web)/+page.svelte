@@ -29,9 +29,7 @@
 <Hero
 	title={data.content.tagline}
 	lead={data.content.introText}
-	eyebrow={[COMPANY.shortName, UI_TEXT.hero.eyebrow, data.content.company.serviceArea]
-		.filter(Boolean)
-		.join(' · ')}
+	eyebrow="{COMPANY.shortName} · {UI_TEXT.hero.eyebrow}"
 	photo={heroPhoto}
 />
 

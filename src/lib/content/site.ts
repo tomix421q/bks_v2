@@ -90,7 +90,7 @@ export const UI_TEXT = {
 		aboutMore: 'Viac o nás'
 	},
 	hero: {
-		/** Eyebrow above the home h1, followed by the service area from the DB. */
+		/** Eyebrow above the home h1, after the company short name. */
 		eyebrow: 'Obkladačské práce',
 		/** Caption and alt of the hero photo the owner uploaded (the owner writes no description). */
 		uploadedTitle: 'Naša práca',
