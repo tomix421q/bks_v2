@@ -8,5 +8,6 @@ export const DEFAULT_TEXTS = {
 	aboutHtml:
 		'<p>Každú zákazku robíme s citom pre detail: rovné škáry, presné rezy a čisté hrany pri každom kuse dlažby.</p>' +
 		'<p>S majiteľom sme v kontakte od obhliadky po odovzdanie. Poradíme s výberom materiálu a vybavíme ho so zľavou 30–40 % u našich dodávateľov.</p>',
-	serviceArea: 'Bratislava a okolie'
+	serviceArea:
+		'Bratislavský kraj, Trnavský kraj, Trenčiansky kraj, Banskobystrický kraj, Žilinský kraj'
 };

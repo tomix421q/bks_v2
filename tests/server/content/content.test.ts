@@ -13,7 +13,7 @@ describe('getSiteContent', () => {
 		expect(content.tagline).toBe(DEFAULT_TEXTS.tagline);
 		expect(content.introText).toMatch(/^Kúpeľne, WC a celé byty v Bratislave a okolí\./);
 		expect(content.aboutHtml).toContain('<p>');
-		expect(content.company.serviceArea).toBe('Bratislava a okolie');
+		expect(content.company.serviceArea).toBe(DEFAULT_TEXTS.serviceArea);
 		expect(content.facts).toEqual([]);
 		expect(content.services).toEqual([]);
 		expect(content.extras).toEqual([]);
@@ -29,7 +29,7 @@ describe('getSiteContent', () => {
 		expect(content.company).toEqual({
 			phone: null,
 			email: null,
-			serviceArea: 'Bratislava a okolie',
+			serviceArea: DEFAULT_TEXTS.serviceArea,
 			address: null,
 			facebookUrl: null,
 			instagramUrl: null

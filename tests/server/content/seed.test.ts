@@ -24,7 +24,7 @@ describe('seedSiteContent', () => {
 		expect(content.aboutHtml).toContain('s citom pre detail');
 	});
 
-	it('leaves company contacts empty and the service area at Bratislava a okolie', async () => {
+	it('leaves company contacts empty and the service area at its default', async () => {
 		const db = await createTestDb();
 
 		await seedSiteContent(db);
@@ -32,7 +32,7 @@ describe('seedSiteContent', () => {
 
 		expect(company.phone).toBeNull();
 		expect(company.email).toBeNull();
-		expect(company.serviceArea).toBe('Bratislava a okolie');
+		expect(company.serviceArea).toBe(DEFAULT_TEXTS.serviceArea);
 	});
 
 	it('does not touch a database that already has content', async () => {

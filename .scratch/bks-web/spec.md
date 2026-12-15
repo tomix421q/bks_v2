@@ -291,7 +291,7 @@ Riadi sa [`.scratch/dizajn-lesk/spec.md`](../dizajn-lesk/spec.md): verejný web 
 ## Ďalšie poznámky
 
 - **Prvé fotky:** do galérie sa nahrajú cez administráciu z `sliderShow/*.jpg` zo starého webu (`../bks_new_/bks/public`). Treba overiť, či `static/home/desktopWall*.jpg` je vlastná práca, alebo fotobanka (dizajn Q-D4).
-- **Firemné údaje** (telefón, e-mail, IČO, adresa, presný zoznam miest pôsobnosti) dodá majiteľ. Do seedu idú ako prázdne alebo placeholder hodnoty a majiteľ ich doplní v administrácii. Pôsobnosť je Bratislava a okolie.
+- **Firemné údaje** (telefón, e-mail, IČO, adresa, presný zoznam miest pôsobnosti) dodá majiteľ. Do seedu idú ako prázdne alebo placeholder hodnoty a majiteľ ich doplní v administrácii. Pôsobnosť je Bratislavský, Trnavský, Trenčiansky, Banskobystrický a Žilinský kraj (potvrdil zákazník 2026-12-15).
 - **Prerekvizity pred nasadením:**
   - `A` záznam domény na VPS u WebSupportu
   - overenie domény v Resend (DNS záznamy u WebSupportu)
