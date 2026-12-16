@@ -52,7 +52,7 @@
 					href={SITE_CREDIT.href}
 					target="_blank"
 					rel="noopener"
-					class="touch-target link-underline text-foreground focus-ring">{SITE_CREDIT.name}</a
+					class="touch-target link-underline focus-ring">{SITE_CREDIT.name}</a
 				>
 			</p>
 		{/if}
