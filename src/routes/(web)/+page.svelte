@@ -55,7 +55,7 @@
 {#if data.workPreview.length}
 	<section class="web-container">
 		<div class="web-section">
-			<SectionHeader title={P.workHeading} lead={P.workLead} class="mb-[clamp(1.25rem,4vw,3rem)]">
+			<SectionHeader title={P.workHeading} class="mb-[clamp(1.25rem,4vw,3rem)]">
 				{#snippet actions()}
 					<Button variant="line" href={ROUTES.gallery}>{UI_TEXT.cta.galleryAll}</Button>
 				{/snippet}
