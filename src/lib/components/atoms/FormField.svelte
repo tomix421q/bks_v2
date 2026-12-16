@@ -50,7 +50,7 @@
 
 <div class={className}>
 	<label class="block text-sm font-medium" for={id}
-		>{label}{#if requiredMark}<span aria-hidden="true">{' *'}</span>{/if}</label
+		>{label}{#if requiredMark}<span aria-hidden="true">&nbsp;*</span>{/if}</label
 	>
 	{#if multiline}
 		<textarea

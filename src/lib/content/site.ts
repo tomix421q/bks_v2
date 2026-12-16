@@ -241,7 +241,25 @@ export const PAGES = {
 		seoTitle: 'O nás: obkladačská partia s 25-ročnou praxou',
 		description:
 			'Obkladačská partia s 25 rokmi praxe, najmä v Bratislave a na západnom a strednom Slovensku. Rovné škáry, presné rezy a kontakt s vami od obhliadky po odovzdanie.',
-		heading: 'Robíme tak, ako by sme robili doma'
+		heading: 'Robíme tak, ako by sme robili doma',
+		/** How a job goes, in three steps (fixed texts, built only from facts already on the site). */
+		process: {
+			heading: 'Ako pracujeme',
+			steps: [
+				{
+					title: 'Obhliadka a cenová ponuka',
+					text: 'Dohodneme si obhliadku a pripravíme kompletnú cenovú ponuku. Je nezáväzná a zadarmo.'
+				},
+				{
+					title: 'Výber materiálu',
+					text: 'Poradíme s výberom obkladu a dlažby a vybavíme ho so zľavou 30–40 % u našich dodávateľov.'
+				},
+				{
+					title: 'Práca a odovzdanie',
+					text: 'Rovné škáry, presné rezy a čisté hrany. S vami sme v kontakte až po odovzdanie.'
+				}
+			]
+		}
 	},
 	services: {
 		title: 'Služby',

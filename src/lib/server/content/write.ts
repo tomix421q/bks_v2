@@ -1,5 +1,6 @@
 import type { Db } from '$lib/server/db/types';
 import { siteSettings } from '$lib/server/db/schema';
+import { bindPrepositionsHtml } from '$lib/utils/prepositions';
 import { sanitizeAboutHtml } from './sanitize';
 import { SETTINGS_ID } from './settings';
 import { validate, type FieldRule } from './validate';
@@ -56,7 +57,8 @@ export async function saveAbout(
 ): Promise<SaveResult<keyof typeof ABOUT_RULES>> {
 	const result = validate(ABOUT_RULES, input);
 	if (!result.ok) return result;
-	const clean = sanitizeAboutHtml(result.data.aboutHtml);
+	// Cleaned first, then the one-letter prepositions are glued to their word (Slovak typesetting).
+	const clean = bindPrepositionsHtml(sanitizeAboutHtml(result.data.aboutHtml));
 	await saveSettings(db, { aboutHtml: hasText(clean) ? clean : '' });
 	return { ok: true };
 }

@@ -21,7 +21,8 @@ describe('seedSiteContent', () => {
 			spec: 'do 160×320 cm'
 		});
 		expect(content.extras).toContain('Dovoz materiálu na stavbu');
-		expect(content.aboutHtml).toContain('s citom pre detail');
+		// The default text has its one-letter prepositions bound (non-breaking space).
+		expect(content.aboutHtml).toContain('s citom pre detail');
 	});
 
 	it('leaves company contacts empty and the service area at its default', async () => {

@@ -47,6 +47,14 @@ describe('saveAbout', () => {
 		expect((await getSiteContent(db)).aboutHtml).toBe('<p>Robíme <strong>poctivo</strong>.</p>');
 	});
 
+	it('keeps a one-letter preposition on the line of its word', async () => {
+		const db = await createTestDb();
+
+		await saveAbout(db, { aboutHtml: '<p>Poradíme s výberom.</p>' });
+
+		expect((await getSiteContent(db)).aboutHtml).toBe('<p>Poradíme s výberom.</p>');
+	});
+
 	it.each(['', '<p></p>', '<p> <br></p>', '<script>alert(1)</script>'])(
 		'falls back to the default text when the editor sends %j',
 		async (aboutHtml) => {
