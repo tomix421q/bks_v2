@@ -16,6 +16,7 @@
 	import { CONTACT_FORM as F, ROUTES, type CompanyInfo } from '$lib/content/site';
 	import Button from '$lib/components/atoms/Button.svelte';
 	import FormField from '$lib/components/atoms/FormField.svelte';
+	import { bindPrepositions } from '$lib/utils/prepositions';
 	import CircleCheck from '@lucide/svelte/icons/circle-check';
 	import LoaderCircle from '@lucide/svelte/icons/loader-circle';
 
@@ -27,6 +28,9 @@
 	};
 
 	let { form, company, class: className = '' }: Props = $props();
+
+	// The last word before the privacy link ("v") wraps together with the link, never alone.
+	const consentBefore = bindPrepositions(T.consentBefore).replace(/ $/, ' ');
 
 	let submitting = $state(false);
 	let formElement = $state<HTMLFormElement>();
@@ -108,7 +112,7 @@
 							class="mt-1 size-5 shrink-0 accent-brand"
 						/>
 						<span
-							>{T.consentBefore}<a
+							>{consentBefore}<a
 								href={ROUTES.privacy}
 								target="_blank"
 								rel="noopener"
@@ -146,7 +150,7 @@
 				</p>
 			{/if}
 
-			<Button type="submit" variant="tile" class="mt-8" disabled={submitting}>
+			<Button type="submit" variant="tile" class="mt-8 max-sm:w-full" disabled={submitting}>
 				{#if submitting}
 					<LoaderCircle class="mr-2 inline size-4 animate-spin" aria-hidden="true" />
 				{/if}

@@ -12,6 +12,7 @@
 	import { ROUTES, UI_TEXT } from '$lib/content/site';
 	import Button from '$lib/components/atoms/Button.svelte';
 	import SplitHeading from '$lib/components/atoms/SplitHeading.svelte';
+	import { bindPrepositions } from '$lib/utils/prepositions';
 
 	let {
 		title,
@@ -60,7 +61,7 @@
 		<!-- Same word-by-word blur-in as the page headings; the blue accent spans the last three
 		     words so the default slogan highlights "už 25 rokov." -->
 		<SplitHeading text={title} accent={3} class="type-display text-hero" />
-		<p class="lede">{lead}</p>
+		<p class="lede">{bindPrepositions(lead)}</p>
 		<div class="actions">
 			<!-- Phone: the quote tile plus a text link. From 900 px the header bar already carries the
 			     quote action, so the gallery becomes the one tile. -->

@@ -16,6 +16,9 @@
 	--surface: oklch(0.872 0.006 240);
 	--card: oklch(0.872 0.006 240);
 	--card-foreground: oklch(0.2 0.006 60);
+	/* Fill of form inputs: clearly lighter than the page, the tone of the bright corner of a glaze
+	   tile, so a field reads as active (with a grout border it stays visible on a glaze tile too). */
+	--field: oklch(0.975 0.003 240);
 	--grout: oklch(0.79 0.007 70);
 	--foreground: oklch(0.2 0.006 60);
 	--muted: oklch(0.872 0.006 240);
@@ -115,6 +118,7 @@
 	--color-surface: var(--surface);
 	--color-card: var(--card);
 	--color-card-foreground: var(--card-foreground);
+	--color-field: var(--field);
 	--color-grout: var(--grout);
 	--color-light: var(--light);
 	--color-foreground: var(--foreground);

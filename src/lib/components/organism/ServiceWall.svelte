@@ -11,6 +11,7 @@
 <script lang="ts">
 	import { SERVICES_PHOTO, type Service } from '$lib/content/site';
 	import { serviceWall } from '$lib/utils/serviceWall';
+	import { bindPrepositions } from '$lib/utils/prepositions';
 
 	let {
 		services,
@@ -49,7 +50,7 @@
 			<div class="body">
 				<h3>{s.name}</h3>
 				{#if s.spec}<p class="spec">{s.spec}</p>{/if}
-				<p class="text">{s.description}</p>
+				<p class="text">{bindPrepositions(s.description)}</p>
 			</div>
 		</li>
 	{/each}
@@ -143,6 +144,10 @@
 	/* Phone: smaller tiles. On the home page (`compact`) they show the parameter and name only; the
 	   full text is on the services page ("Všetky služby"). The photo tile keeps its description. */
 	@media (max-width: 699px) {
+		/* The same joint as the photo wall below it on the home page. */
+		.wall {
+			gap: 6px;
+		}
 		li {
 			min-height: 7.5rem;
 		}

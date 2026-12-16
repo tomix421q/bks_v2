@@ -8,6 +8,7 @@
 -->
 <script lang="ts">
 	import { cn } from '$lib/utils';
+	import { bindPrepositions } from '$lib/utils/prepositions';
 
 	type Props = {
 		text: string;
@@ -30,7 +31,13 @@
 		class: className
 	}: Props = $props();
 
-	const words = $derived(text.trim().split(/\s+/));
+	// Split on ordinary spaces only: a one-letter preposition stays glued to its word
+	// (non-breaking space), so the pair slides in and wraps as one.
+	const words = $derived(
+		bindPrepositions(text)
+			.trim()
+			.split(/[ \t\r\n]+/)
+	);
 	const accented = $derived(Math.min(accent, words.length - 1));
 	const STAGGER = 70;
 </script>

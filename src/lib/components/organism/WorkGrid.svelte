@@ -88,7 +88,8 @@
 		display: grid;
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 		gap: 6px;
-		margin: 0 calc(var(--pad) * -1);
+		/* Inside the content edge like the service wall above it, never bleeding to the screen edge. */
+		margin: 0;
 		padding: 0;
 		list-style: none;
 	}
@@ -106,7 +107,6 @@
 	@media (min-width: 900px) {
 		.wall {
 			grid-template-columns: repeat(4, minmax(0, 1fr));
-			margin-inline: 0;
 		}
 		.wall > li {
 			grid-area: var(--d);

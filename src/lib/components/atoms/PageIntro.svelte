@@ -4,6 +4,7 @@
 -->
 <script lang="ts">
 	import type { Snippet } from 'svelte';
+	import { bindPrepositions } from '$lib/utils/prepositions';
 	import SplitHeading from './SplitHeading.svelte';
 
 	type Props = {
@@ -24,7 +25,7 @@
 		<p
 			class="mt-6 max-w-[48ch] text-lead text-muted-foreground motion-safe:animate-rise-fade motion-safe:[animation-delay:320ms]"
 		>
-			{lead}
+			{bindPrepositions(lead)}
 		</p>
 	{/if}
 	{#if actions}

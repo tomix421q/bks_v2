@@ -79,6 +79,9 @@ export const COMPANY = {
 	shortName: 'BKS'
 };
 
+/** Who made the website, shown small in the footer legal line; `null` hides the credit. */
+export const SITE_CREDIT: { name: string; href: string } | null = null;
+
 export const UI_TEXT = {
 	cta: {
 		primary: 'Nezáväzná cenová ponuka',
@@ -113,7 +116,9 @@ export const UI_TEXT = {
 			[ROUTES.about]: 'Dohodnite si obhliadku, radi sa zoznámime.'
 		} as Record<string, string>,
 		areaPrefix: 'Pôsobíme:',
-		privacy: 'Ochrana osobných údajov'
+		privacy: 'Ochrana osobných údajov',
+		/** Before the developer's name in the legal line: "Web: <name>". */
+		creditPrefix: 'Web:'
 	},
 	social: {
 		facebook: 'Facebook',
@@ -226,8 +231,7 @@ export const PAGES = {
 		description:
 			'Obklady a dlažby v Bratislave a okolí: kúpeľne, WC, sprchy aj veľkoformát do 160×320 cm. 25 rokov praxe a nezáväzná cenová ponuka.',
 		servicesHeading: 'Čo robíme',
-		workHeading: 'Ukážka práce',
-		workLead: 'Fotky priamo z našich zákaziek, bez fotobanky.'
+		workHeading: 'Ukážka práce'
 	},
 	about: {
 		title: 'O nás',
@@ -248,8 +252,7 @@ export const PAGES = {
 	gallery: {
 		title: 'Galéria',
 		seoTitle: 'Galéria: hotové kúpeľne a obklady v Bratislave',
-		description:
-			'Fotky kúpeľní, spŕch a podláh z našich zákaziek v Bratislave a okolí. Obklad a dlažba bez fotobanky.',
+		description: 'Fotky kúpeľní, spŕch a podláh z našich zákaziek v Bratislave a okolí.',
 		lead: 'Kúpeľne, sprchy a podlahy z našich zákaziek. Najnovšie hore.',
 		listHeading: 'Všetky fotky'
 	},

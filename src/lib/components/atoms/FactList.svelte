@@ -5,6 +5,7 @@
 -->
 <script lang="ts">
 	import type { Fact } from '$lib/content/site';
+	import { bindPrepositions } from '$lib/utils/prepositions';
 
 	let { facts }: { facts: Fact[] } = $props();
 </script>
@@ -14,7 +15,7 @@
 		<div
 			class="flex flex-col-reverse justify-end gap-1 border-grout py-5 pr-4 odd:border-r even:pl-5 nth-[n+3]:border-t min-[900px]:border-0 min-[900px]:py-0 min-[900px]:not-first:border-l min-[900px]:not-first:pl-8 min-[900px]:nth-[n+3]:border-t-0"
 		>
-			<dt class="text-sm text-muted-foreground">{f.label}</dt>
+			<dt class="text-sm text-muted-foreground">{bindPrepositions(f.label)}</dt>
 			<dd class="text-[clamp(1.75rem,4vw,2.5rem)] leading-none font-semibold tabular-nums">
 				{f.value}
 			</dd>

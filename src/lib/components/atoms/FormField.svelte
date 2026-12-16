@@ -50,7 +50,7 @@
 
 <div class={className}>
 	<label class="block text-sm font-medium" for={id}
-		>{label}{#if requiredMark}<span aria-hidden="true"> *</span>{/if}</label
+		>{label}{#if requiredMark}<span aria-hidden="true">{' *'}</span>{/if}</label
 	>
 	{#if multiline}
 		<textarea
@@ -61,7 +61,8 @@
 			{required}
 			aria-invalid={error ? 'true' : undefined}
 			aria-describedby={describedby}
-			class={cn(FIELD_INPUT_CLASS, 'mt-1 min-h-11 rounded-xs bg-background py-2')}></textarea>
+			class={cn(FIELD_INPUT_CLASS, 'mt-1 min-h-12 rounded-xs border-grout bg-field py-2.5')}
+		></textarea>
 	{:else}
 		<input
 			{id}
@@ -72,7 +73,7 @@
 			{autocomplete}
 			aria-invalid={error ? 'true' : undefined}
 			aria-describedby={describedby}
-			class={cn(FIELD_INPUT_CLASS, 'mt-1 min-h-11 rounded-xs bg-background')}
+			class={cn(FIELD_INPUT_CLASS, 'mt-1 min-h-12 rounded-xs border-grout bg-field')}
 		/>
 	{/if}
 	{#if hint}
