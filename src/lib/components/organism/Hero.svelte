@@ -146,18 +146,14 @@
 		height: 100%;
 		object-fit: cover;
 	}
-	/* Only the last few pixels of the photo soften into the stone; nothing inside the frame changes. */
-	.photo img {
-		-webkit-mask-image:
-			linear-gradient(to right, transparent, black 14px, black calc(100% - 14px), transparent),
-			linear-gradient(to bottom, transparent, black 14px, black calc(100% - 14px), transparent);
-		-webkit-mask-composite: source-in;
-		mask-image:
-			linear-gradient(to right, transparent, black 14px, black calc(100% - 14px), transparent),
-			linear-gradient(to bottom, transparent, black 14px, black calc(100% - 14px), transparent);
-		mask-composite: intersect;
-	}
 	@media (min-width: 900px) {
+		/* The photo is set into the wall like a tile: a grout hairline and a soft contact shadow. */
+		.photo {
+			box-shadow:
+				0 0 0 1px var(--grout),
+				0 2px 4px oklch(0.3 0.03 250 / 0.08),
+				0 36px 60px -32px oklch(0.3 0.04 250 / 0.4);
+		}
 		.actions :global(.phone-only) {
 			display: none;
 		}
@@ -249,7 +245,8 @@
 		position: absolute;
 		inset: 0;
 		pointer-events: none;
-		opacity: 0;
+		/* The joints stay faintly after the laying: the photo reads as a surface of tiles. */
+		opacity: 0.1;
 		background-image:
 			repeating-linear-gradient(
 				to right,
@@ -293,7 +290,7 @@
 			opacity: 0.9;
 		}
 		to {
-			opacity: 0;
+			opacity: 0.1;
 		}
 	}
 	@keyframes rise {
