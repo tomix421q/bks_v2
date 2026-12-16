@@ -15,7 +15,8 @@
 	let pastHero = $state(false);
 	// The footer carries the same action, so the dock steps aside while it is on screen.
 	let atClosing = $state(false);
-	const visible = $derived(pastHero && !atClosing);
+	// On the contact page the form is the action itself, so the dock would only repeat it.
+	const visible = $derived(pastHero && !atClosing && page.url.pathname !== ROUTES.contact);
 
 	// Re-run on every navigation: the new page may or may not have a hero or a closing block.
 	$effect(() => {
@@ -50,7 +51,7 @@
 <div class="dock" class:on={visible} inert={!visible}>
 	<Button variant="tile" size="wide" href={ROUTES.contact}>{UI_TEXT.cta.primary}</Button>
 	{#if company.phone}
-		<a href={company.phone.href} class="call">
+		<a href={company.phone.href} class="call glaze">
 			<Phone aria-hidden="true" class="size-5" />
 			<span class="sr-only">{UI_TEXT.cta.call}</span>
 		</a>
@@ -64,7 +65,7 @@
 		bottom: calc(0.75rem + env(safe-area-inset-bottom));
 		z-index: 20;
 		display: flex;
-		gap: 2px;
+		gap: 3px;
 		border-radius: 2px;
 		background: var(--background);
 		box-shadow: 0 14px 30px -14px oklch(0.3 0.1 264 / 0.55);
@@ -83,11 +84,8 @@
 		justify-content: center;
 		width: 3.5rem;
 		height: 3.5rem;
-		color: var(--primary-foreground);
-		background: linear-gradient(180deg, oklch(0.535 0.135 264), var(--brand) 60%);
-		box-shadow:
-			inset 0 1px 0 oklch(1 0 0 / 0.26),
-			inset 0 -1px 0 oklch(0.28 0.12 264 / 0.35);
+		/* A stone tile with a blue icon: a second, quieter action next to the blue quote tile. */
+		color: var(--brand);
 	}
 	.call:focus-visible {
 		outline: 2px solid var(--brand);

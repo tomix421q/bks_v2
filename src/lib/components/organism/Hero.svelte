@@ -1,6 +1,6 @@
 <!--
 	Home hero (direction Lesk, spec § 4.2): the h1, the lead, the main actions and one dominant main
-	photo. On a phone the photo is a framed tile on top (40svh, the title under it), from 900 px it
+	photo. On a phone the photo is a framed tile on top (36svh, the title under it), from 900 px it
 	sits right of the text.
 	"Laying": a 6 × 8 grid of stone-coloured cells over the photo fades away in a diagonal wave from
 	the top-left corner and the joints fade (no shine over the photo: it read as a glare). Pure CSS, opacity and
@@ -140,7 +140,7 @@
 	/* The photo is set into the wall like a tile: a grout hairline and a soft contact shadow. */
 	.frame {
 		position: relative;
-		height: 40svh;
+		height: 36svh;
 		overflow: hidden;
 		background: var(--surface);
 		box-shadow:

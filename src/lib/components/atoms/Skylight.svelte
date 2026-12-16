@@ -69,6 +69,14 @@
 			);
 	}
 
+	/* On a narrow screen a single joint crosses the header and the text and reads as a scratch:
+	   there the grout is only a hint and the light carries the effect. */
+	@media (max-width: 899px) {
+		.grout {
+			--line: oklch(0.72 0.006 70 / 0.12);
+		}
+	}
+
 	.mullion {
 		position: absolute;
 		inset-block: 0;
