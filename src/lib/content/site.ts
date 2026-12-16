@@ -121,7 +121,7 @@ export const UI_TEXT = {
 		areaPrefix: 'Pôsobíme:',
 		privacy: 'Ochrana osobných údajov',
 		/** Before the developer's name in the legal line: "Web: <name>". */
-		creditPrefix: 'Web:'
+		creditPrefix: 'Web vytvoril:'
 	},
 	social: {
 		facebook: 'Facebook',
