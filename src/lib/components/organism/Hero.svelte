@@ -67,7 +67,10 @@
 		<SplitHeading text={title} accent={3} class="type-display text-hero" />
 		<p class="lede">{lead}</p>
 		<div class="actions">
-			<Button variant="tile" size="sm" href={ROUTES.contact}>{UI_TEXT.cta.primaryShort}</Button>
+			<!-- From 900 px the header bar already carries this action. -->
+			<Button variant="tile" size="sm" href={ROUTES.contact} class="phone-only"
+				>{UI_TEXT.cta.primaryShort}</Button
+			>
 			<Button variant="line" href={ROUTES.gallery}>{UI_TEXT.cta.viewWork}</Button>
 		</div>
 	</div>
@@ -152,18 +155,36 @@
 		object-fit: cover;
 	}
 	/* Blurred rim: the photo is sharp in the middle and melts into the stone towards the edges. */
+	/* The sharp photo dissolves towards its edge and the blurred copy below shows through. */
+	.photo img:not(.rim) {
+		-webkit-mask-image: radial-gradient(
+			ellipse closest-side at 50% 50%,
+			black 70%,
+			transparent 104%
+		);
+		mask-image: radial-gradient(ellipse closest-side at 50% 50%, black 70%, transparent 104%);
+	}
+	@media (min-width: 900px) {
+		.actions :global(.phone-only) {
+			display: none;
+		}
+	}
 	/* A blurred copy of the photo shows only at the rim (inverse mask); no backdrop-filter, which
 	   ignores masks inside a 3D-transformed parent. */
 	.photo img.rim {
 		position: absolute;
 		inset: 0;
-		filter: blur(14px);
-		scale: 1.1;
+		filter: blur(26px);
+		scale: 1.12;
 		pointer-events: none;
 		animation: none;
 		transform: none;
-		-webkit-mask-image: radial-gradient(ellipse 72% 72% at 50% 50%, transparent 62%, black 98%);
-		mask-image: radial-gradient(ellipse 72% 72% at 50% 50%, transparent 62%, black 98%);
+		-webkit-mask-image: radial-gradient(
+			ellipse closest-side at 50% 50%,
+			transparent 60%,
+			black 96%
+		);
+		mask-image: radial-gradient(ellipse closest-side at 50% 50%, transparent 60%, black 96%);
 	}
 	@media (prefers-reduced-motion: no-preference) {
 		/* Depth: the image is a touch larger, moves with the pointer and drifts slowly on scroll. */
