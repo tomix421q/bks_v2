@@ -120,8 +120,8 @@ export const UI_TEXT = {
 		} as Record<string, string>,
 		areaPrefix: 'Pôsobíme:',
 		privacy: 'Ochrana osobných údajov',
-		/** Before the developer's name in the legal line: "Web: <name>". */
-		creditPrefix: 'Web vytvoril:'
+		/** Before the developer's name in the legal line: "Develop by: <name>". */
+		creditPrefix: 'Develop by:'
 	},
 	social: {
 		facebook: 'Facebook',
