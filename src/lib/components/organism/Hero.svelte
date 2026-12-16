@@ -1,6 +1,7 @@
 <!--
 	Home hero (direction Lesk, spec § 4.2): the h1, the lead, the main actions and one dominant main
-	photo. On a phone the photo is on top (50svh, full width), from 900 px it sits right of the text.
+	photo. On a phone the photo is a framed tile on top (40svh, the title under it), from 900 px it
+	sits right of the text.
 	"Laying": a 6 × 8 grid of stone-coloured cells over the photo fades away in a diagonal wave from
 	the top-left corner and the joints fade (no shine over the photo: it read as a glare). Pure CSS, opacity and
 	translate only; the h1 words slide and sharpen, never fade (it is the LCP candidate). Without a photo the hero is text.
@@ -53,13 +54,7 @@
 
 <!-- Decorative pointer effect only; nothing here depends on it. -->
 <!-- svelte-ignore a11y_no_static_element_interactions -->
-<section
-	data-hero
-	class="hero web-container"
-	class:has-photo={photo}
-	onpointermove={tilt}
-	onpointerleave={settle}
->
+<section data-hero class="hero web-container" onpointermove={tilt} onpointerleave={settle}>
 	<div class="copy">
 		{#if eyebrow}<p class="eyebrow">{eyebrow}</p>{/if}
 		<!-- Same word-by-word blur-in as the page headings; the blue accent spans the last three
@@ -80,20 +75,22 @@
 
 	{#if photo}
 		<figure class="photo" bind:this={figure}>
-			<img
-				src={photo.src}
-				srcset={photo.srcset}
-				sizes="(min-width: 900px) 50vw, 100vw"
-				alt={photo.alt}
-				width={photo.width}
-				height={photo.height}
-				fetchpriority="high"
-				decoding="async"
-			/>
-			<div class="cells" aria-hidden="true" style:--cols={COLS}>
-				{#each cells as d, i (i)}<span style:--d={d}></span>{/each}
+			<div class="frame">
+				<img
+					src={photo.src}
+					srcset={photo.srcset}
+					sizes="(min-width: 900px) 50vw, 100vw"
+					alt={photo.alt}
+					width={photo.width}
+					height={photo.height}
+					fetchpriority="high"
+					decoding="async"
+				/>
+				<div class="cells" aria-hidden="true" style:--cols={COLS}>
+					{#each cells as d, i (i)}<span style:--d={d}></span>{/each}
+				</div>
+				<div class="joints" aria-hidden="true" style:--cols={COLS} style:--rows={ROWS}></div>
 			</div>
-			<div class="joints" aria-hidden="true" style:--cols={COLS} style:--rows={ROWS}></div>
 			<figcaption>{photo.title}</figcaption>
 		</figure>
 	{/if}
@@ -138,10 +135,18 @@
 	.photo {
 		position: relative;
 		order: -1;
-		height: 50svh;
-		margin-inline: calc(var(--pad) * -1);
+		margin: 0;
+	}
+	/* The photo is set into the wall like a tile: a grout hairline and a soft contact shadow. */
+	.frame {
+		position: relative;
+		height: 40svh;
 		overflow: hidden;
 		background: var(--surface);
+		box-shadow:
+			0 0 0 1px var(--grout),
+			0 2px 4px oklch(0.3 0.03 250 / 0.08),
+			0 28px 48px -28px oklch(0.3 0.04 250 / 0.4);
 	}
 	.photo img {
 		display: block;
@@ -150,19 +155,16 @@
 		object-fit: cover;
 	}
 	@media (min-width: 900px) {
-		/* The photo is set into the wall like a tile: a grout hairline and a soft contact shadow. */
-		.photo {
-			box-shadow:
-				0 0 0 1px var(--grout),
-				0 2px 4px oklch(0.3 0.03 250 / 0.08),
-				0 36px 60px -32px oklch(0.3 0.04 250 / 0.4);
-		}
 		.actions :global(.phone-only) {
 			display: none;
 		}
 	}
 	@media (max-width: 899px) {
 		.actions :global(.desk-only) {
+			display: none;
+		}
+		/* The logo above already names the firm; the saved line lifts the actions onto the first screen. */
+		.eyebrow {
 			display: none;
 		}
 	}
@@ -194,23 +196,15 @@
 			translate: 0 3.5%;
 		}
 	}
+	/* Phone: a quiet line under the tile, like a label on a sample board; the photo stays clean. */
 	figcaption {
-		position: absolute;
-		right: 0;
-		bottom: 0;
-		left: 0;
-		/* The dark foot keeps the white title at 4.5:1 even over a pure white photo (spec § 11). */
-		padding: 2.4rem 1rem 0.9rem;
-		background: linear-gradient(to top, oklch(0 0 0 / 0.78), oklch(0 0 0 / 0.6) 55%, transparent);
-		color: oklch(1 0 0);
+		margin-top: 0.75rem;
+		color: var(--muted-foreground);
 		font-size: 0.8125rem;
 	}
 	/* Below the fixed bar (72 px), so the photo is not hidden behind it. */
 	.hero {
 		padding-top: 4.5rem;
-	}
-	.has-photo {
-		padding-top: 0;
 	}
 
 	@media (min-width: 900px) {
@@ -218,9 +212,6 @@
 			grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
 			align-items: center;
 			gap: clamp(2rem, 5vw, 5rem);
-			padding-top: clamp(5.5rem, 8vw, 7rem);
-		}
-		.has-photo {
 			padding-top: clamp(5.5rem, 8vw, 7rem);
 		}
 		.lede {
@@ -233,7 +224,24 @@
 		.photo {
 			order: 0;
 			height: min(calc(100svh - 8.5rem), 62rem);
-			margin-inline: 0;
+		}
+		.frame {
+			height: 100%;
+			box-shadow:
+				0 0 0 1px var(--grout),
+				0 2px 4px oklch(0.3 0.03 250 / 0.08),
+				0 36px 60px -32px oklch(0.3 0.04 250 / 0.4);
+		}
+		/* Desktop: the title sits on the photo; the dark foot keeps it at 4.5:1 even over white (spec § 11). */
+		figcaption {
+			position: absolute;
+			right: 0;
+			bottom: 0;
+			left: 0;
+			margin: 0;
+			padding: 2.4rem 1rem 0.9rem;
+			background: linear-gradient(to top, oklch(0 0 0 / 0.78), oklch(0 0 0 / 0.6) 55%, transparent);
+			color: oklch(1 0 0);
 		}
 	}
 

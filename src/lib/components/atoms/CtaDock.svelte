@@ -28,7 +28,8 @@
 		const hero = document.querySelector('[data-hero]');
 		if (hero) {
 			const io = new IntersectionObserver(([e]) => (pastHero = !e.isIntersecting), {
-				rootMargin: '0px 0px -40% 0px'
+				// The hero's own actions must be well off screen first, so the two never show together.
+				rootMargin: '0px 0px -70% 0px'
 			});
 			io.observe(hero);
 			return () => {

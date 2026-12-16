@@ -1,8 +1,8 @@
 <!--
 	Services as a wall of tiles in different formats (home page, direction Lesk). The first service
 	is a sharp photo tile, the others are stone tiles in the grout; every tile has the same text
-	order (parameter, name, description). Phone: one column; from 700 px two columns with the photo
-	tile across; from 1024 px four columns laid out by `serviceWall`. The stone tiles are glazed (a
+	order (parameter, name, description). Below 1024 px two columns with the photo tile across (on a
+	phone the small tiles show the parameter and name only); from 1024 px four columns laid out by `serviceWall`. The stone tiles are glazed (a
 	bright top edge and a soft sheen); a light glides over every tile on hover, and on touch when the
 	tile passes the middle of the screen. Tiles are laid from the corner as they scroll in, like the
 	photo wall (only with motion allowed).
@@ -49,6 +49,7 @@
 <style>
 	.wall {
 		display: grid;
+		grid-template-columns: 1fr 1fr;
 		gap: 3px;
 		list-style: none;
 		margin: 0;
@@ -61,13 +62,17 @@
 		flex-direction: column;
 		overflow: hidden;
 		isolation: isolate;
-		/* Glaze: brighter at the top, a soft diagonal sheen, a bright edge and a dark foot line. */
-		background:
-			linear-gradient(135deg, oklch(1 0 0 / 0.5) 0%, oklch(1 0 0 / 0) 42%),
-			linear-gradient(180deg, oklch(0.915 0.005 240), var(--surface) 75%);
-		box-shadow:
-			inset 0 1px 0 oklch(1 0 0 / 0.7),
-			inset 0 -1px 0 oklch(0.3 0.03 262 / 0.1);
+		/*
+		 * Polished glaze: lighter than the page (the grout between tiles stays the darker ground),
+		 * a diagonal sheen that is brightest in the top left corner, and a bright top edge.
+		 */
+		background: linear-gradient(
+			135deg,
+			oklch(0.985 0.003 240) 0%,
+			oklch(0.945 0.004 240) 45%,
+			oklch(0.925 0.005 240) 100%
+		);
+		box-shadow: inset 0 1px 0 oklch(1 0 0 / 0.9);
 	}
 	/* The light: a diagonal band that crosses the tile; parked off to the left until it is used. */
 	li::after {
@@ -141,20 +146,39 @@
 		color: color-mix(in oklch, var(--primary-foreground) 88%, transparent);
 	}
 
-	@media (min-width: 700px) {
-		.wall {
-			grid-template-columns: 1fr 1fr;
+	/* The photo tile runs across; with it, an even count leaves the last tile alone in its row. */
+	.lead,
+	.odd-last {
+		grid-column: 1 / -1;
+	}
+	/* Phone: small square-ish tiles with the parameter and name only; the full text is on the
+	   services page ("Všetky služby"). The photo tile keeps its description. */
+	@media (max-width: 699px) {
+		li {
+			min-height: 7.5rem;
 		}
+		.lead {
+			aspect-ratio: 4 / 3;
+		}
+		li:not(.lead) .body {
+			padding: 1rem;
+		}
+		li:not(.lead) h3 {
+			font-size: 1rem;
+		}
+		li:not(.lead) .spec {
+			font-size: 0.8125rem;
+		}
+		li:not(.lead) .text {
+			display: none;
+		}
+	}
+	@media (min-width: 700px) {
 		li {
 			min-height: 11rem;
 		}
 		.lead {
-			grid-column: 1 / -1;
 			aspect-ratio: 16 / 9;
-		}
-		/* With the photo tile across, an even count leaves the last tile alone in its row. */
-		.odd-last {
-			grid-column: 1 / -1;
 		}
 	}
 	@media (min-width: 1024px) {
