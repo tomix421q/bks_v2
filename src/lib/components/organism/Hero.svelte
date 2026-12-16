@@ -159,10 +159,10 @@
 	.photo img:not(.rim) {
 		-webkit-mask-image: radial-gradient(
 			ellipse closest-side at 50% 50%,
-			black 70%,
-			transparent 104%
+			black 96%,
+			transparent 110%
 		);
-		mask-image: radial-gradient(ellipse closest-side at 50% 50%, black 70%, transparent 104%);
+		mask-image: radial-gradient(ellipse closest-side at 50% 50%, black 96%, transparent 110%);
 	}
 	@media (min-width: 900px) {
 		.actions :global(.phone-only) {
@@ -174,7 +174,7 @@
 	.photo img.rim {
 		position: absolute;
 		inset: 0;
-		filter: blur(26px);
+		filter: blur(7px);
 		scale: 1.12;
 		pointer-events: none;
 		animation: none;
