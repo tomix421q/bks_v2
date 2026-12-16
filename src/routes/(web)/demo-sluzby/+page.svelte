@@ -1,16 +1,26 @@
 <!--
-	TEMPORARY demo: three variants of the home "Čo robíme" section as long tiles with a blurred real
-	photo behind. Not linked, noindex. Delete once a variant is chosen.
+	TEMPORARY demo: variants of the home "Čo robíme" section. E and F follow the independent
+	critique (sharp photos only where a true one exists, no blur); B and C stay for comparison.
+	Not linked, noindex. Delete once a variant is chosen.
 -->
 <script lang="ts">
 	import SectionHeader from '$lib/components/atoms/SectionHeader.svelte';
 
 	let { data } = $props();
+	const services = $derived(data.content.services);
 
-	// Demo mapping service index -> photo. 22 and 17 stand in for exterior and fireplace (no real photo yet).
+	// E, F: only photos that truly show the service, with a crop on the telling detail.
+	// Exterior, masonry and fireplace have no true photo yet, so they stay stone.
+	const TRUE_PHOTO: Record<number, { src: string; pos: string }> = {
+		0: { src: '/koncept/3.webp', pos: '40% 45%' },
+		1: { src: '/koncept/15.webp', pos: '50% 70%' },
+		2: { src: '/koncept/18.webp', pos: '38% 40%' },
+		4: { src: '/koncept/13.webp', pos: '50% 78%' }
+	};
+
+	// B, C: the first-round mapping (some photos stand in for services they do not show).
 	const PHOTO = ['3', '15', '18', '22', '13', '12', '17'];
 	const photo = (i: number) => `/koncept/${PHOTO[i % PHOTO.length]}.webp`;
-	const services = $derived(data.content.services);
 </script>
 
 <svelte:head>
@@ -18,19 +28,46 @@
 	<meta name="robots" content="noindex" />
 </svelte:head>
 
-<!-- A: each service its own strip with its own blurred photo, strips joined by a grout line -->
+<!-- E: the parameter set large in Bodoni carries the strip; a sharp photo only where a true one exists -->
 <section class="web-container">
 	<div class="web-section">
-		<p class="label">Variant A · Pásy, každá služba vlastná fotka</p>
+		<p class="label">
+			Variant E · Parameter ako typografia, ostrý detail tam, kde je pravdivá fotka
+		</p>
 		<SectionHeader title="Čo robíme" class="mb-[clamp(1.25rem,4vw,3rem)]" />
-		<ul class="a">
+		<ul class="e">
 			{#each services as s, i (s.name)}
-				<li>
-					<img src={photo(i)} alt="" aria-hidden="true" loading="lazy" />
+				{@const p = TRUE_PHOTO[i]}
+				<li class:has-photo={p}>
 					<div class="body">
 						<h3>{s.name}</h3>
-						<p class="text">{s.description}</p>
 						{#if s.spec}<p class="spec">{s.spec}</p>{/if}
+						<p class="text">{s.description}</p>
+					</div>
+					{#if p}
+						<img src={p.src} alt="" loading="lazy" style:object-position={p.pos} />
+					{/if}
+				</li>
+			{/each}
+		</ul>
+	</div>
+</section>
+
+<!-- F: a wall of tiles in different formats; the first service is a large sharp photo tile -->
+<section class="web-container">
+	<div class="web-section">
+		<p class="label">Variant F · Stena z rôznych formátov, jedna veľká ostrá fotka</p>
+		<SectionHeader title="Čo robíme" class="mb-[clamp(1.25rem,4vw,3rem)]" />
+		<ul class="f">
+			{#each services as s, i (s.name)}
+				<li class={i === 0 ? 'hero' : i % 3 === 1 ? 'wide' : ''}>
+					{#if i === 0}
+						<img src="/koncept/3.webp" alt="" loading="lazy" style:object-position="40% 45%" />
+					{/if}
+					<div class="body">
+						{#if s.spec}<p class="spec">{s.spec}</p>{/if}
+						<h3>{s.name}</h3>
+						<p class="text">{s.description}</p>
 					</div>
 				</li>
 			{/each}
@@ -38,10 +75,10 @@
 	</div>
 </section>
 
-<!-- B: one blurred photo behind the whole section, tiles laid on it like a wall, the photo shows in the joints -->
+<!-- B (round 2): one blurred photo behind the whole section, the photo shows in the joints -->
 <section class="web-container">
 	<div class="web-section">
-		<p class="label">Variant B · Stena, jedna fotka presvitá škárami</p>
+		<p class="label">Variant B (pôvodný) · Stena, jedna fotka presvitá škárami</p>
 		<SectionHeader title="Čo robíme" class="mb-[clamp(1.25rem,4vw,3rem)]" />
 		<div class="b">
 			<img class="bg" src="/koncept/23.webp" alt="" aria-hidden="true" loading="lazy" />
@@ -58,10 +95,10 @@
 	</div>
 </section>
 
-<!-- C: text on stone, the photo sits in the right part of the strip and sharpens on hover -->
+<!-- C (round 2): text on stone, blurred photo on the right, sharpens on hover -->
 <section class="web-container">
 	<div class="web-section">
-		<p class="label">Variant C · Pás s fotkou vpravo, pri hoveri zaostrí</p>
+		<p class="label">Variant C (pôvodný) · Pás s rozmazanou fotkou vpravo</p>
 		<SectionHeader title="Čo robíme" class="mb-[clamp(1.25rem,4vw,3rem)]" />
 		<ul class="c">
 			{#each services as s, i (s.name)}
@@ -78,76 +115,7 @@
 	</div>
 </section>
 
-<!-- D: dark strips, the photo darkened under light text, parameter in champagne -->
-<section class="web-container">
-	<div class="web-section">
-		<p class="label">Variant D · Tmavé pásy, fotka pod stmavením</p>
-		<SectionHeader title="Čo robíme" class="mb-[clamp(1.25rem,4vw,3rem)]" />
-		<ul class="d">
-			{#each services as s, i (s.name)}
-				<li>
-					<img src={photo(i)} alt="" aria-hidden="true" loading="lazy" />
-					<div class="body">
-						<h3>{s.name}</h3>
-						<p class="text">{s.description}</p>
-						{#if s.spec}<p class="spec">{s.spec}</p>{/if}
-					</div>
-				</li>
-			{/each}
-		</ul>
-	</div>
-</section>
-
 <style>
-	/* ---------- D ---------- */
-	.d {
-		display: grid;
-		gap: 3px;
-	}
-	.d li {
-		position: relative;
-		overflow: hidden;
-		isolation: isolate;
-		background: var(--foreground);
-		color: var(--primary-foreground);
-	}
-	.d img {
-		position: absolute;
-		inset: 0;
-		z-index: -1;
-		width: 100%;
-		height: 100%;
-		object-fit: cover;
-		filter: blur(6px) brightness(0.42) saturate(1.1);
-		transform: scale(1.1);
-	}
-	.d .body {
-		display: grid;
-		gap: 0.35rem;
-		padding: 1.5rem clamp(1.25rem, 3vw, 2.25rem);
-	}
-	.d .text {
-		color: color-mix(in oklch, var(--primary-foreground) 78%, transparent);
-	}
-	.d .spec {
-		color: var(--champagne);
-	}
-	@media (min-width: 900px) {
-		.d .body {
-			grid-template-columns: 1.1fr 1.4fr auto;
-			align-items: baseline;
-			gap: 2rem;
-			padding-block: 2.25rem;
-		}
-		.d h3 {
-			font-size: 1.25rem;
-		}
-		.d .spec {
-			font-size: 1.125rem;
-			text-align: right;
-		}
-	}
-
 	.label {
 		margin-bottom: 1rem;
 		color: var(--muted-foreground);
@@ -173,60 +141,148 @@
 		font-weight: 600;
 	}
 
-	/* ---------- A ---------- */
-	.a {
+	/* ---------- E ---------- */
+	.e {
 		display: grid;
-		gap: 3px;
+		gap: 2px;
 		background: var(--grout);
-		border: 3px solid var(--grout);
 	}
-	.a li {
-		position: relative;
-		overflow: hidden;
-		isolation: isolate;
+	.e li {
+		display: grid;
 		background: var(--background);
 	}
-	.a img {
+	.e .body {
+		display: flex;
+		flex-direction: column;
+		gap: 0.4rem;
+		padding-block: clamp(1.75rem, 4vw, 3rem);
+	}
+	/* The parameter reads first, the h3 stays first in the DOM for screen readers. */
+	.e .spec {
+		order: -1;
+		margin-bottom: 0.35rem;
+		font-family: var(--font-display);
+		font-size: clamp(2.25rem, 1.6rem + 2.6vw, 3.75rem);
+		font-weight: 600;
+		font-variation-settings: 'opsz' 28;
+		line-height: 1.02;
+		letter-spacing: -0.01em;
+	}
+	.e h3 {
+		font-size: 1.25rem;
+	}
+	.e img {
+		display: block;
+		width: 100%;
+		aspect-ratio: 16 / 9;
+		object-fit: cover;
+		margin-bottom: clamp(1.75rem, 4vw, 3rem);
+	}
+	@media (min-width: 900px) {
+		.e li {
+			grid-template-columns: repeat(12, 1fr);
+			column-gap: clamp(1.5rem, 3vw, 3rem);
+			align-items: center;
+		}
+		.e .body {
+			grid-column: 1 / 6;
+		}
+		.e li:not(.has-photo) .body {
+			grid-column: 1 / 9;
+			display: grid;
+			grid-template-columns: 1fr 1.3fr;
+			column-gap: clamp(1.5rem, 3vw, 3rem);
+			align-items: baseline;
+		}
+		.e li:not(.has-photo) .spec {
+			grid-row: 1 / 3;
+		}
+		.e img {
+			grid-column: 7 / 13;
+			aspect-ratio: 2 / 1;
+			margin-block: clamp(1.25rem, 2vw, 2rem);
+		}
+		/* Every other photo strip swaps sides. */
+		.e li.has-photo:nth-child(even) .body {
+			grid-column: 8 / 13;
+			grid-row: 1;
+		}
+		.e li.has-photo:nth-child(even) img {
+			grid-column: 1 / 7;
+			grid-row: 1;
+		}
+	}
+
+	/* ---------- F ---------- */
+	.f {
+		display: grid;
+		gap: 3px;
+	}
+	.f li {
+		position: relative;
+		display: flex;
+		flex-direction: column;
+		justify-content: flex-end;
+		min-height: 11rem;
+		background: var(--surface);
+		isolation: isolate;
+		overflow: hidden;
+	}
+	.f .body {
+		display: grid;
+		gap: 0.35rem;
+		padding: clamp(1.25rem, 2.5vw, 1.75rem);
+	}
+	.f .spec {
+		font-family: var(--font-display);
+		font-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.5rem);
+		font-weight: 600;
+		line-height: 1.05;
+	}
+	.f .hero {
+		aspect-ratio: 4 / 5;
+		color: var(--primary-foreground);
+	}
+	.f .hero img {
 		position: absolute;
 		inset: 0;
 		z-index: -2;
 		width: 100%;
 		height: 100%;
 		object-fit: cover;
-		filter: blur(7px);
-		transform: scale(1.2);
 	}
-	/* Stone wash: nearly solid under the text, the photo breathes on the right. */
-	.a li::before {
+	.f .hero::before {
 		content: '';
 		position: absolute;
 		inset: 0;
 		z-index: -1;
 		background: linear-gradient(
-			90deg,
-			color-mix(in oklch, var(--background) 92%, transparent) 0%,
-			color-mix(in oklch, var(--background) 80%, transparent) 40%,
-			color-mix(in oklch, var(--background) 20%, transparent) 100%
+			to top,
+			color-mix(in oklch, var(--foreground) 72%, transparent) 0%,
+			color-mix(in oklch, var(--foreground) 30%, transparent) 38%,
+			transparent 60%
 		);
 	}
-	.a .body {
-		display: grid;
-		gap: 0.35rem;
-		padding: 1.4rem clamp(1.25rem, 3vw, 2.25rem);
+	.f .hero .spec {
+		color: var(--primary-foreground);
+		font-size: clamp(2.5rem, 1.8rem + 3vw, 4.5rem);
 	}
-	@media (min-width: 900px) {
-		.a .body {
-			grid-template-columns: 1.1fr 1.4fr auto;
-			align-items: baseline;
-			gap: 2rem;
-			padding-block: 2rem;
+	.f .hero .text {
+		color: color-mix(in oklch, var(--primary-foreground) 85%, transparent);
+	}
+	@media (min-width: 700px) {
+		.f {
+			grid-template-columns: repeat(4, 1fr);
+			grid-auto-rows: minmax(12rem, auto);
+			grid-auto-flow: dense;
 		}
-		.a h3 {
-			font-size: 1.25rem;
+		.f .hero {
+			grid-column: span 2;
+			grid-row: span 2;
+			aspect-ratio: auto;
 		}
-		.a .spec {
-			font-size: 1.125rem;
-			text-align: right;
+		.f .wide {
+			grid-column: span 2;
 		}
 	}
 
@@ -262,7 +318,6 @@
 		margin-top: 0.4rem;
 	}
 	@media (min-width: 700px) {
-		/* Long tiles two per row; an odd last tile spans the full row. */
 		.b ul {
 			grid-template-columns: 1fr 1fr;
 		}
@@ -321,7 +376,7 @@
 	}
 	@media (hover: hover) {
 		.c li:hover img {
-			filter: blur(0) saturate(1);
+			filter: blur(0);
 			transform: scale(1.02);
 		}
 	}

@@ -87,14 +87,6 @@
 				fetchpriority="high"
 				decoding="async"
 			/>
-			<img
-				class="rim"
-				src={photo.src}
-				srcset={photo.srcset}
-				sizes="50vw"
-				alt=""
-				aria-hidden="true"
-			/>
 			<div class="cells" aria-hidden="true" style:--cols={COLS}>
 				{#each cells as d, i (i)}<span style:--d={d}></span>{/each}
 			</div>
@@ -154,37 +146,21 @@
 		height: 100%;
 		object-fit: cover;
 	}
-	/* Blurred rim: the photo is sharp in the middle and melts into the stone towards the edges. */
-	/* The sharp photo dissolves towards its edge and the blurred copy below shows through. */
-	.photo img:not(.rim) {
-		-webkit-mask-image: radial-gradient(
-			ellipse closest-side at 50% 50%,
-			black 96%,
-			transparent 110%
-		);
-		mask-image: radial-gradient(ellipse closest-side at 50% 50%, black 96%, transparent 110%);
+	/* Only the last few pixels of the photo soften into the stone; nothing inside the frame changes. */
+	.photo img {
+		-webkit-mask-image:
+			linear-gradient(to right, transparent, black 14px, black calc(100% - 14px), transparent),
+			linear-gradient(to bottom, transparent, black 14px, black calc(100% - 14px), transparent);
+		-webkit-mask-composite: source-in;
+		mask-image:
+			linear-gradient(to right, transparent, black 14px, black calc(100% - 14px), transparent),
+			linear-gradient(to bottom, transparent, black 14px, black calc(100% - 14px), transparent);
+		mask-composite: intersect;
 	}
 	@media (min-width: 900px) {
 		.actions :global(.phone-only) {
 			display: none;
 		}
-	}
-	/* A blurred copy of the photo shows only at the rim (inverse mask); no backdrop-filter, which
-	   ignores masks inside a 3D-transformed parent. */
-	.photo img.rim {
-		position: absolute;
-		inset: 0;
-		filter: blur(7px);
-		scale: 1.12;
-		pointer-events: none;
-		animation: none;
-		transform: none;
-		-webkit-mask-image: radial-gradient(
-			ellipse closest-side at 50% 50%,
-			transparent 60%,
-			black 96%
-		);
-		mask-image: radial-gradient(ellipse closest-side at 50% 50%, transparent 60%, black 96%);
 	}
 	@media (prefers-reduced-motion: no-preference) {
 		/* Depth: the image is a touch larger, moves with the pointer and drifts slowly on scroll. */
