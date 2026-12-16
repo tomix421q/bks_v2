@@ -21,6 +21,7 @@
 		{@const lead = i === 0}
 		{@const tile = wall.tiles[i - 1]}
 		<li
+			class="glaze"
 			class:lead
 			class:odd-last={!lead && i === services.length - 1 && services.length % 2 === 0}
 			style:--cols={lead ? wall.lead.cols : tile.span}
@@ -62,26 +63,6 @@
 		flex-direction: column;
 		overflow: hidden;
 		isolation: isolate;
-		/*
-		 * Polished glaze: lighter than the page (the grout between tiles stays the darker ground),
-		 * a diagonal sheen that is brightest in the top left corner, and a bright top edge.
-		 */
-		background: linear-gradient(
-			135deg,
-			oklch(0.985 0.003 240) 0%,
-			oklch(0.945 0.004 240) 45%,
-			oklch(0.925 0.005 240) 100%
-		);
-		box-shadow: inset 0 1px 0 oklch(1 0 0 / 0.9);
-	}
-	/* The light: a diagonal band that crosses the tile; parked off to the left until it is used. */
-	li::after {
-		content: '';
-		position: absolute;
-		inset: 0;
-		background: linear-gradient(110deg, transparent 38%, oklch(1 0 0 / 0.4) 50%, transparent 62%);
-		translate: -120% 0;
-		pointer-events: none;
 	}
 	.body {
 		display: flex;
@@ -195,24 +176,6 @@
 		}
 		.lead {
 			aspect-ratio: auto;
-		}
-	}
-
-	/* Mouse: the light glides over the tile on hover. */
-	@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-		li:hover::after {
-			translate: 120% 0;
-			transition: translate 0.9s var(--ease-out-expo);
-		}
-	}
-	/* Touch: the light crosses each tile as it passes the middle of the screen. */
-	@media (hover: none) and (prefers-reduced-motion: no-preference) {
-		@supports (animation-timeline: view()) {
-			li::after {
-				animation: tile-pass linear both;
-				animation-timeline: view();
-				animation-range: cover 30% cover 70%;
-			}
 		}
 	}
 

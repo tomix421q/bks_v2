@@ -22,9 +22,13 @@
 {#if data.content.extras.length}
 	<section class="web-container pt-section pb-section-lg">
 		<SectionHeader title={P.extrasHeading} class="mb-6" />
-		<ul class="grid gap-x-10 text-lg text-muted-foreground sm:grid-cols-2 lg:grid-cols-3">
+		<ul class="flex flex-wrap gap-[3px]">
 			{#each data.content.extras as e (e)}
-				<li class="border-t border-grout py-3">{e}</li>
+				<li
+					class="glaze flex min-h-28 grow basis-64 items-end rounded-[2px] p-5 text-lg leading-snug text-balance md:p-6"
+				>
+					{e}
+				</li>
 			{/each}
 		</ul>
 	</section>
