@@ -196,6 +196,18 @@ export const PHOTOS: Photo[] = [
 ];
 
 /**
+ * Photo tile of the service wall on the home page (first service, tiles). A fixed photo of the
+ * firm's own work; it is not the default hero photo, so the two never repeat on one page.
+ */
+export const SERVICES_PHOTO = {
+	...PHOTOS[1],
+	width: 800,
+	height: 1067,
+	/** Crop on the marble wall and the shower in a landscape tile. */
+	position: '45% 40%'
+};
+
+/**
  * Image of shared links until the owner uploads a hero or gallery photo. The full-size JPEG, not
  * the small WebP of the page: share previews want the larger and more widely supported file.
  */

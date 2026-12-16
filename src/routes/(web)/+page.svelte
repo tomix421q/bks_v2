@@ -4,8 +4,8 @@
 	import SeoHead from '$lib/components/atoms/SeoHead.svelte';
 	import FactList from '$lib/components/atoms/FactList.svelte';
 	import SectionHeader from '$lib/components/atoms/SectionHeader.svelte';
-	import ServiceList from '$lib/components/atoms/ServiceList.svelte';
 	import Hero from '$lib/components/organism/Hero.svelte';
+	import ServiceWall from '$lib/components/organism/ServiceWall.svelte';
 	import WorkGrid from '$lib/components/organism/WorkGrid.svelte';
 
 	let { data } = $props();
@@ -48,7 +48,7 @@
 				<Button variant="line" href={ROUTES.services}>{UI_TEXT.cta.servicesAll}</Button>
 			{/snippet}
 		</SectionHeader>
-		<ServiceList services={data.content.services} />
+		<ServiceWall services={data.content.services} />
 	</div>
 </section>
 

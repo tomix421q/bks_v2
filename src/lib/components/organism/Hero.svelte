@@ -67,11 +67,14 @@
 		<SplitHeading text={title} accent={3} class="type-display text-hero" />
 		<p class="lede">{lead}</p>
 		<div class="actions">
-			<!-- From 900 px the header bar already carries this action. -->
+			<!-- Phone: the quote tile plus a text link. From 900 px the header bar already carries the
+			     quote action, so the gallery becomes the one tile. -->
 			<Button variant="tile" size="sm" href={ROUTES.contact} class="phone-only"
 				>{UI_TEXT.cta.primaryShort}</Button
 			>
-			<Button variant="line" href={ROUTES.gallery}>{UI_TEXT.cta.viewWork}</Button>
+			<Button variant="line" href={ROUTES.gallery} class="phone-only">{UI_TEXT.cta.viewWork}</Button
+			>
+			<Button variant="tile" href={ROUTES.gallery} class="desk-only">{UI_TEXT.cta.viewWork}</Button>
 		</div>
 	</div>
 
@@ -155,6 +158,11 @@
 				0 36px 60px -32px oklch(0.3 0.04 250 / 0.4);
 		}
 		.actions :global(.phone-only) {
+			display: none;
+		}
+	}
+	@media (max-width: 899px) {
+		.actions :global(.desk-only) {
 			display: none;
 		}
 	}
