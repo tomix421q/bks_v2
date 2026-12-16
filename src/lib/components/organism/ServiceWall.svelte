@@ -2,7 +2,8 @@
 	Services as a wall of tiles in different formats (home page, direction Lesk). The first service
 	is a sharp photo tile, the others are stone tiles in the grout; every tile has the same text
 	order (parameter, name, description). Below 1024 px two columns with the photo tile across (on a
-	phone the small tiles show the parameter and name only); from 1024 px four columns laid out by `serviceWall`. The stone tiles are glazed (a
+	phone with `compact` the small tiles show the parameter and name only); from 1024 px four
+	columns laid out by `serviceWall`. The stone tiles are glazed (a
 	bright top edge and a soft sheen); a light glides over every tile on hover, and on touch when the
 	tile passes the middle of the screen. Tiles are laid from the corner as they scroll in, like the
 	photo wall (only with motion allowed).
@@ -11,12 +12,19 @@
 	import { SERVICES_PHOTO, type Service } from '$lib/content/site';
 	import { serviceWall } from '$lib/utils/serviceWall';
 
-	let { services }: { services: Service[] } = $props();
+	let {
+		services,
+		compact = false
+	}: {
+		services: Service[];
+		/** Home page: on a phone the small tiles show the parameter and name only. */
+		compact?: boolean;
+	} = $props();
 
 	const wall = $derived(serviceWall(services.length));
 </script>
 
-<ul class="wall">
+<ul class="wall" class:compact>
 	{#each services as s, i (s.name)}
 		{@const lead = i === 0}
 		{@const tile = wall.tiles[i - 1]}
@@ -132,8 +140,8 @@
 	.odd-last {
 		grid-column: 1 / -1;
 	}
-	/* Phone: small square-ish tiles with the parameter and name only; the full text is on the
-	   services page ("Všetky služby"). The photo tile keeps its description. */
+	/* Phone: smaller tiles. On the home page (`compact`) they show the parameter and name only; the
+	   full text is on the services page ("Všetky služby"). The photo tile keeps its description. */
 	@media (max-width: 699px) {
 		li {
 			min-height: 7.5rem;
@@ -150,7 +158,7 @@
 		li:not(.lead) .spec {
 			font-size: 0.8125rem;
 		}
-		li:not(.lead) .text {
+		.compact li:not(.lead) .text {
 			display: none;
 		}
 	}

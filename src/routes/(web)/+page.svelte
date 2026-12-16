@@ -48,7 +48,7 @@
 				<Button variant="line" href={ROUTES.services}>{UI_TEXT.cta.servicesAll}</Button>
 			{/snippet}
 		</SectionHeader>
-		<ServiceWall services={data.content.services} />
+		<ServiceWall services={data.content.services} compact />
 	</div>
 </section>
 
