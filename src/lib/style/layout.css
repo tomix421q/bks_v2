@@ -379,6 +379,16 @@
 	}
 }
 
+/* The light crossing a tile on touch (photo tiles, service tiles). */
+@keyframes tile-pass {
+	from {
+		translate: -120% 0;
+	}
+	to {
+		translate: 120% 0;
+	}
+}
+
 /* Visible focus ring for custom interactive elements (spec § 8). */
 @utility focus-ring {
 	@apply focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary;

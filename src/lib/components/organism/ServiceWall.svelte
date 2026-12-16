@@ -2,8 +2,10 @@
 	Services as a wall of tiles in different formats (home page, direction Lesk). The first service
 	is a sharp photo tile, the others are stone tiles in the grout; every tile has the same text
 	order (parameter, name, description). Phone: one column; from 700 px two columns with the photo
-	tile across; from 1024 px four columns laid out by `serviceWall`. Tiles are laid from the corner
-	as they scroll in, like the photo wall (only with motion allowed).
+	tile across; from 1024 px four columns laid out by `serviceWall`. The stone tiles are glazed (a
+	bright top edge and a soft sheen); a light glides over every tile on hover, and on touch when the
+	tile passes the middle of the screen. Tiles are laid from the corner as they scroll in, like the
+	photo wall (only with motion allowed).
 -->
 <script lang="ts">
 	import { SERVICES_PHOTO, type Service } from '$lib/content/site';
@@ -59,7 +61,22 @@
 		flex-direction: column;
 		overflow: hidden;
 		isolation: isolate;
-		background: var(--surface);
+		/* Glaze: brighter at the top, a soft diagonal sheen, a bright edge and a dark foot line. */
+		background:
+			linear-gradient(135deg, oklch(1 0 0 / 0.5) 0%, oklch(1 0 0 / 0) 42%),
+			linear-gradient(180deg, oklch(0.915 0.005 240), var(--surface) 75%);
+		box-shadow:
+			inset 0 1px 0 oklch(1 0 0 / 0.7),
+			inset 0 -1px 0 oklch(0.3 0.03 262 / 0.1);
+	}
+	/* The light: a diagonal band that crosses the tile; parked off to the left until it is used. */
+	li::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+		background: linear-gradient(110deg, transparent 38%, oklch(1 0 0 / 0.4) 50%, transparent 62%);
+		translate: -120% 0;
+		pointer-events: none;
 	}
 	.body {
 		display: flex;
@@ -90,6 +107,8 @@
 	.lead {
 		justify-content: flex-end;
 		aspect-ratio: 4 / 5;
+		background: var(--foreground);
+		box-shadow: none;
 		color: var(--primary-foreground);
 	}
 	.lead img {
@@ -152,6 +171,24 @@
 		}
 		.lead {
 			aspect-ratio: auto;
+		}
+	}
+
+	/* Mouse: the light glides over the tile on hover. */
+	@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+		li:hover::after {
+			translate: 120% 0;
+			transition: translate 0.9s var(--ease-out-expo);
+		}
+	}
+	/* Touch: the light crosses each tile as it passes the middle of the screen. */
+	@media (hover: none) and (prefers-reduced-motion: no-preference) {
+		@supports (animation-timeline: view()) {
+			li::after {
+				animation: tile-pass linear both;
+				animation-timeline: view();
+				animation-range: cover 30% cover 70%;
+			}
 		}
 	}
 

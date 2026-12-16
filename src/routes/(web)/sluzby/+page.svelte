@@ -3,7 +3,7 @@
 	import PageIntro from '$lib/components/atoms/PageIntro.svelte';
 	import SectionHeader from '$lib/components/atoms/SectionHeader.svelte';
 	import SeoHead from '$lib/components/atoms/SeoHead.svelte';
-	import ServiceList from '$lib/components/atoms/ServiceList.svelte';
+	import ServiceWall from '$lib/components/organism/ServiceWall.svelte';
 
 	let { data } = $props();
 
@@ -16,7 +16,7 @@
 
 <section class="web-container pt-after-intro">
 	<h2 class="sr-only">{P.listHeading}</h2>
-	<ServiceList services={data.content.services} />
+	<ServiceWall services={data.content.services} />
 </section>
 
 {#if data.content.extras.length}

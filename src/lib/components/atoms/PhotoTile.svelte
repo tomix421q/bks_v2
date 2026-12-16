@@ -163,18 +163,10 @@
 	@media (hover: none) and (prefers-reduced-motion: no-preference) {
 		@supports (animation-timeline: view()) {
 			.link::after {
-				animation: pass linear both;
+				animation: tile-pass linear both;
 				animation-timeline: view();
 				animation-range: cover 30% cover 70%;
 			}
-		}
-	}
-	@keyframes pass {
-		from {
-			translate: -120% 0;
-		}
-		to {
-			translate: 120% 0;
 		}
 	}
 </style>
