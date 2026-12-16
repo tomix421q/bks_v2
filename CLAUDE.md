@@ -65,6 +65,18 @@ Ide o **verejný web na internete**. Pri review sa preto sústreď na:
 - Pri nových konceptoch a refaktoringu najprv navrhni smer a opýtaj sa.
 - Špecifikácie a tikety v `.scratch/` píš po slovensky. Kódové identifikátory ostávajú v pôvodnom tvare.
 
+### Viac agentov v jednom repe
+
+Platí, keď v repe pracuje aj iný agent alebo session, a aj vtedy, keď sa to len podozrievaš (v `git status` sú zmeny, ktoré si neurobil, súbor sa na disku zmenil, v `git log` pribudol cudzí commit). Skontroluj to cez `ListAgents` a `git status`.
+
+- **Dohoda pred prácou:** pošli druhému agentovi správu, kto berie ktoré súbory. Súbor, ktorý nepatrí do tvojho zoznamu, neupravuj bez opýtania.
+- **Spoločné súbory** (`src/lib/style/layout.css`, `src/lib/content/site.ts`, `app.html`, `routes/(web)/+layout.svelte`): pred úpravou to oznám správou, drž úpravu malú a commitni ju hneď.
+- **Cudzie zmeny neprepisuj ani nevracaj.** Ak sa súbor zmenil, ber nový stav ako platný. Ak zmena vyzerá zle, povedz to, nevracaj ju.
+- **Commituj iba svoje:** `git add <cesta>` po jednotlivých súboroch, nikdy `git add -A`, `git add .` ani `git commit -a`. Pred commitom skontroluj `git status` a cudzí súbor, ktorý je v indexe, vyraď cez `git restore --staged <cesta>`. Ak v jednom súbore sú tvoje aj cudzie zmeny, commit odlož a dohodni sa.
+- **Commituj hneď** po úspešnej kontrole typov a lintu, po malých celkoch, aby strom ostal skoro čistý.
+- **Zakázané:** amend, rebase, reset, stash a checkout súborov, lebo zničia prácu druhého agenta. Pushuje iba používateľ.
+- Ak kontrola zlyhá len v cudzích súboroch, neopravuj ich, pošli správu.
+
 ## Agent skills
 
 ### Issue tracker
