@@ -357,6 +357,28 @@
 	}
 }
 
+/*
+ * Tiles laid from the corner (photo wall, service wall): the tile is drawn in from its top-left
+ * corner and its photo settles from a closer crop. Components run them on a view() timeline,
+ * only with motion allowed.
+ */
+@keyframes tile-lay {
+	from {
+		clip-path: inset(0 100% 100% 0);
+	}
+	to {
+		clip-path: inset(0 0 0 0);
+	}
+}
+@keyframes tile-settle {
+	from {
+		scale: 1.18;
+	}
+	to {
+		scale: 1;
+	}
+}
+
 /* Visible focus ring for custom interactive elements (spec § 8). */
 @utility focus-ring {
 	@apply focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary;

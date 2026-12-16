@@ -125,31 +125,15 @@
 	@media (prefers-reduced-motion: no-preference) {
 		@supports (animation-timeline: view()) {
 			.wall > li.reveal {
-				animation: lay linear both;
+				animation: tile-lay linear both;
 				animation-timeline: view();
 				animation-range: entry calc(var(--c) * 8%) entry calc(70% + var(--c) * 8%);
 			}
 			.wall > li.reveal :global(img) {
-				animation: settle linear both;
+				animation: tile-settle linear both;
 				animation-timeline: view();
 				animation-range: entry 0% cover 45%;
 			}
-		}
-	}
-	@keyframes lay {
-		from {
-			clip-path: inset(0 100% 100% 0);
-		}
-		to {
-			clip-path: inset(0 0 0 0);
-		}
-	}
-	@keyframes settle {
-		from {
-			scale: 1.18;
-		}
-		to {
-			scale: 1;
 		}
 	}
 </style>
