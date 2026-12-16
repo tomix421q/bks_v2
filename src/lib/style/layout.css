@@ -12,23 +12,23 @@
  * accent. The glass, button and photo tokens further down serve the header and lightbox.
  */
 :root {
-	--background: oklch(0.938 0.003 240);
-	--surface: oklch(0.905 0.004 240);
-	--card: oklch(0.905 0.004 240);
+	--background: oklch(0.905 0.005 240);
+	--surface: oklch(0.872 0.006 240);
+	--card: oklch(0.872 0.006 240);
 	--card-foreground: oklch(0.2 0.006 60);
-	--grout: oklch(0.82 0.006 70);
+	--grout: oklch(0.79 0.007 70);
 	--foreground: oklch(0.2 0.006 60);
-	--muted: oklch(0.905 0.004 240);
-	--muted-foreground: oklch(0.44 0.006 60);
-	--popover: oklch(0.97 0.003 240);
+	--muted: oklch(0.872 0.006 240);
+	--muted-foreground: oklch(0.42 0.006 60);
+	--popover: oklch(0.945 0.004 240);
 	--popover-foreground: oklch(0.2 0.006 60);
 	--brand: oklch(0.5 0.14 264);
 	--brand-hover: oklch(0.44 0.14 264);
 	--primary: var(--brand);
 	--primary-foreground: oklch(0.99 0.003 264);
-	--secondary: oklch(0.905 0.004 240);
+	--secondary: oklch(0.872 0.006 240);
 	--secondary-foreground: oklch(0.2 0.006 60);
-	--accent: oklch(0.905 0.004 240);
+	--accent: oklch(0.872 0.006 240);
 	--accent-foreground: oklch(0.2 0.006 60);
 	--success: oklch(0.46 0.13 150);
 	--destructive: oklch(0.52 0.2 27);
@@ -36,7 +36,7 @@
 	--input: oklch(0.24 0.018 262 / 20%);
 	--ring: var(--brand);
 	--radius: 0.625rem;
-	--light: oklch(1 0 0 / 0.62);
+	--light: oklch(0.985 0.004 240 / 0.45);
 	--pad: clamp(1.25rem, 4vw, 4rem);
 
 	/* Champagne: decorative only (dots, edges), never for text. */

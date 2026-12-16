@@ -12,23 +12,37 @@
 
 	let { company }: { company: CompanyInfo } = $props();
 
-	let visible = $state(false);
+	let pastHero = $state(false);
+	// The footer carries the same action, so the dock steps aside while it is on screen.
+	let atClosing = $state(false);
+	const visible = $derived(pastHero && !atClosing);
 
-	// Re-run on every navigation: the new page may or may not have a hero.
+	// Re-run on every navigation: the new page may or may not have a hero or a closing block.
 	$effect(() => {
 		void page.url.pathname;
+		atClosing = false;
+		const closing = document.querySelector('[data-closing]');
+		const closingIo = closing && new IntersectionObserver(([e]) => (atClosing = e.isIntersecting));
+		if (closing) closingIo?.observe(closing);
+
 		const hero = document.querySelector('[data-hero]');
 		if (hero) {
-			const io = new IntersectionObserver(([e]) => (visible = !e.isIntersecting), {
+			const io = new IntersectionObserver(([e]) => (pastHero = !e.isIntersecting), {
 				rootMargin: '0px 0px -40% 0px'
 			});
 			io.observe(hero);
-			return () => io.disconnect();
+			return () => {
+				io.disconnect();
+				closingIo?.disconnect();
+			};
 		}
-		const onScroll = () => (visible = scrollY > innerHeight);
+		const onScroll = () => (pastHero = scrollY > innerHeight);
 		onScroll();
 		addEventListener('scroll', onScroll, { passive: true });
-		return () => removeEventListener('scroll', onScroll);
+		return () => {
+			removeEventListener('scroll', onScroll);
+			closingIo?.disconnect();
+		};
 	});
 </script>
 

@@ -22,7 +22,10 @@
 
 <footer class="web-container">
 	{#if !onContact}
-		<div class="grid gap-12 border-t border-grout py-16 md:grid-cols-12 md:gap-8 md:py-24">
+		<div
+			data-closing
+			class="grid gap-12 border-t border-grout py-16 md:grid-cols-12 md:gap-8 md:py-24"
+		>
 			<div class="md:col-span-7">
 				<p class="text-sm font-medium tracking-wide text-muted-foreground">{F.heading}</p>
 				<h2 class="mt-4 max-w-[16ch] type-display text-section">{closing}</h2>

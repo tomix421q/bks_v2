@@ -28,9 +28,38 @@
 	const ROWS = 8;
 	// Wave index of each cell: column + row, so the diagonal runs from the top-left corner.
 	const cells = Array.from({ length: COLS * ROWS }, (_, i) => (i % COLS) + Math.floor(i / COLS));
+
+	// Soft 3D tilt that follows the pointer (mouse devices only, never with reduced motion).
+	// The photo turns a few degrees and the image inside shifts the other way for depth.
+	let figure = $state<HTMLElement>();
+	const MAX_TILT = 3;
+	const canTilt = () =>
+		matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)').matches;
+
+	function tilt(e: PointerEvent) {
+		if (!figure || !canTilt()) return;
+		const r = figure.getBoundingClientRect();
+		const x = Math.max(-1, Math.min(1, ((e.clientX - r.left) / r.width - 0.5) * 2));
+		const y = Math.max(-1, Math.min(1, ((e.clientY - r.top) / r.height - 0.5) * 2));
+		figure.style.setProperty('--rx', `${(-y * MAX_TILT).toFixed(2)}deg`);
+		figure.style.setProperty('--ry', `${(x * MAX_TILT).toFixed(2)}deg`);
+		figure.style.setProperty('--px', `${(-x * 14).toFixed(1)}px`);
+		figure.style.setProperty('--py', `${(-y * 10).toFixed(1)}px`);
+	}
+	function settle() {
+		for (const p of ['--rx', '--ry', '--px', '--py']) figure?.style.removeProperty(p);
+	}
 </script>
 
-<section data-hero class="hero web-container" class:has-photo={photo}>
+<!-- Decorative pointer effect only; nothing here depends on it. -->
+<!-- svelte-ignore a11y_no_static_element_interactions -->
+<section
+	data-hero
+	class="hero web-container"
+	class:has-photo={photo}
+	onpointermove={tilt}
+	onpointerleave={settle}
+>
 	<div class="copy">
 		{#if eyebrow}<p class="eyebrow">{eyebrow}</p>{/if}
 		<!-- Same word-by-word blur-in as the page headings; the blue accent spans the last three
@@ -38,13 +67,13 @@
 		<SplitHeading text={title} accent={3} class="type-display text-hero" />
 		<p class="lede">{lead}</p>
 		<div class="actions">
-			<Button variant="tile" href={ROUTES.contact}>{UI_TEXT.cta.primary}</Button>
+			<Button variant="tile" size="sm" href={ROUTES.contact}>{UI_TEXT.cta.primaryShort}</Button>
 			<Button variant="line" href={ROUTES.gallery}>{UI_TEXT.cta.viewWork}</Button>
 		</div>
 	</div>
 
 	{#if photo}
-		<figure class="photo">
+		<figure class="photo" bind:this={figure}>
 			<img
 				src={photo.src}
 				srcset={photo.srcset}
@@ -54,6 +83,14 @@
 				height={photo.height}
 				fetchpriority="high"
 				decoding="async"
+			/>
+			<img
+				class="rim"
+				src={photo.src}
+				srcset={photo.srcset}
+				sizes="50vw"
+				alt=""
+				aria-hidden="true"
 			/>
 			<div class="cells" aria-hidden="true" style:--cols={COLS}>
 				{#each cells as d, i (i)}<span style:--d={d}></span>{/each}
@@ -113,6 +150,48 @@
 		width: 100%;
 		height: 100%;
 		object-fit: cover;
+	}
+	/* Blurred rim: the photo is sharp in the middle and melts into the stone towards the edges. */
+	/* A blurred copy of the photo shows only at the rim (inverse mask); no backdrop-filter, which
+	   ignores masks inside a 3D-transformed parent. */
+	.photo img.rim {
+		position: absolute;
+		inset: 0;
+		filter: blur(14px);
+		scale: 1.1;
+		pointer-events: none;
+		animation: none;
+		transform: none;
+		-webkit-mask-image: radial-gradient(ellipse 72% 72% at 50% 50%, transparent 62%, black 98%);
+		mask-image: radial-gradient(ellipse 72% 72% at 50% 50%, transparent 62%, black 98%);
+	}
+	@media (prefers-reduced-motion: no-preference) {
+		/* Depth: the image is a touch larger, moves with the pointer and drifts slowly on scroll. */
+		.photo {
+			transform: perspective(1100px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+			transition: transform 0.6s var(--ease-out-expo);
+			will-change: transform;
+		}
+		.photo img {
+			scale: 1.08;
+			transform: translate(var(--px, 0px), var(--py, 0px));
+			transition: transform 0.6s var(--ease-out-expo);
+		}
+		@supports (animation-timeline: scroll()) {
+			.photo img {
+				animation: photo-drift linear both;
+				animation-timeline: scroll(root);
+				animation-range: 0 100vh;
+			}
+		}
+	}
+	@keyframes photo-drift {
+		from {
+			translate: 0 -1.5%;
+		}
+		to {
+			translate: 0 3.5%;
+		}
 	}
 	figcaption {
 		position: absolute;

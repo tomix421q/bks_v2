@@ -14,5 +14,8 @@
 	<p class="text-lg leading-snug font-medium text-balance md:text-xl">
 		{GALLERY_TEXT.similarProject}
 	</p>
-	<Button variant="line" href={ROUTES.contact}>{UI_TEXT.cta.primaryShort}</Button>
+	<!-- On a phone the dock and the footer already offer this action, so only the wide wall shows it. -->
+	<Button variant="line" href={ROUTES.contact} class="max-md:hidden"
+		>{UI_TEXT.cta.primaryShort}</Button
+	>
 </div>
