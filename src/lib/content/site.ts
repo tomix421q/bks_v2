@@ -80,7 +80,10 @@ export const COMPANY = {
 };
 
 /** Who made the website, shown small in the footer legal line; `null` hides the credit. */
-export const SITE_CREDIT: { name: string; href: string } | null = null;
+export const SITE_CREDIT: { name: string; href: string } | null = {
+	name: 'zilka-tomas.com',
+	href: 'https://www.zilka-tomas.com/'
+};
 
 export const UI_TEXT = {
 	cta: {
