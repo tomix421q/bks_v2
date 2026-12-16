@@ -119,7 +119,9 @@
 	{/each}
 	<div class="sheet-cta" style:--i={NAV_ITEMS.length}>
 		{#if company.phone}
-			<a href={company.phone.href} class="line">{UI_TEXT.cta.call} {company.phone.display}</a>
+			<Button variant="line" href={company.phone.href} class="justify-self-start"
+				>{UI_TEXT.cta.call} {company.phone.display}</Button
+			>
 		{/if}
 		<Button variant="tile" size="wide" href={ROUTES.contact}>{UI_TEXT.cta.primary}</Button>
 	</div>
@@ -287,9 +289,6 @@
 		gap: 0.5rem;
 		margin-top: auto;
 		padding-top: 1.5rem;
-	}
-	.sheet-cta .line {
-		justify-self: start;
 	}
 	@media (prefers-reduced-motion: no-preference) {
 		.sheet.open {

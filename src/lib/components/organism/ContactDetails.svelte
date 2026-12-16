@@ -29,7 +29,7 @@
 	{#if company.email}
 		<a
 			href="mailto:{company.email}"
-			class="mt-3 self-start link-underline text-base break-all text-muted-foreground focus-ring md:text-lg"
+			class="touch-target mt-3 self-start link-underline text-base break-all text-muted-foreground focus-ring md:text-lg"
 			>{company.email}</a
 		>
 	{/if}

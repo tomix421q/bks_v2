@@ -105,7 +105,6 @@ export const UI_TEXT = {
 		close: 'Zavrieť'
 	},
 	footer: {
-		heading: 'Ozvite sa',
 		/** Large closing sentence of the footer where a page has no sentence of its own (home). */
 		title: 'Povedzte nám, čo plánujete',
 		/** One closing sentence per page, by path. */

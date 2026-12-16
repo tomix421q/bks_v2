@@ -430,6 +430,17 @@
 	@apply focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary;
 }
 
+/* A small standalone text link gets a 44 px tall tap area without changing its look
+   (an invisible layer above and below the text). Not for links inside a sentence. */
+@utility touch-target {
+	position: relative;
+	&::before {
+		content: '';
+		position: absolute;
+		inset: -0.75rem 0;
+	}
+}
+
 @layer base {
 	* {
 		@apply border-border outline-ring/50;

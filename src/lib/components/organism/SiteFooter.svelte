@@ -1,5 +1,6 @@
 <!--
-	Footer (direction Lesk): a hairline, then the "Ozvite sa" block on the plain stone. Left a large
+	Footer (direction Lesk): a hairline, then the closing block on the plain stone (no label above
+	the heading, spec § 3.2). Left a large
 	closing sentence (each page has its own, see `UI_TEXT.footer.closing`) with the main action,
 	right the contact details. Then the legal line. No glass.
 -->
@@ -27,8 +28,7 @@
 			class="grid gap-10 border-t border-grout py-14 md:grid-cols-12 md:gap-8 md:py-20"
 		>
 			<div class="md:col-span-7">
-				<p class="text-sm font-medium tracking-wide text-muted-foreground">{F.heading}</p>
-				<h2 class="mt-4 max-w-[16ch] type-display text-section">{closing}</h2>
+				<h2 class="max-w-[16ch] type-display text-section">{closing}</h2>
 				<Button variant="tile" href={ROUTES.contact} class="mt-10 max-sm:w-full"
 					>{UI_TEXT.cta.primary}</Button
 				>
@@ -42,7 +42,7 @@
 	>
 		<p>© {year} {COMPANY.name}</p>
 		<p>
-			<a href={ROUTES.privacy} class="link-underline focus-ring">{F.privacy}</a>
+			<a href={ROUTES.privacy} class="touch-target link-underline focus-ring">{F.privacy}</a>
 		</p>
 	</div>
 </footer>
