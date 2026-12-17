@@ -14,7 +14,7 @@ Web beží ako Docker kontajner (`Dockerfile` v koreni repa). Coolify ho zostav�
   - `BODY_SIZE_LIMIT=16M`
   - `ADMIN_PASSWORD`, `ADMIN_SESSION_SECRET`
   - `FORMSPREE_FORM_ID` (ID formulára zo starého webu; adresu príjemcu a vypnutie reCAPTCHA nastavíš vo Formspree)
-  - `UMAMI_SCRIPT_URL`, `UMAMI_WEBSITE_ID` (prázdne = bez analytiky)
+  - Umami (skript, ID webu a odkaz pre Návštevnosť) je natvrdo v `src/lib/content/analytics.ts`, v Coolify ho nenastavuješ.
   - `DATABASE_URL` (`file:/data/bks.db`) a `UPLOADS_DIR` (`/data/uploads`) sú nastavené v image, nemeň ich.
   - `R2_*` nechaj prázdne, fotky idú na disk.
 

@@ -1,4 +1,5 @@
-import { env } from '$env/dynamic/private';
+import { dev } from '$app/environment';
+import { UMAMI } from '$lib/content/analytics';
 import { db } from '$lib/server/db';
 import { getAppearance, getSiteContent } from '$lib/server/content';
 import { listPhotos } from '$lib/server/gallery';
@@ -9,11 +10,9 @@ import { DEFAULT_LOGO_SRC, DEFAULT_SHARE_IMAGE, UI_TEXT } from '$lib/content/sit
 import { localBusinessJsonLd, type SeoContext, type SeoImage } from '$lib/utils/seo';
 import type { LayoutServerLoad } from './$types';
 
-/** Umami script, only when both variables are set (see `.env.example`). */
+/** Umami script, not in development so local visits do not count. */
 function analytics() {
-	const src = env.UMAMI_SCRIPT_URL?.trim();
-	const websiteId = env.UMAMI_WEBSITE_ID?.trim();
-	return src && websiteId ? { src, websiteId } : null;
+	return dev ? null : { src: UMAMI.scriptUrl, websiteId: UMAMI.websiteId };
 }
 
 // One read of the owner-editable content per request; pages, header and footer share it.

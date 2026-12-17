@@ -1,18 +1,12 @@
 import { redirect } from '@sveltejs/kit';
-import { env } from '$env/dynamic/private';
 import { ADMIN_ROUTES } from '$lib/content/admin';
+import { UMAMI } from '$lib/content/analytics';
 import { clearSessionCookie, requireAdmin } from '$lib/server/auth';
 import type { Actions, PageServerLoad } from './$types';
 
-/** Umami share link, only a valid https address (see `.env.example`). */
-function analyticsUrl(): string | null {
-	const value = env.UMAMI_SHARE_URL?.trim();
-	return value && value.startsWith('https://') && URL.canParse(value) ? value : null;
-}
-
 export const load: PageServerLoad = ({ locals }) => {
 	requireAdmin(locals);
-	return { analyticsUrl: analyticsUrl() };
+	return { analyticsUrl: UMAMI.shareUrl };
 };
 
 export const actions: Actions = {
