@@ -1,17 +1,11 @@
 <!-- Rozcestník: entry page of the administration with a compact tile per section. -->
 <script lang="ts">
-	import { ChevronRight, ExternalLink, LogOut } from '@lucide/svelte';
-	import { ADMIN_ANALYTICS_TILE, ADMIN_TEXT, ADMIN_TILES } from '$lib/content/admin';
+	import { ChartColumn, ChevronRight, ExternalLink, LogOut } from '@lucide/svelte';
+	import { ADMIN_TEXT, ADMIN_TILES } from '$lib/content/admin';
 	import { ROUTES, pageTitle } from '$lib/content/site';
 	import Button from '$lib/components/atoms/Button.svelte';
 
 	let { data } = $props();
-
-	const tiles = $derived(
-		data.analyticsUrl
-			? [...ADMIN_TILES, { ...ADMIN_ANALYTICS_TILE, href: data.analyticsUrl }]
-			: ADMIN_TILES
-	);
 </script>
 
 <svelte:head>
@@ -20,7 +14,19 @@
 
 <header class="flex flex-wrap items-center justify-between gap-3">
 	<h1 class="font-display text-3xl font-medium">{ADMIN_TEXT.title}</h1>
-	<div class="flex items-center gap-2">
+	<div class="flex flex-wrap items-center gap-x-4 gap-y-2">
+		{#if data.analyticsUrl}
+			<Button
+				href={data.analyticsUrl}
+				target="_blank"
+				rel="noopener noreferrer"
+				variant="line"
+				class="gap-2"
+			>
+				<ChartColumn class="size-4" aria-hidden="true" />
+				{ADMIN_TEXT.analytics}
+			</Button>
+		{/if}
 		<Button href={ROUTES.home} variant="line" class="gap-2">
 			{ADMIN_TEXT.viewSite}
 			<ExternalLink class="size-4" aria-hidden="true" />
@@ -35,12 +41,10 @@
 </header>
 
 <ul class="mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
-	{#each tiles as tile (tile.href)}
+	{#each ADMIN_TILES as tile (tile.href)}
 		<li>
 			<a
 				href={tile.href}
-				target={tile.external ? '_blank' : undefined}
-				rel={tile.external ? 'noopener noreferrer' : undefined}
 				class="group flex h-full min-h-16 items-center gap-3 rounded-xs border border-grout bg-surface p-3 focus-ring transition-colors duration-200 ease-out hover:bg-background motion-reduce:transition-none"
 			>
 				<span

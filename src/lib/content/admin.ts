@@ -1,6 +1,6 @@
 // System UI texts (SK) of the administration.
 import type { Component } from 'svelte';
-import { Building2, ChartColumn, Download, FileText, Images, Palette } from '@lucide/svelte';
+import { Building2, Download, FileText, Images, Palette } from '@lucide/svelte';
 
 export const ADMIN_ROUTES = {
 	home: '/admin',
@@ -19,8 +19,6 @@ export type AdminTile = {
 	description: string;
 	href: string;
 	icon: Component;
-	/** Opens in a new tab (a page outside the administration). */
-	external?: boolean;
 };
 
 /** Sections of the administration, named as in the glossary. */
@@ -60,17 +58,11 @@ export const ADMIN_SECTIONS = {
 /** Tiles of the Rozcestník, in this order. */
 export const ADMIN_TILES: AdminTile[] = Object.values(ADMIN_SECTIONS);
 
-/** Tile with the visitor statistics; its `href` is the Umami share link from the environment. */
-export const ADMIN_ANALYTICS_TILE: Omit<AdminTile, 'href'> = {
-	title: 'Návštevnosť',
-	description: 'Koľko ľudí navštívilo web (otvorí sa v novom okne).',
-	icon: ChartColumn,
-	external: true
-};
-
 export const ADMIN_TEXT = {
 	title: 'Administrácia',
 	viewSite: 'Zobraziť web',
+	/** Link to the Umami statistics, opens in a new tab. */
+	analytics: 'Návštevnosť',
 	logout: 'Odhlásiť',
 	close: 'Zavrieť',
 	cancel: 'Zrušiť',
