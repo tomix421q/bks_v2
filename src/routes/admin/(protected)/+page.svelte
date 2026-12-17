@@ -1,9 +1,17 @@
 <!-- Rozcestník: entry page of the administration with a compact tile per section. -->
 <script lang="ts">
 	import { ChevronRight, ExternalLink, LogOut } from '@lucide/svelte';
-	import { ADMIN_TEXT, ADMIN_TILES } from '$lib/content/admin';
+	import { ADMIN_ANALYTICS_TILE, ADMIN_TEXT, ADMIN_TILES } from '$lib/content/admin';
 	import { ROUTES, pageTitle } from '$lib/content/site';
 	import Button from '$lib/components/atoms/Button.svelte';
+
+	let { data } = $props();
+
+	const tiles = $derived(
+		data.analyticsUrl
+			? [...ADMIN_TILES, { ...ADMIN_ANALYTICS_TILE, href: data.analyticsUrl }]
+			: ADMIN_TILES
+	);
 </script>
 
 <svelte:head>
@@ -27,10 +35,12 @@
 </header>
 
 <ul class="mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
-	{#each ADMIN_TILES as tile (tile.href)}
+	{#each tiles as tile (tile.href)}
 		<li>
 			<a
 				href={tile.href}
+				target={tile.external ? '_blank' : undefined}
+				rel={tile.external ? 'noopener noreferrer' : undefined}
 				class="group flex h-full min-h-16 items-center gap-3 rounded-xs border border-grout bg-surface p-3 focus-ring transition-colors duration-200 ease-out hover:bg-background motion-reduce:transition-none"
 			>
 				<span
